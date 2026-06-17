@@ -1,0 +1,362 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.museum-page {
+  background: #f4f6f8;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.museum-container {
+  display: flex;
+  gap: 30px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* LEFT */
+.museum-left {
+  flex: 2;
+}
+
+/* HERO */
+.museum-hero {
+  display: flex;
+  justify-content: space-between;
+  background: whitesmoke;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+  gap: 30px;
+}
+
+.museum-hero-text {
+  flex: 1;
+}
+
+.museum-hero-text h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.museum-rating {
+  color: #ffb400;
+  margin-bottom: 15px;
+}
+.museum-rating{
+  font-size: 22px;
+}
+.museum-hero-text p {
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.museum-primary-btn {
+  background: #ffb400;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  background: #d58804;
+  color: white;
+  transition: 0.3s;
+}
+.museum-primary-btn:hover{
+  background-color: #d58804a5;
+}
+
+.museum-hero-img img {
+  width: 320px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 15px;
+  display: block; /* منع الرعشة */
+  background-size: cover;
+}
+
+/* ABOUT */
+.museum-about {
+  background: whitesmoke;
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.049);
+}
+
+.museum-about h2 {
+  margin-bottom: 15px;
+}
+
+/* GALLERY */
+.museum-gallery h2 {
+  margin-bottom: 20px;
+}
+
+.museum-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.museum-gallery-grid img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 15px;
+  background: #eee; /* مساحة ثابتة قبل التحميل */
+  display: block;   /* منع الفراغات */
+  margin-bottom: 6vh;
+}
+
+/* RIGHT */
+.museum-right {
+  flex: 1;
+}
+
+.museum-info-card {
+  background: whitesmoke;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+.museum-info-item {
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.museum-map-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  background: #1c2540;
+  color: white;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+/* RELATED */
+.museum-related-card {
+  background: whitesmoke;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  margin-top: 3vh;
+}
+
+.museum-related-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block; /* منع الرعشة */
+}
+
+.museum-related-card p {
+  padding: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1024px) {
+  .museum-container {
+    flex-direction: column;
+  }
+
+  .museum-hero {
+    flex-direction: column;
+  }
+
+  .museum-hero-img img {
+    width: 100%;
+    height: 250px;
+  }
+
+  .museum-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .museum-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .museum-page {
+    padding: 20px 15px;
+  }
+}
+
+/* BOOKING MODAL */
+
+.booking-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.booking-modal {
+  background: whitesmoke;
+  padding: 30px;
+  width: 400px; /* تم تصحيح الباج هنا */
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.confirm-booking {
+  background: #cc9412;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.confirm-booking:hover{
+  background-color: #d58804a5;
+}
+
+.cancel-booking {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.wishlist-btn {
+  background: transparent;
+  border: 1px solid #ccc;
+  color: #ccc;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wishlist-btn svg {
+  font-size: 18px;
+}
+
+.wishlist-btn.active {
+  border-color: #e63946;
+  color: #e63946;
+}
+
+.wishlist-btn.active svg {
+  color: #e63946;
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.1);
+}
+.museum-hero-text > div {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* مسافة بين الزرارين */
+  flex-wrap: wrap;
+}
+
+/* FEEDBACK SECTION */
+
+.feedback-wrapper{
+display:flex;
+justify-content:center;
+align-items:center;
+padding-bottom: 100px;
+background:#f5f5f5;
+}
+
+.feedback-card{
+width:100%;
+max-width:700px;
+background:whitesmoke;
+border-radius:20px;
+padding:40px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,0.08);
+}
+
+.feedback-icon{
+font-size:40px;
+margin-bottom:10px;
+color:#f4a640;
+}
+
+.feedback-card h2{
+font-size:24px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.feedback-sub{
+color:#777;
+font-size:14px;
+margin-bottom:20px;
+}
+
+.feedback-stars{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:20px;
+}
+
+.star{
+font-size:28px;
+cursor:pointer;
+color:#ddd;
+transition:0.3s;
+}
+
+.star.active{
+color:#f4a640;
+transform:scale(1.1);
+}
+
+.feedback-card textarea{
+width:100%;
+height:100px;
+border-radius:10px;
+border:1px solid #eee;
+padding:12px;
+font-size:14px;
+resize:none;
+margin-bottom:20px;
+outline:none;
+}
+
+.feedback-btn{
+width:100%;
+background:#d0872ec1;
+border:none;
+color:white;
+padding:14px;
+font-size:15px;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.feedback-btn:hover{
+background:#fb961cdc;
+}

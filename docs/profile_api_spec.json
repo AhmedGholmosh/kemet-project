@@ -1,0 +1,603 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Kemet API — Profile Module",
+    "version": "4.0.0",
+    "description": "API specification for the Profile app. Authentication via JWT: Authorization: Bearer <access_token>"
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:8000", "description": "Local development server" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT access token from /auth/signin/ or /auth/verify-otp/. Format: Bearer <token>"
+      }
+    },
+    "schemas": {
+
+      "ProfileResponse": {
+        "type": "object",
+        "properties": {
+          "UserID":           { "type": "integer", "example": 42 },
+          "username":         { "type": "string",  "example": "Aisha_ahmed55", "description": "Mapped from USER.Name column (Python field: Username)" },
+          "First_Name":       { "type": "string",  "example": "Aisha" },
+          "Last_Name":        { "type": "string",  "example": "Ahmed" },
+          "Email":            { "type": "string",  "format": "email", "example": "aisha.ahmed@gmail.com" },
+          "BirthDate":        { "type": "string",  "format": "date",  "example": "1997-03-20", "nullable": true },
+          "nationality_id":   { "type": "integer", "example": 47,  "nullable": true, "description": "FK to NATIONALITIES.NationalityID" },
+          "nationality_name": { "type": "string",  "example": "Egyptian", "nullable": true, "description": "From NATIONALITIES table via FK" },
+          "age":              { "type": "integer", "example": 28,  "nullable": true, "description": "Calculated from BirthDate" },
+          "picture_url":      { "type": "string",  "example": "https://example.com/images/avatar.jpg", "nullable": true }
+        }
+      },
+
+      "NationalityItem": {
+        "type": "object",
+        "properties": {
+          "NationalityID":    { "type": "integer", "example": 47 },
+          "Nationality_Name": { "type": "string",  "example": "Egyptian" }
+        }
+      },
+
+      "InterestItem": {
+        "type": "object",
+        "properties": {
+          "CategoryID": { "type": "integer", "example": 1 },
+          "Name":       { "type": "string",  "example": "Historical" }
+        }
+      },
+
+      "FavoritePlaceItem": {
+        "type": "object",
+        "properties": {
+          "FavoriteID":       { "type": "integer", "example": 1 },
+          "place_id":         { "type": "integer", "example": 10 },
+          "place_name":       { "type": "string",  "example": "Pyramids of Giza" },
+          "place_rating":     { "type": "number",  "example": 4.80, "nullable": true },
+          "place_address":    { "type": "string",  "example": "Giza, Egypt", "nullable": true },
+          "place_thumbnail":  { "type": "string",  "example": "https://example.com/images/pyramids.jpg", "nullable": true },
+          "place_categories": { "type": "array", "items": { "type": "string" }, "example": ["Historical", "Archaeological"] }
+        }
+      },
+
+      "FavoriteEventItem": {
+        "type": "object",
+        "properties": {
+          "FavoriteID":       { "type": "integer", "example": 2 },
+          "event_id":         { "type": "integer", "example": 7 },
+          "event_name":       { "type": "string",  "example": "Luxor Hot Air Balloon Festival" },
+          "event_type":       { "type": "string",  "example": "Festival", "nullable": true },
+          "event_rating":     { "type": "number",  "example": 4.50, "nullable": true },
+          "event_address":    { "type": "string",  "example": "Luxor, Egypt", "nullable": true },
+          "event_thumbnail":  { "type": "string",  "example": "https://example.com/images/balloon.jpg", "nullable": true },
+          "event_categories": { "type": "array", "items": { "type": "string" }, "example": ["Cultural", "Ecotourism"] }
+        }
+      },
+
+      "WishListPlaceItem": {
+        "type": "object",
+        "properties": {
+          "ListID":           { "type": "integer", "example": 1 },
+          "place_id":         { "type": "integer", "example": 15 },
+          "place_name":       { "type": "string",  "example": "Karnak Temple" },
+          "place_rating":     { "type": "number",  "example": 4.90, "nullable": true },
+          "place_address":    { "type": "string",  "example": "Luxor, Egypt", "nullable": true },
+          "place_thumbnail":  { "type": "string",  "example": "https://example.com/images/karnak.jpg", "nullable": true },
+          "place_categories": { "type": "array", "items": { "type": "string" }, "example": ["Pharaonic", "Historical"] }
+        }
+      },
+
+      "WishListEventItem": {
+        "type": "object",
+        "properties": {
+          "ListID":           { "type": "integer", "example": 3 },
+          "event_id":         { "type": "integer", "example": 5 },
+          "event_name":       { "type": "string",  "example": "Coptic Christmas Celebration" },
+          "event_type":       { "type": "string",  "example": "Celebration", "nullable": true },
+          "event_rating":     { "type": "number",  "example": 4.20, "nullable": true },
+          "event_address":    { "type": "string",  "example": "Cairo, Egypt", "nullable": true },
+          "event_thumbnail":  { "type": "string",  "example": "https://example.com/images/coptic.jpg", "nullable": true },
+          "event_categories": { "type": "array", "items": { "type": "string" }, "example": ["Coptic", "Cultural"] }
+        }
+      },
+
+      "ViewedHistoryItem": {
+        "type": "object",
+        "properties": {
+          "place_id":         { "type": "integer", "example": 4 },
+          "place_name":       { "type": "string",  "example": "Qaitbay Citadel" },
+          "place_rating":     { "type": "number",  "example": 4.70, "nullable": true },
+          "place_address":    { "type": "string",  "example": "Alexandria, Egypt", "nullable": true },
+          "place_thumbnail":  { "type": "string",  "example": "https://example.com/images/qaitbay.jpg", "nullable": true },
+          "place_categories": { "type": "array", "items": { "type": "string" }, "example": ["Historical", "Muslim"] },
+          "ViewedAt":         { "type": "string",  "format": "date-time", "example": "2026-04-25T10:30:00Z" }
+        }
+      }
+
+    }
+  },
+
+  "paths": {
+
+    "/profile/": {
+      "get": {
+        "tags": ["Profile"],
+        "summary": "Get current user's profile",
+        "description": "Returns full profile. `username` maps to USER.Name (Python field: Username). `nationality_id` and `nationality_name` come from NATIONALITIES FK. `age` is calculated from BirthDate.",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Profile data returned.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProfileResponse" },
+                "example": {
+                  "UserID": 42,
+                  "username": "Aisha_ahmed55",
+                  "First_Name": "Aisha",
+                  "Last_Name": "Ahmed",
+                  "Email": "aisha.ahmed@gmail.com",
+                  "BirthDate": "1997-03-20",
+                  "nationality_id": 47,
+                  "nationality_name": "Egyptian",
+                  "age": 28,
+                  "picture_url": "https://example.com/images/avatar.jpg"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated.",
+            "content": { "application/json": { "example": { "detail": "Authentication required." } } }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["Profile"],
+        "summary": "Update current user's profile",
+        "description": "Partial update — send only the fields to change. `Username` updates USER.Name column. `nationality_id` must be a valid NationalityID from GET /profile/nationalities/.",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "Username":       { "type": "string", "minLength": 2, "example": "Aisha_ahmed55", "description": "Username — stored in USER.Name column" },
+                  "First_Name":     { "type": "string", "minLength": 2, "example": "Aisha" },
+                  "Last_Name":      { "type": "string", "minLength": 2, "example": "Ahmed" },
+                  "BirthDate":      { "type": "string", "format": "date", "example": "1997-03-20", "nullable": true },
+                  "nationality_id": { "type": "integer", "example": 47, "nullable": true, "description": "FK to NATIONALITIES.NationalityID — get valid IDs from GET /profile/nationalities/" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Profile updated. Returns updated profile object.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Profile updated successfully.",
+                  "profile": {
+                    "UserID": 42,
+                    "username": "Aisha_ahmed55",
+                    "First_Name": "Aisha",
+                    "Last_Name": "Ahmed",
+                    "Email": "aisha.ahmed@gmail.com",
+                    "BirthDate": "1997-03-20",
+                    "nationality_id": 47,
+                    "nationality_name": "Egyptian",
+                    "age": 28,
+                    "picture_url": null
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "name_too_short":     { "value": { "Username":       ["Username must be at least 2 characters."] } },
+                  "first_name_short":   { "value": { "First_Name":     ["First name must be at least 2 characters."] } },
+                  "last_name_short":    { "value": { "Last_Name":      ["Last name must be at least 2 characters."] } },
+                  "invalid_nationality":{ "value": { "nationality_id": ["Invalid nationality selected."] } }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated.",
+            "content": { "application/json": { "example": { "detail": "Authentication required." } } }
+          }
+        }
+      }
+    },
+
+    "/profile/nationalities/": {
+      "get": {
+        "tags": ["Profile"],
+        "summary": "Get all nationalities (dropdown data)",
+        "description": "Returns all rows from NATIONALITIES table sorted alphabetically. Use these NationalityID values in PATCH /profile/ and POST /auth/signup/. **No authentication required.**",
+        "responses": {
+          "200": {
+            "description": "List of all nationalities.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/NationalityItem" } },
+                "example": [
+                  { "NationalityID": 12,  "Nationality_Name": "American" },
+                  { "NationalityID": 47,  "Nationality_Name": "Egyptian" },
+                  { "NationalityID": 101, "Nationality_Name": "French" }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/profile/interests/": {
+      "get": {
+        "tags": ["Profile"],
+        "summary": "Get current user's interests",
+        "description": "Returns categories from USER_INTEREST table joined with CATEGORY for names.",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "List of interest categories.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/InterestItem" } },
+                "example": [
+                  { "CategoryID": 1, "Name": "Historical" },
+                  { "CategoryID": 4, "Name": "Safari" },
+                  { "CategoryID": 9, "Name": "Coptic" }
+                ]
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated.",
+            "content": { "application/json": { "example": { "detail": "Authentication required." } } }
+          }
+        }
+      }
+    },
+
+    "/profile/favorites/": {
+      "get": {
+        "tags": ["Profile"],
+        "summary": "Get current user's favorites",
+        "description": "Returns favorites from FAVORITE table. Use `?type=place` (default) or `?type=event`.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["place", "event"], "default": "place" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of favorite places or events.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "places": {
+                    "summary": "?type=place (default)",
+                    "value": [
+                      {
+                        "FavoriteID": 1,
+                        "place_id": 10,
+                        "place_name": "Pyramids of Giza",
+                        "place_rating": 4.80,
+                        "place_address": "Giza, Egypt",
+                        "place_thumbnail": "https://example.com/images/pyramids.jpg",
+                        "place_categories": ["Historical", "Archaeological"]
+                      }
+                    ]
+                  },
+                  "events": {
+                    "summary": "?type=event",
+                    "value": [
+                      {
+                        "FavoriteID": 2,
+                        "event_id": 7,
+                        "event_name": "Luxor Hot Air Balloon Festival",
+                        "event_type": "Festival",
+                        "event_rating": 4.50,
+                        "event_address": "Luxor, Egypt",
+                        "event_thumbnail": "https://example.com/images/balloon.jpg",
+                        "event_categories": ["Cultural", "Ecotourism"]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated.",
+            "content": { "application/json": { "example": { "detail": "Authentication required." } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Profile"],
+        "summary": "Add a place or event to favorites",
+        "description": "Inserts a row into FAVORITE table. Send either `place_id` or `event_id`, not both.",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "place_id": { "type": "integer", "example": 10,   "nullable": true },
+                  "event_id": { "type": "integer", "example": null, "nullable": true }
+                }
+              },
+              "examples": {
+                "add_place": { "summary": "Add a place", "value": { "place_id": 10 } },
+                "add_event": { "summary": "Add an event", "value": { "event_id": 7 } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Added to favorites.",    "content": { "application/json": { "example": { "detail": "Added to favorites." } } } },
+          "200": { "description": "Already in favorites.", "content": { "application/json": { "example": { "detail": "Already in favorites." } } } },
+          "400": { "description": "Neither place_id nor event_id provided.", "content": { "application/json": { "example": { "detail": "place_id or event_id is required." } } } },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/profile/favorites/{item_id}/": {
+      "delete": {
+        "tags": ["Profile"],
+        "summary": "Remove a favorite",
+        "description": "Deletes a row from FAVORITE table by FavoriteID.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "description": "The FavoriteID to delete.", "schema": { "type": "integer", "example": 1 } }
+        ],
+        "responses": {
+          "204": { "description": "Removed from favorites." },
+          "404": { "description": "Not found.", "content": { "application/json": { "example": { "detail": "Entry not found." } } } },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/profile/wishlist/": {
+      "get": {
+        "tags": ["Profile"],
+        "summary": "Get current user's wish list",
+        "description": "Returns wish list from WISH_LIST table. Use `?type=place` (default) or `?type=event`.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["place", "event"], "default": "place" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of wish list places or events.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "places": {
+                    "summary": "?type=place (default)",
+                    "value": [
+                      {
+                        "ListID": 1,
+                        "place_id": 15,
+                        "place_name": "Karnak Temple",
+                        "place_rating": 4.90,
+                        "place_address": "Luxor, Egypt",
+                        "place_thumbnail": "https://example.com/images/karnak.jpg",
+                        "place_categories": ["Pharaonic", "Historical"]
+                      }
+                    ]
+                  },
+                  "events": {
+                    "summary": "?type=event",
+                    "value": [
+                      {
+                        "ListID": 3,
+                        "event_id": 5,
+                        "event_name": "Coptic Christmas Celebration",
+                        "event_type": "Celebration",
+                        "event_rating": 4.20,
+                        "event_address": "Cairo, Egypt",
+                        "event_thumbnail": "https://example.com/images/coptic.jpg",
+                        "event_categories": ["Coptic", "Cultural"]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      },
+      "post": {
+        "tags": ["Profile"],
+        "summary": "Add a place or event to wish list",
+        "description": "Inserts a row into WISH_LIST table. Send either `place_id` or `event_id`, not both.",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "place_id": { "type": "integer", "example": 15,   "nullable": true },
+                  "event_id": { "type": "integer", "example": null, "nullable": true }
+                }
+              },
+              "examples": {
+                "add_place": { "summary": "Add a place", "value": { "place_id": 15 } },
+                "add_event": { "summary": "Add an event", "value": { "event_id": 5 } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Added to wish list.",    "content": { "application/json": { "example": { "detail": "Added to wish list." } } } },
+          "200": { "description": "Already in wish list.", "content": { "application/json": { "example": { "detail": "Already in wish list." } } } },
+          "400": { "description": "Neither place_id nor event_id provided.", "content": { "application/json": { "example": { "detail": "place_id or event_id is required." } } } },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/profile/wishlist/{item_id}/": {
+      "delete": {
+        "tags": ["Profile"],
+        "summary": "Remove an item from wish list",
+        "description": "Deletes a row from WISH_LIST table by ListID.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "description": "The ListID to delete.", "schema": { "type": "integer", "example": 1 } }
+        ],
+        "responses": {
+          "204": { "description": "Removed from wish list." },
+          "404": { "description": "Not found.", "content": { "application/json": { "example": { "detail": "Entry not found." } } } },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/profile/history/": {
+      "get": {
+        "tags": ["Profile"],
+        "summary": "Get current user's viewed history",
+        "description": "Returns last 20 places viewed from VIEWED_HISTORY table, ordered most recent first.",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "List of recently viewed places (max 20).",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/ViewedHistoryItem" } },
+                "example": [
+                  {
+                    "place_id": 4,
+                    "place_name": "Qaitbay Citadel",
+                    "place_rating": 4.70,
+                    "place_address": "Alexandria, Egypt",
+                    "place_thumbnail": "https://example.com/images/qaitbay.jpg",
+                    "place_categories": ["Historical", "Muslim"],
+                    "ViewedAt": "2026-04-25T10:30:00Z"
+                  }
+                ]
+              }
+            }
+          },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      },
+      "post": {
+        "tags": ["Profile"],
+        "summary": "Record a place view",
+        "description": "Upserts a row in VIEWED_HISTORY — updates timestamp if already viewed, inserts new row otherwise.",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["place_id"],
+                "properties": {
+                  "place_id": { "type": "integer", "example": 4 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "View recorded.", "content": { "application/json": { "example": { "detail": "View recorded." } } } },
+          "400": { "description": "place_id missing.", "content": { "application/json": { "example": { "detail": "place_id is required." } } } },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/profile/history/{place_id}/": {
+      "delete": {
+        "tags": ["Profile"],
+        "summary": "Remove a place from viewed history",
+        "description": "Deletes the row from VIEWED_HISTORY for the given PlaceID.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          { "name": "place_id", "in": "path", "required": true, "description": "The PlaceID to remove from history.", "schema": { "type": "integer", "example": 4 } }
+        ],
+        "responses": {
+          "204": { "description": "Entry removed." },
+          "404": { "description": "Not found.", "content": { "application/json": { "example": { "detail": "Entry not found." } } } },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/profile/picture/": {
+      "post": {
+        "tags": ["Profile"],
+        "summary": "Upload or update profile picture",
+        "description": "Creates or replaces the user's profile picture in PROFILE_PICTURE table using an external image URL.",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["image_url"],
+                "properties": {
+                  "image_url": { "type": "string", "example": "https://example.com/images/avatar.jpg" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Picture uploaded (first time).",  "content": { "application/json": { "example": { "detail": "Picture updated successfully.", "image_url": "https://example.com/images/avatar.jpg" } } } },
+          "200": { "description": "Existing picture replaced.",      "content": { "application/json": { "example": { "detail": "Picture updated successfully.", "image_url": "https://example.com/images/avatar_new.jpg" } } } },
+          "400": { "description": "image_url missing.",              "content": { "application/json": { "example": { "detail": "image_url is required." } } } },
+          "401": { "description": "Not authenticated.",              "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      },
+      "delete": {
+        "tags": ["Profile"],
+        "summary": "Delete profile picture",
+        "description": "Deletes the user's profile picture row from PROFILE_PICTURE table.",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "204": { "description": "Picture deleted." },
+          "404": { "description": "No picture found.", "content": { "application/json": { "example": { "detail": "No picture to delete." } } } },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    }
+
+  }
+}

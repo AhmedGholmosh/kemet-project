@@ -1,0 +1,207 @@
+.journey-wrapper {
+  height: 100vh;
+  background: url("../assets/5.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Overlay فاتح */
+
+
+/* الكارد */
+.journey-card {
+  position: relative;
+  width: 950px;
+  padding: 40px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  color: #222;
+}
+
+/* العنوان */
+.journey-card h1 {
+  text-align: center;
+  color: #d4a937;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+/* الوصف */
+.journey-card p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 35px;
+}
+
+/* الفورم */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.field label {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* inputs */
+.field input,
+.field select {
+  width: 100%;
+  padding: 14px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #222;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border: 1px solid #d4a937;
+}
+
+/* التاريخ */
+.date-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-box span {
+  color: #888;
+}
+
+/* الرينج */
+input[type="range"] {
+  width: 100%;
+  margin-top: 10px;
+  accent-color: #d4a937;
+}
+
+/* قيمة البادجيت */
+.budget {
+  color: #d4a937;
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+/* company */
+.company-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.company-card {
+  flex: 1;
+  padding: 18px;
+  background: #f5f5f5;
+  text-align: center;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 1px solid transparent;
+}
+
+.company-card:hover {
+  border: 1px solid #d4a937;
+}
+
+.company-card.active {
+  border: 1px solid #d4a937;
+  color: #d4a937;
+  background: rgba(212, 169, 55, 0.1);
+}
+
+/* الزرار */
+.main-btn {
+  margin-top: 35px;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(90deg, #f1c96b, #e0b95a);
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #000;
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  transform: scale(1.02);
+}
+
+/* ── Interests section ───────────────────────────── */
+.interests-section {
+  margin-top: 30px;
+}
+
+.interests-label {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 10px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.interests-hint {
+  font-weight: normal;
+  text-transform: none;
+  color: #aaa;
+  font-size: 11px;
+}
+
+.interests-section .company-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.interests-section .company-card {
+  flex: 0 1 auto;
+  min-width: 100px;
+  padding: 12px 18px;
+  font-size: 13px;
+}
+
+/* ── Error banner ────────────────────────────────── */
+.journey-error {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc10744;
+  padding: 10px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ── Places per day badge ────────────────────────── */
+.ppd-badge {
+  padding: 14px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #d4a937;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ── Disabled button ─────────────────────────────── */
+.main-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}

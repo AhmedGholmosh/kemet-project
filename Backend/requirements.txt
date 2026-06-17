@@ -1,0 +1,11 @@
+Django>=4.2
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+mysqlclient
+python-dotenv
+redis
+PyJWT
+
+# Image processing — required for ImageField in profile_models.py
+Pillow>=10.0.0

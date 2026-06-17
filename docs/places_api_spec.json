@@ -1,0 +1,317 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Kemet — Places API",
+    "version": "1.0.0",
+    "description": "All endpoints for the Place detail page: view details, submit a rating, toggle favourite, toggle wishlist."
+  },
+  "servers": [
+    { "url": "http://localhost:8000", "description": "Local development server" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "TicketItem": {
+        "type": "object",
+        "properties": {
+          "ticket_type":     { "type": "string", "example": "Entrance" },
+          "ticket_category": { "type": "string", "example": "Adult" },
+          "price":           { "type": "string", "example": "200.00" },
+          "currency":        { "type": "string", "example": "EGP" }
+        }
+      },
+      "LocationData": {
+        "type": "object",
+        "properties": {
+          "address":     { "type": "string",  "example": "Tahrir Square, Cairo" },
+          "map_link":    { "type": "string",  "example": "https://maps.google.com/?q=..." },
+          "latitude":    { "type": "string",  "example": "30.047778" },
+          "longitude":   { "type": "string",  "example": "31.233333" },
+          "area":        { "type": "string",  "example": "Cairo" },
+          "governorate": { "type": "string",  "example": "Cairo" }
+        }
+      },
+      "RelatedPlace": {
+        "type": "object",
+        "properties": {
+          "place_id": { "type": "integer", "example": 14 },
+          "name":     { "type": "string",  "example": "Cairo Tower" },
+          "photo":    { "type": "string",  "nullable": true, "example": "https://example.com/photo.jpg" }
+        }
+      },
+      "PlaceDetail": {
+        "type": "object",
+        "properties": {
+          "place_id":            { "type": "integer", "example": 5 },
+          "name":                { "type": "string",  "example": "Egyptian Museum" },
+          "short_description":   { "type": "string",  "nullable": true, "example": "Home to the world's largest collection of ancient Egyptian antiquities." },
+          "description":         { "type": "string",  "nullable": true, "example": "The Egyptian Museum in Cairo is a museum dedicated to ancient Egyptian antiquities..." },
+          "opening_hours":       { "type": "string",  "nullable": true, "example": "from 09:00 am Last Entry 05:00 pm" },
+          "website":             { "type": "string",  "nullable": true, "example": "https://egymonuments.com" },
+          "average_rating":      { "type": "string",  "example": "4.70" },
+          "total_reviews":       { "type": "integer", "example": 312 },
+          "photos": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": ["https://example.com/img1.jpg", "https://example.com/img2.jpg"]
+          },
+          "tickets": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/TicketItem" }
+          },
+          "location": { "$ref": "#/components/schemas/LocationData" },
+          "related_places": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/RelatedPlace" },
+            "maxItems": 2
+          },
+          "user_has_favourited": {
+            "type": "boolean",
+            "description": "Always false if the request is unauthenticated.",
+            "example": false
+          },
+          "user_has_wishlisted": {
+            "type": "boolean",
+            "description": "Always false if the request is unauthenticated.",
+            "example": false
+          },
+          "user_rating": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The current user's own rating (1–5), or null if not yet rated / unauthenticated.",
+            "example": null
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/places/{place_id}/": {
+      "get": {
+        "summary": "Get Place Detail",
+        "description": "Returns all information for a single Place detail page. Works for unauthenticated users — user-specific flags (user_has_favourited, user_has_wishlisted, user_rating) will be false/null unless a valid Bearer token is sent.",
+        "tags": ["Places"],
+        "parameters": [
+          {
+            "name": "place_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 5
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Place detail data",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PlaceDetail" }
+              }
+            }
+          },
+          "404": {
+            "description": "Place not found",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Place not found." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/places/{place_id}/rate/": {
+      "post": {
+        "summary": "Rate a Place",
+        "description": "Submit or update the authenticated user's rating (1–5) for a place. Submitting again overwrites the previous rating. The response includes the updated average and total count.",
+        "tags": ["Places"],
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "place_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 5
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["rating"],
+                "properties": {
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5,
+                    "example": 4
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rating saved — returns updated stats",
+            "content": {
+              "application/json": {
+                "example": {
+                  "average_rating": "4.70",
+                  "total_reviews": 313,
+                  "your_rating": 4
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid rating value",
+            "content": {
+              "application/json": {
+                "example": { "rating": ["Ensure this value is less than or equal to 5."] }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Authentication required." }
+              }
+            }
+          },
+          "404": {
+            "description": "Place not found",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Place not found." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/places/{place_id}/favourite/": {
+      "post": {
+        "summary": "Toggle Favourite",
+        "description": "Adds the place to the user's favourites if it is not already there, or removes it if it is. The frontend should update the heart button based on the returned 'favourited' boolean. This list is used by the profile page.",
+        "tags": ["Places"],
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "place_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 5
+          }
+        ],
+        "requestBody": {
+          "description": "No body required.",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "description": "Favourite toggled",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "added": {
+                    "summary": "Place added to favourites",
+                    "value": { "favourited": true, "detail": "Added to favourites." }
+                  },
+                  "removed": {
+                    "summary": "Place removed from favourites",
+                    "value": { "favourited": false, "detail": "Removed from favourites." }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Authentication required." }
+              }
+            }
+          },
+          "404": {
+            "description": "Place not found",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Place not found." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/places/{place_id}/wishlist/": {
+      "post": {
+        "summary": "Toggle Wishlist",
+        "description": "Adds the place to the user's wishlist if it is not there, or removes it if it is. This list is used by the profile page (your friend building the profile page can read from the WISH_LIST table filtered by UserID).",
+        "tags": ["Places"],
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "place_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 5
+          }
+        ],
+        "requestBody": {
+          "description": "No body required.",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "description": "Wishlist toggled",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "added": {
+                    "summary": "Place added to wishlist",
+                    "value": { "wishlisted": true, "detail": "Added to wishlist." }
+                  },
+                  "removed": {
+                    "summary": "Place removed from wishlist",
+                    "value": { "wishlisted": false, "detail": "Removed from wishlist." }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Authentication required." }
+              }
+            }
+          },
+          "404": {
+            "description": "Place not found",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Place not found." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

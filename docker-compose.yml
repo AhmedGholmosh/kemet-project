@@ -1,0 +1,250 @@
+# ==============================================================================
+# KEMET — Production Docker Compose
+# All 7 services on a single custom bridge network with health-check gates.
+#
+# Usage:
+#   docker compose up -d --build
+#   docker compose logs -f
+#   docker compose down -v          # tear down + remove volumes
+# ==============================================================================
+
+services:
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # 1. MySQL 8.0
+  # ────────────────────────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: kemet-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-123456}
+      MYSQL_DATABASE: ${DB_NAME:-kemet}
+      MYSQL_USER: ${DB_USER:-kemet_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-123456}
+      MYSQL_CHARACTER_SET_SERVER: utf8mb4
+      MYSQL_COLLATION_SERVER: utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/Kemet.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks:
+      - kemet-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD:-123456}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # 2. Redis 7.0
+  # ────────────────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7.0-alpine
+    container_name: kemet-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - kemet-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # 3. Core API — Django + Gunicorn (Port 8000)
+  # ────────────────────────────────────────────────────────────────────────────
+  core-api:
+    build:
+      context: ./Backend
+      dockerfile: ../Dockerfile.django
+    container_name: kemet-core-api
+    restart: unless-stopped
+    env_file:
+      - .env
+      - ./Backend/.env
+    environment:
+      DB_HOST: mysql
+      REDIS_HOST: redis
+      ALLOWED_HOSTS: "*"
+      DEBUG: "False"
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_media:/app/media
+      - backend_static:/app/staticfiles
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - kemet-network
+    command: >
+      sh -c "
+        python manage.py collectstatic --noinput 2>/dev/null || true &&
+        python manage.py migrate --noinput &&
+        gunicorn config.wsgi:application
+          --bind 0.0.0.0:8000
+          --workers 4
+          --timeout 120
+          --access-logfile -
+          --error-logfile -
+      "
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # 4. AI Engine — FastAPI + Uvicorn (Port 8001)
+  # ────────────────────────────────────────────────────────────────────────────
+  ai-engine:
+    build:
+      context: ./AI
+      dockerfile: ../Dockerfile.fastapi
+      args:
+        REQUIREMENTS_FILE: requirements-ai.txt
+        APP_MODULE: "api:app"
+    container_name: kemet-ai-engine
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: mysql
+      REDIS_HOST: redis
+    ports:
+      - "8001:8001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - kemet-network
+    command: >
+      uvicorn api:app
+        --host 0.0.0.0
+        --port 8001
+        --workers 2
+        --timeout-keep-alive 120
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # 5. Chatbot Service — FastAPI + Uvicorn (Port 8002)
+  # ────────────────────────────────────────────────────────────────────────────
+  chatbot:
+    build:
+      context: ./AI/chatbot
+      dockerfile: ../../Dockerfile.fastapi
+      args:
+        REQUIREMENTS_FILE: requirements.txt
+        APP_MODULE: "chatbot_server:app"
+    container_name: kemet-chatbot
+    restart: unless-stopped
+    env_file:
+      - .env
+      - ./AI/chatbot/.env
+    environment:
+      DB_HOST: mysql
+      REDIS_HOST: redis
+    ports:
+      - "8002:8002"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - kemet-network
+    command: >
+      uvicorn chatbot_server:app
+        --host 0.0.0.0
+        --port 8002
+        --workers 2
+        --timeout-keep-alive 120
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # 6. Journey Planner — Django + Gunicorn (Port 8003)
+  # ────────────────────────────────────────────────────────────────────────────
+  journey-planner:
+    build:
+      context: ./AI/journey-planner
+      dockerfile: ../../Dockerfile.django
+    container_name: kemet-journey-planner
+    restart: unless-stopped
+    env_file:
+      - .env
+      - ./AI/journey-planner/.env
+    environment:
+      DB_HOST: mysql
+      REDIS_HOST: redis
+      ALLOWED_HOSTS: "*"
+      DEBUG: "False"
+    ports:
+      - "8003:8003"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - kemet-network
+    command: >
+      sh -c "
+        python manager.py collectstatic --noinput 2>/dev/null || true &&
+        python manager.py migrate --noinput &&
+        gunicorn config.wsgi:application
+          --bind 0.0.0.0:8003
+          --workers 2
+          --timeout 120
+          --access-logfile -
+          --error-logfile -
+      "
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # 7. Frontend — React + Vite (Nginx)
+  # ────────────────────────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: ../Dockerfile.react
+      args:
+        VITE_DJANGO_BASE: ""
+        VITE_FASTAPI_BASE: ""
+        VITE_JOURNEY_BASE: ""
+    container_name: kemet-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./proxy_params_kemet:/etc/nginx/proxy_params_kemet:ro
+      - backend_media:/usr/share/nginx/media:ro
+      - backend_static:/usr/share/nginx/static:ro
+    depends_on:
+      - core-api
+      - ai-engine
+      - chatbot
+      - journey-planner
+    networks:
+      - kemet-network
+
+# ==============================================================================
+# Volumes
+# ==============================================================================
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+  backend_media:
+    driver: local
+  backend_static:
+    driver: local
+
+# ==============================================================================
+# Networks
+# ==============================================================================
+networks:
+  kemet-network:
+    driver: bridge
+    name: kemet-network

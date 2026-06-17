@@ -1,0 +1,11 @@
+# AI Engine (FastAPI port 8001) — dependencies
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+pandas
+numpy
+scikit-learn
+scipy
+pyjwt
+python-dotenv

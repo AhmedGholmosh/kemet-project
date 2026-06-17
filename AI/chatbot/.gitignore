@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Environment
+.env
+*.env
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# FAISS / vector indexes
+faiss_index/
+*.index
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dev containers
+.devcontainer/
+
+# Local kemet repo clone
+kemet_repo/

@@ -1,0 +1,42 @@
+# ==============================================================================
+# .dockerignore — exclude from Docker build context
+# ==============================================================================
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+node_modules
+dist
+.env.local
+*.md
+*.pdf
+*.docx
+*.png
+*.jpg
+*.log
+*.aux
+*.toc
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.tex
+docs/
+database/
+.pytest_cache
+check_*.py
+fix*.py
+do_title*.py
+expand_doc*.py
+replace_*.py
+rewrite.py
+spec_replace.py
+tiny_replace.py
+view_table.py
+print_lines.py
+repr_lines.py
+exact_replace.py
+out.txt

@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kemet — Journey Assembly Tester</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-base:    #0d0f14;
+      --bg-surface: #13161d;
+      --bg-card:    #191c26;
+      --bg-input:   #1e2130;
+      --border:     #2a2f3e;
+      --border-lit: #3b4260;
+      --gold:       #e8b96a;
+      --gold-dim:   #a07840;
+      --cyan:       #4ad4c8;
+      --cyan-dim:   #2a8a82;
+      --rose:       #f06b7a;
+      --rose-dim:   #8a3a44;
+      --violet:     #9b7aff;
+      --text-1:     #e8eaf0;
+      --text-2:     #8a90a8;
+      --text-3:     #555c78;
+      --radius:     12px;
+      --radius-sm:  8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-1);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #0d0f14 0%, #16192a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--gold), #f5d78e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p {
+      font-size: 13px;
+      color: var(--text-3);
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      background: #3dd68c;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 0;
+      min-height: calc(100vh - 73px);
+    }
+
+    /* ── Sidebar / Form ── */
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 32px 24px;
+      overflow-y: auto;
+      position: sticky;
+      top: 73px;
+      height: calc(100vh - 73px);
+    }
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+    label span.required { color: var(--rose); }
+    label small {
+      font-weight: 400;
+      color: var(--text-3);
+      font-size: 11px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: var(--text-1);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--gold-dim);
+      box-shadow: 0 0 0 3px rgba(232,185,106,0.12);
+    }
+    input::placeholder { color: var(--text-3); }
+
+    .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .category-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+      font-size: 13px;
+    }
+    .category-chip input[type="checkbox"] { display: none; }
+    .category-chip.checked {
+      border-color: var(--gold-dim);
+      background: rgba(232,185,106,0.08);
+      color: var(--gold);
+    }
+    .chip-icon { font-size: 16px; }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    .api-url-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      word-break: break-all;
+      margin-bottom: 16px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1200;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(232,185,106,0.25);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-submit .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(26,18,0,0.3);
+      border-top-color: #1a1200;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn-clear {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.2s;
+    }
+    .btn-clear:hover {
+      border-color: var(--border-lit);
+      color: var(--text-1);
+    }
+
+    /* ── Main Results ── */
+    .main {
+      padding: 32px 40px;
+      overflow-y: auto;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 400px;
+      gap: 16px;
+      color: var(--text-3);
+      text-align: center;
+    }
+    .empty-icon { font-size: 56px; opacity: 0.4; }
+    .empty-state h2 { font-size: 20px; font-weight: 600; color: var(--text-2); }
+    .empty-state p { font-size: 14px; max-width: 320px; }
+
+    /* ── Summary Banner ── */
+    .summary-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .summary-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--cyan), var(--violet));
+    }
+    .stat-item { display: flex; flex-direction: column; gap: 4px; }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-1);
+      line-height: 1.1;
+    }
+    .stat-value.shortage { color: var(--rose); }
+    .stat-value.ok { color: var(--cyan); }
+    .stat-sub { font-size: 12px; color: var(--text-3); }
+
+    /* ── Warnings strip ── */
+    .warnings-section {
+      background: rgba(240,107,122,0.06);
+      border: 1px solid rgba(240,107,122,0.2);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .warnings-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rose);
+    }
+    .warning-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(240,107,122,0.1);
+      font-size: 13px;
+    }
+    .warning-item:last-child { border-bottom: none; }
+    .warning-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-hours { background: rgba(155,122,255,0.15); color: var(--violet); }
+    .badge-shortage { background: rgba(240,107,122,0.15); color: var(--rose); }
+    .warning-text { color: var(--text-2); }
+
+    /* ── Fallback trace ── */
+    .fallback-section {
+      background: rgba(74,212,200,0.05);
+      border: 1px solid rgba(74,212,200,0.18);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .fallback-header {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .fallback-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(74,212,200,0.1);
+      font-size: 13px;
+    }
+    .fallback-item:last-child { border-bottom: none; }
+    .fallback-name { font-weight: 500; }
+    .fallback-meta { display: flex; gap: 16px; color: var(--text-3); font-size: 12px; }
+
+    /* ── Day Cards ── */
+    .days-grid { display: flex; flex-direction: column; gap: 20px; }
+    .day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .day-card:hover { border-color: var(--border-lit); }
+    .day-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+    .day-number {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--gold-dim), rgba(160,120,64,0.5));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .day-info h3 { font-size: 15px; font-weight: 600; }
+    .day-info p { font-size: 12px; color: var(--text-3); }
+    .day-badge {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .badge-full { background: rgba(74,212,200,0.12); color: var(--cyan); }
+    .badge-partial { background: rgba(240,107,122,0.12); color: var(--rose); }
+    .badge-empty { background: rgba(255,255,255,0.06); color: var(--text-3); }
+
+    .day-places { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .day-empty {
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--text-3);
+      font-size: 13px;
+    }
+
+    /* ── Place Card ── */
+    .place-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+    .place-card:hover {
+      border-color: var(--gold-dim);
+      background: rgba(232,185,106,0.03);
+    }
+    .place-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      grid-column: 1 / -1;
+    }
+    .place-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+    .place-gov {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+    .place-score {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .place-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .meta-chip {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px;
+      color: var(--text-2);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+    .meta-chip .icon { font-size: 13px; }
+
+    /* Score bar */
+    .score-bars { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1; }
+    .score-bar-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .score-bar-label {
+      font-size: 11px; color: var(--text-3); width: 52px; text-align: right; flex-shrink: 0;
+    }
+    .score-bar-track {
+      flex: 1; height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%; border-radius: 3px;
+      transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .fill-cat    { background: linear-gradient(90deg, var(--gold), #f5d78e); }
+    .fill-budget { background: linear-gradient(90deg, var(--cyan), #7deee8); }
+    .fill-hours  { background: linear-gradient(90deg, var(--violet), #c3b2ff); }
+    .fill-duration { background: linear-gradient(90deg, #f06b7a, #ff9eaa); }
+    .score-bar-val { font-size: 11px; color: var(--text-3); width: 34px; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; }
+
+    .reason-summary {
+      font-size: 12px;
+      color: var(--text-3);
+      font-style: italic;
+      grid-column: 1 / -1;
+      margin-top: 4px;
+    }
+
+    /* ── Raw JSON toggle ── */
+    .raw-section {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .raw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .raw-header:hover { background: rgba(255,255,255,0.02); }
+    .raw-header-left { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+    .raw-toggle { font-size: 12px; color: var(--text-3); }
+    pre.raw-json {
+      padding: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--cyan);
+      overflow-x: auto;
+      line-height: 1.7;
+      display: none;
+      background: rgba(0,0,0,0.2);
+    }
+    pre.raw-json.open { display: block; }
+
+    /* ── Error state ── */
+    .error-box {
+      background: rgba(240,107,122,0.06);
+      border: 1px solid rgba(240,107,122,0.25);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .error-box h3 { color: var(--rose); font-size: 16px; margin-bottom: 8px; }
+    .error-box pre { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-2); white-space: pre-wrap; margin-top: 12px; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-lit); }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; }
+      header { padding: 16px 20px; }
+      .main { padding: 20px; }
+      .summary-banner { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">𓂀</div>
+  <div>
+    <h1>Kemet Journey Planner</h1>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
+    <div class="status-dot" id="statusDot"></div>
+    <p id="statusLabel">API: http://127.0.0.1:8000</p>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- ── SIDEBAR FORM ── -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Journey Parameters</div>
+
+    <div class="form-group">
+      <label for="budget">Budget (EGP) <span class="required">*</span></label>
+      <input type="number" id="budget" placeholder="e.g. 6000" min="1" step="100" value="6000" />
+    </div>
+
+    <div class="form-group">
+      <label>Travel Dates <span class="required">*</span> <small>(max 7 days)</small></label>
+      <div class="date-row">
+        <div>
+          <input type="date" id="startDate" value="2026-06-01" />
+        </div>
+        <div>
+          <input type="date" id="endDate" value="2026-06-04" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="governorate">Governorate <span class="required">*</span></label>
+      <select id="governorate">
+        <option value="" disabled selected>Loading governorates…</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Interest Categories <span class="required">*</span> <small>(pick 1–3)</small></label>
+      <div class="category-grid" id="categoryGrid">
+        <span style="color:var(--text-3);font-size:13px;grid-column:1/-1;text-align:center;padding:12px 0;">Loading categories…</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="placesPerDay">Places per Day <span class="required">*</span></label>
+      <input type="number" id="placesPerDay" value="3" min="1" max="10" />
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="api-url-box" id="apiUrlBox">POST /api/v1/journey/assemble/</div>
+
+    <button class="btn-submit" id="submitBtn" onclick="submitRequest()">
+      <div class="spinner" id="spinner"></div>
+      <span id="btnText">🗺️ Assemble Journey</span>
+    </button>
+    <button class="btn-clear" onclick="clearResults()">Clear results</button>
+  </aside>
+
+  <!-- ── MAIN RESULTS ── -->
+  <main class="main" id="mainArea">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">𓆙</div>
+      <h2>Ready to plan your journey</h2>
+      <p>Fill in the parameters on the left and click <strong>Assemble Journey</strong> to see the results.</p>
+    </div>
+    <div id="results" style="display:none;"></div>
+  </main>
+</div>
+
+<script>
+  const API_BASE = 'http://127.0.0.1:8000';
+
+  // ── Category icon mapping (fallback for common names) ──
+  const CATEGORY_ICONS = {
+    'historical': '🏛️', 'cultural': '🏺', 'religious': '⛪',
+    'nature': '🌿', 'arts': '🎨', 'food': '🍽️',
+    'adventure': '🧗', 'beach': '🏖️', 'desert': '🏜️',
+    'coptic': '✝️', 'islamic': '🕌', 'pharaonic': '🔺',
+    'medical': '🏥', 'nile': '🚢', 'entertainment': '🎡',
+    'shopping': '🛍️', 'sports': '⚽', 'museum': '🏛️',
+    'diving': '🤿', 'safari': '🦁', 'archaeological': '⛏️',
+    'ecotourism': '🌱', 'marine': '🐬', 'oasis': '🌴'
+  };
+  function getCategoryIcon(name) {
+    const key = name.toLowerCase().trim();
+    return CATEGORY_ICONS[key] || '📌';
+  }
+
+  // ── Load governorates from the DB ──
+  async function loadGovernorates() {
+    const select = document.getElementById('governorate');
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/governorates/`);
+      const data = await res.json();
+      select.innerHTML = '';
+      data.governorates.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g.governorate_id;
+        opt.textContent = g.name;
+        select.appendChild(opt);
+      });
+    } catch (err) {
+      select.innerHTML = '<option value="" disabled selected>Failed to load</option>';
+      console.error('Failed to load governorates:', err);
+    }
+  }
+
+  // ── Load categories from the DB ──
+  async function loadCategories() {
+    const grid = document.getElementById('categoryGrid');
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/categories/`);
+      const data = await res.json();
+      grid.innerHTML = '';
+      data.categories.forEach(c => {
+        const label = document.createElement('label');
+        label.className = 'category-chip';
+        label.dataset.id = c.category_id;
+        label.innerHTML = `<input type="checkbox" value="${c.category_id}" /><span class="chip-icon">${getCategoryIcon(c.name)}</span>${c.name}`;
+        grid.appendChild(label);
+      });
+      attachChipListeners();
+    } catch (err) {
+      grid.innerHTML = '<span style="color:var(--rose);font-size:13px;grid-column:1/-1;text-align:center;">Failed to load categories</span>';
+      console.error('Failed to load categories:', err);
+    }
+  }
+
+  // ── Category chip toggle logic ──
+  function attachChipListeners() {
+    document.querySelectorAll('.category-chip').forEach(chip => {
+      const cb = chip.querySelector('input[type="checkbox"]');
+      cb.addEventListener('change', () => {
+        const checkedCount = document.querySelectorAll('.category-chip.checked').length;
+        if (cb.checked && checkedCount >= 3) {
+          cb.checked = false;
+          chip.style.animation = 'none';
+          chip.style.borderColor = 'var(--rose)';
+          setTimeout(() => { chip.style.borderColor = ''; }, 800);
+          return;
+        }
+        if (cb.checked) {
+          chip.classList.add('checked');
+        } else {
+          chip.classList.remove('checked');
+        }
+      });
+    });
+  }
+
+  // ── Init: load data on page load ──
+  document.addEventListener('DOMContentLoaded', () => {
+    loadGovernorates();
+    loadCategories();
+  });
+
+  function getSelectedCategories() {
+    return [...document.querySelectorAll('.category-chip.checked')]
+      .map(c => parseInt(c.dataset.id));
+  }
+
+  function setLoading(on) {
+    const btn = document.getElementById('submitBtn');
+    const spinner = document.getElementById('spinner');
+    const text = document.getElementById('btnText');
+    btn.disabled = on;
+    spinner.style.display = on ? 'block' : 'none';
+    text.textContent = on ? 'Assembling…' : '🗺️ Assemble Journey';
+  }
+
+  function clearResults() {
+    document.getElementById('emptyState').style.display = '';
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('results').innerHTML = '';
+  }
+
+  async function submitRequest() {
+    const budget = parseFloat(document.getElementById('budget').value);
+    const startDate = document.getElementById('startDate').value;
+    const endDate = document.getElementById('endDate').value;
+    const governorateId = parseInt(document.getElementById('governorate').value);
+    const placesPerDay = parseInt(document.getElementById('placesPerDay').value);
+    const categories = getSelectedCategories();
+
+    if (!budget || !startDate || !endDate || !categories.length) {
+      alert('Please fill in all required fields and select at least one category.');
+      return;
+    }
+    if (categories.length > 3) {
+      alert('Please select at most 3 interest categories.');
+      return;
+    }
+
+    const payload = {
+      budget_journey: budget,
+      start_date: startDate,
+      end_date: endDate,
+      governorate_id: governorateId,
+      interest_category_ids: categories,
+      places_per_day: placesPerDay
+    };
+
+    setLoading(true);
+    const t0 = Date.now();
+
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/journey/assemble/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const elapsed = Date.now() - t0;
+      const data = await res.json();
+      renderResults(data, res.status, elapsed);
+    } catch (err) {
+      renderError(err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function scoreColor(score) {
+    if (score >= 0.9) return 'var(--cyan)';
+    if (score >= 0.7) return 'var(--gold)';
+    return 'var(--rose)';
+  }
+
+  function renderResults(data, status, elapsed) {
+    document.getElementById('emptyState').style.display = 'none';
+    const container = document.getElementById('results');
+    container.style.display = '';
+
+    if (status !== 200) {
+      container.innerHTML = `
+        <div class="error-box">
+          <h3>⚠️ HTTP ${status} — Validation Error</h3>
+          <p style="color:var(--text-2);font-size:14px;">${data.error || 'Unknown error'}</p>
+          <pre>${JSON.stringify(data.details || data, null, 2)}</pre>
+        </div>`;
+      return;
+    }
+
+    const s = data.summary;
+    const hasShortage = s.has_shortage;
+
+    let html = `
+      <div class="summary-banner">
+        <div class="stat-item">
+          <div class="stat-label">Total Days</div>
+          <div class="stat-value">${s.total_days}</div>
+          <div class="stat-sub">${data.days?.length ?? 0} days generated</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Total Places</div>
+          <div class="stat-value ${hasShortage ? 'shortage' : 'ok'}">${s.total_places}</div>
+          <div class="stat-sub">${hasShortage ? 'Shortage detected' : 'Fully booked'}</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Ticket Cost</div>
+          <div class="stat-value" style="font-size:22px;">${s.total_ticket_cost_egp} EGP</div>
+          <div class="stat-sub">Total estimated</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Status</div>
+          <div class="stat-value ${hasShortage ? 'shortage' : 'ok'}" style="font-size:18px;">${hasShortage ? '⚠ Shortage' : '✓ Complete'}</div>
+          <div class="stat-sub">Responded in ${elapsed}ms</div>
+        </div>
+      </div>`;
+
+    // Warnings
+    if (data.warnings && data.warnings.length > 0) {
+      html += `<div class="warnings-section">
+        <div class="warnings-header">⚠ ${data.warnings.length} Warning${data.warnings.length > 1 ? 's' : ''}</div>`;
+      data.warnings.forEach(w => {
+        const badge = w.type === 'hours_conflict'
+          ? `<span class="warning-badge badge-hours">Hours Conflict</span>`
+          : `<span class="warning-badge badge-shortage">Shortage</span>`;
+        const text = w.type === 'hours_conflict'
+          ? `Day ${w.day_number} — <strong>${w.place_name}</strong> cannot fit the scheduled slot`
+          : `Day ${w.day_number} — ${w.deficit} place${w.deficit > 1 ? 's' : ''} missing (insufficient inventory)`;
+        html += `<div class="warning-item">${badge}<span class="warning-text">${text}</span></div>`;
+      });
+      html += `</div>`;
+    }
+
+    // Fallback trace
+    if (data.fallback_trace && data.fallback_trace.length > 0) {
+      html += `<div class="fallback-section">
+        <div class="fallback-header">🌍 Geo-Expansion Used (${data.fallback_trace.length} nearby governorate${data.fallback_trace.length > 1 ? 's' : ''})</div>`;
+      data.fallback_trace.forEach(ft => {
+        html += `<div class="fallback-item">
+          <span class="fallback-name">${ft.governorate_name}</span>
+          <div class="fallback-meta">
+            <span>📍 ${ft.distance_km} km away</span>
+            <span>🏛 ${ft.places_contributed} place${ft.places_contributed !== 1 ? 's' : ''}</span>
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+    }
+
+    // Days
+    html += `<div class="days-grid">`;
+    (data.days || []).forEach(day => {
+      const placesCount = day.places.length;
+      const fullCount = (data.summary.total_days > 0) ? parseInt(document.getElementById('placesPerDay').value) : 3;
+      let badgeClass = 'badge-empty', badgeText = 'Empty day';
+      if (placesCount > 0 && placesCount < fullCount) { badgeClass = 'badge-partial'; badgeText = `${placesCount}/${fullCount} places`; }
+      else if (placesCount === fullCount) { badgeClass = 'badge-full'; badgeText = `${placesCount} places`; }
+      else if (placesCount === 0) { badgeClass = 'badge-empty'; badgeText = 'No places'; }
+
+      html += `
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-number">${day.day_number}</div>
+            <div class="day-info">
+              <h3>Day ${day.day_number}</h3>
+              <p>${new Date(day.date + 'T00:00:00').toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'})}</p>
+            </div>
+            <span class="day-badge ${badgeClass}">${badgeText}</span>
+          </div>`;
+
+      if (day.places.length === 0) {
+        html += `<div class="day-empty">😔 No places could be scheduled for this day</div>`;
+      } else {
+        html += `<div class="day-places">`;
+        day.places.forEach((p, idx) => {
+          const scorePercent = (p.total_score * 100).toFixed(1);
+          const compMap = {};
+          (p.score_components || []).forEach(c => { compMap[c.name] = c; });
+
+          html += `
+            <div class="place-card">
+              <div class="place-header">
+                <div>
+                  <div class="place-name">
+                    <span style="color:var(--text-3);font-size:12px;margin-right:6px;">#${idx+1}</span>
+                    ${p.name}
+                  </div>
+                  <div class="place-gov">📍 ${p.governorate_name}</div>
+                </div>
+              </div>
+
+              <div class="place-meta">
+                <div class="meta-chip"><span class="icon">🕐</span>${p.visit_start}</div>
+                <div class="meta-chip"><span class="icon">⏱</span>${p.duration_hours}h stay</div>
+                <div class="meta-chip"><span class="icon">🎟</span>${p.ticket_price_egp} EGP</div>
+              </div>
+            </div>`;
+        });
+        html += `</div>`;
+      }
+      html += `</div>`; // end day-card
+    });
+    html += `</div>`; // end days-grid
+
+    // Raw JSON
+    html += `
+      <div class="raw-section">
+        <div class="raw-header" onclick="toggleRaw(this)">
+          <div class="raw-header-left">📄 Raw JSON Response</div>
+          <span class="raw-toggle">▼ expand</span>
+        </div>
+        <pre class="raw-json">${escapeHtml(JSON.stringify(data, null, 2))}</pre>
+      </div>`;
+
+    container.innerHTML = html;
+    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderBar(label, val, cls) {
+    if (val === undefined || val === null) return '';
+    const pct = Math.min(100, (val / 0.5) * 100).toFixed(1);
+    return `
+      <div class="score-bar-row">
+        <div class="score-bar-label">${label}</div>
+        <div class="score-bar-track">
+          <div class="score-bar-fill ${cls}" style="width:${pct}%"></div>
+        </div>
+        <div class="score-bar-val">${val.toFixed(3)}</div>
+      </div>`;
+  }
+
+  function renderError(err) {
+    document.getElementById('emptyState').style.display = 'none';
+    const container = document.getElementById('results');
+    container.style.display = '';
+    container.innerHTML = `
+      <div class="error-box">
+        <h3>❌ Network Error</h3>
+        <p style="color:var(--text-2);font-size:14px;">Could not reach the API server. Make sure <code>python manage.py runserver</code> is running.</p>
+        <pre>${err.message}</pre>
+      </div>`;
+  }
+
+  function toggleRaw(header) {
+    const pre = header.nextElementSibling;
+    const toggle = header.querySelector('.raw-toggle');
+    pre.classList.toggle('open');
+    toggle.textContent = pre.classList.contains('open') ? '▲ collapse' : '▼ expand';
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // ── Ping API on load ──
+  (async function pingApi() {
+    const dot = document.getElementById('statusDot');
+    const label = document.getElementById('statusLabel');
+    try {
+      await fetch(`${API_BASE}/api/v1/journey/assemble/`, { method: 'POST', headers:{'Content-Type':'application/json'}, body:'{}', signal: AbortSignal.timeout(3000) });
+      dot.style.background = '#3dd68c';
+      label.textContent = `API: ${API_BASE} ✓`;
+    } catch {
+      dot.style.background = 'var(--rose)';
+      dot.style.animation = 'none';
+      label.textContent = `API: ${API_BASE} ✗ offline`;
+    }
+  })();
+</script>
+</body>
+</html>

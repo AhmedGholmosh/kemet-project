@@ -1,0 +1,211 @@
+.results-page {
+  padding: 40px 80px;
+  background: #f8f9fb;
+  min-height: 100vh;
+}
+
+.results-title {
+  margin-bottom: 40px;
+  font-size: 32px;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.package-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.package-card:hover {
+  transform: translateY(-6px);
+}
+
+.package-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.location {
+  margin: 10px 0;
+  color: #777;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.pagination {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.pagination button {
+  margin: 0 8px;
+  padding: 8px 14px;
+  border: none;
+  background: #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pagination button.active {
+  background: #000;
+  color: #fff;
+}
+
+.no-results {
+  font-size: 18px;
+}
+
+
+
+.error-box {
+  padding: 20px;
+  background: #ffe5e5;
+  color: #c00;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.skeleton-card {
+  height: 260px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.details-btn {
+  padding: 8px 16px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 70px;
+  background: linear-gradient(135deg, #d0872ec1, #D0872E);
+  color: white;
+
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.details-btn:hover {
+  transform: translateY(-2px);
+}
+/* ================= Responsive ================= */
+
+/* شاشات لابتوب صغيرة */
+@media (max-width: 1200px) {
+  .results-page {
+    padding: 40px 50px;
+  }
+}
+
+/* تابلت */
+@media (max-width: 992px) {
+  .results-page {
+    padding: 30px 40px;
+  }
+
+  .results-title {
+    font-size: 26px;
+  }
+
+  .package-card img {
+    height: 180px;
+  }
+
+  .details-btn {
+    margin-top: 40px;
+  }
+}
+
+/* موبايل كبير */
+@media (max-width: 768px) {
+  .results-page {
+    padding: 25px 20px;
+  }
+
+  .results-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .results-title {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .card-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .details-btn {
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .package-card img {
+    height: 170px;
+  }
+}
+
+/* موبايل صغير */
+@media (max-width: 480px) {
+  .results-page {
+    padding: 20px 15px;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .package-card img {
+    height: 160px;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+
+  .pagination button {
+    padding: 6px 10px;
+    margin: 5px;
+  }
+}

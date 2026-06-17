@@ -1,0 +1,68 @@
+# ==============================================================================
+# Dockerfile.fastapi — Generic production Dockerfile for FastAPI ASGI services
+# Used by: AI Engine (port 8001) and Chatbot Service (port 8002)
+#
+# Build args:
+#   REQUIREMENTS_FILE — path to requirements.txt relative to build context
+#   APP_MODULE        — uvicorn module string, e.g. "api:app"
+# ==============================================================================
+
+FROM python:3.12-slim AS builder
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+ARG REQUIREMENTS_FILE=requirements.txt
+
+# Install build dependencies for mysqlclient / PyMySQL and scientific packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    default-libmysqlclient-dev \
+    pkg-config \
+    gfortran \
+    libopenblas-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY ${REQUIREMENTS_FILE} requirements.txt
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir uvicorn[standard]
+
+# ──────────────────────────────────────────────────────────────────────────────
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Runtime dependencies only
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    default-libmysqlclient-dev \
+    libopenblas0 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create a non-root user
+RUN groupadd -r kemet && useradd -r -g kemet -d /app -s /sbin/nologin kemet
+
+WORKDIR /app
+
+# Copy installed packages from builder
+COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+COPY --from=builder /usr/local/bin /usr/local/bin
+
+# Copy application source code
+COPY . .
+
+RUN chown -R kemet:kemet /app
+
+USER kemet
+
+# Default port — overridden per service in docker-compose
+EXPOSE 8001
+
+# Default command (overridden in docker-compose.yml per service)
+ARG APP_MODULE="api:app"
+ENV APP_MODULE=${APP_MODULE}
+CMD uvicorn ${APP_MODULE} --host 0.0.0.0 --port 8001 --workers 2

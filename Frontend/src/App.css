@@ -1,0 +1,434 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.app {
+  height: 80vh;
+}
+body {
+  overflow-x: hidden;
+  margin: 0;
+  
+}
+
+.register h1{
+  margin-bottom: 3vh;
+}
+
+/* HERO */
+
+.hero {
+  height: 90vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+/* VIDEO */
+
+.video-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.5));
+  z-index: 1;
+}
+
+/* HERO TEXT POSITION */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  color: white;
+  text-align: left;
+  width: calc(100% - 160px);
+  max-width: 1200px;
+}
+
+
+.subtitle {
+  font-size: 20px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.hero-content h1 {
+  font-size: 56px;
+  margin-top: 10px;
+}
+
+.hero-content span {
+  text-decoration: underline;
+  color: #d0872ec1;
+}
+
+/* SEARCH BOX FLOAT */
+
+.search-box {
+  position: relative;
+  z-index: 15;
+  width: calc(100% - 160px);
+  max-width: 1200px;
+  margin-top: 3rem;
+
+  background: white;
+  border-radius: 14px;
+  padding: 20px 25px;
+
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ROW */
+
+.search-row {
+  display: flex;
+  gap: 30px;
+  
+}
+
+/* INPUT GROUP */
+
+.input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #fff;
+  
+}
+
+.input-group input {
+  background: #f3f3f3;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 18px;
+  
+}
+
+/* PRICE */
+
+.price-group input {
+  background: transparent;
+}
+
+.price-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* BUTTON CENTER */
+
+.filter-btn {
+  display: block;
+  margin: 25px auto 0;
+  background: #D0872E;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 5px;
+}
+
+
+
+
+
+
+
+
+
+
+/* smooth animation لكل حاجة */
+
+a, button, li {
+  transition: all 0.25s ease;
+}
+
+
+
+
+
+/* FILTER BUTTON */
+
+.filter-btn {
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.filter-btn:hover {
+  transform: scale(1.02);
+}
+
+/* INPUT HOVER */
+
+.input-group input:hover {
+  background: #e8e8e8;
+}
+
+.input-group input:focus {
+  outline: none;
+  background: #e0e0e0;
+}
+
+/* LOGO HOVER */
+
+.logo {
+  cursor: pointer;
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+
+
+
+
+
+
+
+
+
+/* ===== RANGE COLOR ===== */
+
+/* Chrome / Edge / Safari */
+
+.price-group input[type="range"] {
+  appearance: none;
+-webkit-appearance: none;
+
+  height: 6px;
+  border-radius: 10px;
+  background: #ddd;
+  cursor: pointer;
+}
+
+/* الخط اللي اتحرك عليه */
+
+.price-group input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 10px;
+  background: #ddd;
+}
+
+/* الدائرة */
+
+.price-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #D0872E;
+  margin-top: -6px;
+  cursor: pointer;
+}
+
+/* Firefox */
+
+.price-group input[type="range"]::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #D0872E;
+  border: none;
+}
+
+.price-group input[type="range"]::-moz-range-progress {
+  background: #D0872E;
+  height: 6px;
+}
+
+
+
+/* container ثابت */
+
+.logo {
+  height: 60px;        /* مساحة ثابتة */
+  display: flex;
+  align-items: center;
+}
+
+/* الصورة تكبر جواها */
+
+.logo img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  transform: scale(1.7);   /* كبر اللوجو */
+  transform-origin: left center;
+}
+
+
+.logo img:hover {
+  transform: scale(1.8);
+}
+
+
+
+
+
+
+
+
+/* DATE INPUT FIX */
+
+.date-input {
+  background: #f3f3f3;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 18px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* يشيل ال icon القديم في بعض المتصفحات */
+
+.date-input::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+
+
+
+
+/* ======== MEDIA QUERIES للتجاوب بدون تغيير الكود الأصلي ======== */
+
+/* Tablets / laptops صغيرة */
+@media (max-width: 1024px) {
+  .hero-content {
+    width: calc(100% - 100px);
+  }
+
+  .hero-content h1 {
+    font-size: 48px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .search-box {
+    width: calc(100% - 100px);
+  }
+
+  .search-row {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+/* Tablets صغيرة وLarge Phones */
+@media (max-width: 768px) {
+  .hero-content {
+    width: calc(100% - 80px);
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .search-box {
+    width: calc(100% - 80px);
+  }
+}
+
+/* Phones متوسطة */
+@media (max-width: 480px) {
+  .hero-content {
+    width: calc(100% - 40px);
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .search-box {
+    width: calc(100% - 40px);
+    margin-top: 1.5rem;
+  }
+
+  .search-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .filter-btn {
+    width: 100%;
+  }
+}
+
+/* Phones صغيرة جداً */
+@media (max-width: 360px) {
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Auth field-level error messages ── */
+.field-error {
+  color: #e74c3c;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ── Password strength indicator colours ── */
+.password_strength.weak   { color: #e74c3c; }
+.password_strength.medium { color: #f39c12; }
+.password_strength.strong { color: #27ae60; }
+
+/* ── Fade-in animation shared by modals ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
+

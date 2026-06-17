@@ -1,0 +1,150 @@
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+        * {
+          box-sizing: border-box;
+          font-family: 'Poppins', sans-serif;
+        }
+
+        .ts-section {
+          background: #f2f2f2;
+          padding: 100px 0;
+        }
+
+        .ts-container {
+          width: 1200px;
+          margin: auto;
+          text-align: center;
+          position: relative;
+        }
+
+        .ts-subtitle {
+          color: #f4a825;
+          font-size: 14px;
+          margin-bottom: 10px;
+          display: block;
+        }
+
+        .ts-title {
+          font-size: 32px;
+          font-weight: 600;
+          margin-bottom: 60px;
+        }
+
+        .ts-swiper {
+          padding-bottom: 70px;
+        }
+
+        .ts-card {
+          background: #fff;
+          padding: 35px;
+          border-radius: 12px;
+          text-align: left;
+          box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+          transition: 0.4s ease;
+          height: 100%;
+        }
+
+        .ts-card:hover {
+          transform: translateY(-6px);
+        }
+
+        .ts-card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 18px;
+        }
+
+        .ts-profile {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+        }
+
+        .ts-profile img {
+          width: 45px;
+          height: 45px;
+          border-radius: 50%;
+        }
+
+        .ts-profile h4 {
+          font-size: 15px;
+          font-weight: 600;
+        }
+
+        .ts-profile span {
+          font-size: 13px;
+          color: #777;
+        }
+
+        .ts-stars {
+          color: #f4a825;
+          font-size: 14px;
+        }
+
+        .ts-card p {
+          font-size: 14px;
+          color: #666;
+          line-height: 1.7;
+        }
+
+        /* arrows outside */
+        .ts-prev,
+        .ts-next {
+          position: absolute;
+          top: 55%;
+          transform: translateY(-50%);
+          width: 45px;
+          height: 45px;
+        
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 15px;
+          cursor: pointer;
+          transition: 0.3s ease;
+          z-index: 10;
+        }
+
+        .ts-prev {
+          left: -70px;
+        }
+
+        .ts-next {
+          right: -70px;
+        }
+
+      
+
+        /* pagination */
+        .ts-pagination {
+      
+          text-align: center;
+        }
+
+        .ts-pagination .swiper-pagination-bullet {
+          background: #ccc;
+          opacity: 1;
+        }
+
+        .ts-pagination .swiper-pagination-bullet-active {
+          background: #f4a825;
+        }
+
+        /* responsive */
+        @media (max-width: 1300px) {
+          .ts-container {
+            width: 95%;
+          }
+          .ts-prev { left: -20px; }
+          .ts-next { right: -20px; }
+        }
+
+        @media (max-width: 768px) {
+          .ts-prev, .ts-next {
+            display: none;
+          }
+        }
+  

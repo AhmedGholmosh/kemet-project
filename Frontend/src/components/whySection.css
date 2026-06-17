@@ -1,0 +1,86 @@
+.egyptSection_wrapper {
+  min-height: 100vh;
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 20px;
+   font-family: "Segoe UI", sans-serif;
+}
+
+.egyptSection_inner {
+  max-width: 1000px;
+  width: 100%;
+  text-align: center;
+}
+
+.egyptSection_subtitle {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #121212;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.egyptSection_title {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 42px;
+  color: #d0872ec1;
+  margin-bottom: 30px;
+}
+
+.egyptSection_textRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  margin-bottom: 50px;
+}
+
+.egyptSection_text {
+  width: 60%;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #212121;
+  text-align: left;
+}
+
+/* Video */
+
+.egyptSection_videoBox {
+  position: relative;
+}
+
+.egyptSection_video {
+  width: 100%;
+  display: block;
+  border-radius: 9px;
+  height:auto;
+}
+
+.egyptSection_playOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.egyptSection_playButton {
+  width: 90px;
+  height: 90px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  position: relative;
+}
+
+.egyptSection_playButton::after {
+  content: "";
+  position: absolute;
+  left: 36px;
+  top: 28px;
+  border-left: 22px solid #000;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+}

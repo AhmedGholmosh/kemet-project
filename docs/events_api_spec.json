@@ -1,0 +1,318 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Kemet — Events API",
+    "version": "1.0.0",
+    "description": "All endpoints for the Event detail page: view details, submit a rating, toggle favourite, toggle wishlist."
+  },
+  "servers": [
+    { "url": "http://localhost:8000", "description": "Local development server" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "TicketItem": {
+        "type": "object",
+        "properties": {
+          "ticket_type":     { "type": "string", "example": "Standard" },
+          "ticket_category": { "type": "string", "example": "Adult" },
+          "price":           { "type": "string", "example": "3350.00" },
+          "currency":        { "type": "string", "example": "EGP" }
+        }
+      },
+      "LocationData": {
+        "type": "object",
+        "properties": {
+          "address":     { "type": "string",  "nullable": true, "example": "Cairo Festival City" },
+          "map_link":    { "type": "string",  "nullable": true, "example": "https://www.google.com/maps/search/..." },
+          "latitude":    { "type": "string",  "example": "30.047778" },
+          "longitude":   { "type": "string",  "example": "31.233333" },
+          "area":        { "type": "string",  "nullable": true, "example": "Cairo" },
+          "governorate": { "type": "string",  "nullable": true, "example": "Cairo" }
+        }
+      },
+      "RelatedEvent": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "integer", "example": 7 },
+          "name":     { "type": "string",  "example": "Luxor Hot Air Balloon Festival" },
+          "photo":    { "type": "string",  "nullable": true, "example": "https://example.com/photo.jpg" }
+        }
+      },
+      "EventDetail": {
+        "type": "object",
+        "properties": {
+          "event_id":          { "type": "integer", "example": 1 },
+          "name":              { "type": "string",  "example": "Mohamed Hamaki" },
+          "event_type":        { "type": "string",  "nullable": true, "example": "Summer Concert" },
+          "start_date":        { "type": "string",  "nullable": true, "example": "2026-07-09" },
+          "start_time":        { "type": "string",  "nullable": true, "example": "18:00:00" },
+          "short_description": { "type": "string",  "nullable": true, "example": "An unforgettable summer night with Mohamed Hamaki." },
+          "description":       { "type": "string",  "nullable": true, "example": "Mohamed Hamaki returns to Cairo for a spectacular summer concert..." },
+          "average_rating":    { "type": "string",  "example": "4.80" },
+          "total_reviews":     { "type": "integer", "example": 145 },
+          "photos": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": ["https://example.com/img1.jpg"]
+          },
+          "tickets": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/TicketItem" }
+          },
+          "location": { "$ref": "#/components/schemas/LocationData" },
+          "related_events": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/RelatedEvent" },
+            "maxItems": 2
+          },
+          "user_has_favourited": {
+            "type": "boolean",
+            "description": "Always false if the request is unauthenticated.",
+            "example": false
+          },
+          "user_has_wishlisted": {
+            "type": "boolean",
+            "description": "Always false if the request is unauthenticated.",
+            "example": false
+          },
+          "user_rating": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The current user's own rating (1–5), or null if not yet rated / unauthenticated.",
+            "example": null
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/events/{event_id}/": {
+      "get": {
+        "summary": "Get Event Detail",
+        "description": "Returns all information for a single Event detail page. Works for unauthenticated users — user-specific flags will be false/null unless a valid Bearer token is sent.",
+        "tags": ["Events"],
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 1
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Event detail data",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/EventDetail" }
+              }
+            }
+          },
+          "404": {
+            "description": "Event not found",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Event not found." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{event_id}/rate/": {
+      "post": {
+        "summary": "Rate an Event",
+        "description": "Submit or update the authenticated user's rating (1–5) for an event. Submitting again overwrites the previous rating. Returns the updated average and total count.",
+        "tags": ["Events"],
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["rating"],
+                "properties": {
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5,
+                    "example": 5
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rating saved — returns updated stats",
+            "content": {
+              "application/json": {
+                "example": {
+                  "average_rating": "4.80",
+                  "total_reviews": 146,
+                  "your_rating": 5
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid rating value",
+            "content": {
+              "application/json": {
+                "example": { "rating": ["Ensure this value is less than or equal to 5."] }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Authentication required." }
+              }
+            }
+          },
+          "404": {
+            "description": "Event not found",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Event not found." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{event_id}/favourite/": {
+      "post": {
+        "summary": "Toggle Favourite",
+        "description": "Adds the event to the user's favourites if not already there, or removes it if it is. The frontend updates the heart button based on the returned 'favourited' boolean. This list is used by the profile page.",
+        "tags": ["Events"],
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "description": "No body required.",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "description": "Favourite toggled",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "added": {
+                    "summary": "Event added to favourites",
+                    "value": { "favourited": true, "detail": "Added to favourites." }
+                  },
+                  "removed": {
+                    "summary": "Event removed from favourites",
+                    "value": { "favourited": false, "detail": "Removed from favourites." }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Authentication required." }
+              }
+            }
+          },
+          "404": {
+            "description": "Event not found",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Event not found." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{event_id}/wishlist/": {
+      "post": {
+        "summary": "Toggle Wishlist",
+        "description": "Adds the event to the user's wishlist if not there, or removes it if it is. Used by the profile page (filter WISH_LIST table by UserID and EventID).",
+        "tags": ["Events"],
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "description": "No body required.",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "description": "Wishlist toggled",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "added": {
+                    "summary": "Event added to wishlist",
+                    "value": { "wishlisted": true, "detail": "Added to wishlist." }
+                  },
+                  "removed": {
+                    "summary": "Event removed from wishlist",
+                    "value": { "wishlisted": false, "detail": "Removed from wishlist." }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Authentication required." }
+              }
+            }
+          },
+          "404": {
+            "description": "Event not found",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Event not found." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

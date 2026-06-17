@@ -1,0 +1,530 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Kemet API",
+    "version": "3.0.0",
+    "description": "Full API specification for the Kemet Egypt tourism platform.\n\n## Authentication Flow\n1. `GET /auth/nationalities/` — fetch nationality list for signup dropdown\n2. `POST /auth/signup/` — submit registration form (nationality sent as integer ID)\n3. `POST /auth/verify-otp/` — verify OTP, user created in DB, tokens returned\n4. `GET /auth/categories/` — fetch interest categories\n5. `POST /auth/interests/` — save user interests (min 3)\n6. `POST /auth/signin/` — sign in, get tokens + redirect_to\n\n## Nationality Dropdown (Frontend Implementation Note)\nThe frontend must call `GET /auth/nationalities/` when the signup form loads.\nRender the response as a searchable dropdown (e.g. react-select or similar):\n- Display: `Nationality_Name`\n- Submit value: `NationalityID` (integer)\n- Enable client-side filtering so typing 'e' shows all names starting with 'e',\n  typing 'egyptian' shows the Egyptian entry, etc.\n- The user picks one entry; send its `NationalityID` as `nationality_id` in the signup body."
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:8000", "description": "Local development server" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "schemas": {
+
+      "Nationality": {
+        "type": "object",
+        "properties": {
+          "NationalityID":   { "type": "integer", "example": 64 },
+          "Nationality_Name": { "type": "string",  "example": "Egyptian" }
+        }
+      },
+
+      "Governorate": {
+        "type": "object",
+        "properties": {
+          "GovernorateID":   { "type": "integer", "example": 1 },
+          "GovernorateName": { "type": "string",  "example": "Cairo" }
+        }
+      },
+
+      "Area": {
+        "type": "object",
+        "properties": {
+          "AreaID":        { "type": "integer", "example": 1 },
+          "Name":          { "type": "string",  "example": "Maadi" },
+          "GovernorateID": { "type": "integer", "example": 1 }
+        }
+      },
+
+      "Location": {
+        "type": "object",
+        "properties": {
+          "LocationID": { "type": "integer", "example": 1 },
+          "AreaID":     { "type": "integer", "example": 1 },
+          "Latitude":   { "type": "number",  "example": 30.04442000, "description": "decimal(11,8)" },
+          "Longitude":  { "type": "number",  "example": 31.23571200, "description": "decimal(11,8)" },
+          "Address":    { "type": "string",  "example": "Tahrir Square, Cairo" },
+          "MapLink":    { "type": "string",  "example": "https://maps.google.com/?q=30.044420,31.235712" }
+        }
+      },
+
+      "Category": {
+        "type": "object",
+        "properties": {
+          "CategoryID": { "type": "integer", "example": 1 },
+          "Name":       { "type": "string",  "example": "Historical" }
+        }
+      },
+
+      "Place": {
+        "type": "object",
+        "properties": {
+          "PlaceID":          { "type": "integer", "example": 1 },
+          "Name":             { "type": "string",  "example": "Pyramids of Giza" },
+          "LocationID":       { "type": "integer", "example": 1 },
+          "Description":      { "type": "string",  "example": "One of the Seven Wonders of the Ancient World." },
+          "ShortDescription": { "type": "string",  "example": "Ancient wonder in Giza.", "nullable": true },
+          "OpeningHours":     { "type": "string",  "example": "08:00 - 17:00", "nullable": true },
+          "Website":          { "type": "string",  "example": "https://www.sca.gov.eg", "nullable": true },
+          "AverageRating":    { "type": "number",  "example": 4.80 },
+          "TotalReviews":     { "type": "integer", "example": 340 },
+          "opening_time":     { "type": "string",  "format": "time", "example": "08:00:00", "nullable": true },
+          "closing_time":     { "type": "string",  "format": "time", "example": "17:00:00", "nullable": true },
+          "duration":         { "type": "integer", "example": 120, "description": "Suggested visit duration in minutes", "nullable": true }
+        }
+      },
+
+      "Event": {
+        "type": "object",
+        "properties": {
+          "EventID":       { "type": "integer", "example": 1 },
+          "Name":          { "type": "string",  "example": "Nile Festival 2026" },
+          "EventType":     { "type": "string",  "example": "Festival", "nullable": true },
+          "StartDate":     { "type": "string",  "format": "date", "example": "2026-07-15" },
+          "StartTime":     { "type": "string",  "format": "time", "example": "18:00:00" },
+          "LocationID":    { "type": "integer", "example": 3 },
+          "AverageRating": { "type": "number",  "example": 4.5 },
+          "TotalReviews":  { "type": "integer", "example": 120 }
+        }
+      },
+
+      "Role": {
+        "type": "object",
+        "properties": {
+          "RoleID":   { "type": "integer", "example": 2 },
+          "RoleName": { "type": "string",  "example": "User" }
+        }
+      },
+
+      "User": {
+        "type": "object",
+        "description": "USER table. Nationality is now a FK to NATIONALITIES (NationalityID).",
+        "properties": {
+          "UserID":        { "type": "integer", "example": 42 },
+          "Name":          { "type": "string",  "example": "AhmedH", "description": "Stored in USER.Name column (Username in ORM)" },
+          "First_Name":    { "type": "string",  "example": "Ahmed" },
+          "Last_Name":     { "type": "string",  "example": "Hassan" },
+          "Email":         { "type": "string",  "format": "email", "example": "ahmed@gmail.com" },
+          "BirthDate":     { "type": "string",  "format": "date",  "example": "1998-05-14", "nullable": true },
+          "NationalityID": { "type": "integer", "example": 64, "description": "FK → NATIONALITIES.NationalityID", "nullable": true },
+          "RoleID":        { "type": "integer", "example": 2 }
+        }
+      },
+
+      "UserClicks": {
+        "type": "object",
+        "properties": {
+          "ClickID":    { "type": "integer", "example": 1 },
+          "UserID":     { "type": "integer", "example": 42, "nullable": true },
+          "CategoryID": { "type": "integer", "example": 3, "nullable": true },
+          "ClickTime":  { "type": "string",  "format": "date-time", "example": "2026-05-01T14:23:00Z" }
+        }
+      },
+
+      "PlaceCategory": {
+        "type": "object",
+        "properties": {
+          "PlaceCategoryID": { "type": "integer", "example": 1 },
+          "PlaceID":         { "type": "integer", "example": 1 },
+          "CategoryID":      { "type": "integer", "example": 1 }
+        }
+      },
+
+      "EventCategory": {
+        "type": "object",
+        "properties": {
+          "EventCategoryID": { "type": "integer", "example": 1 },
+          "EventID":         { "type": "integer", "example": 1 },
+          "CategoryID":      { "type": "integer", "example": 1 }
+        }
+      },
+
+      "UserInterest": {
+        "type": "object",
+        "properties": {
+          "UserInterestID": { "type": "integer", "example": 1 },
+          "UserID":         { "type": "integer", "example": 42 },
+          "CategoryID":     { "type": "integer", "example": 1 }
+        }
+      },
+
+      "PlaceReview": {
+        "type": "object",
+        "properties": {
+          "ReviewID": { "type": "integer", "example": 1 },
+          "UserID":   { "type": "integer", "example": 42 },
+          "PlaceID":  { "type": "integer", "example": 1 },
+          "rating":   { "type": "integer", "minimum": 1, "maximum": 5, "example": 5, "description": "tinyint — column name is lowercase 'rating'" }
+        }
+      },
+
+      "EventReview": {
+        "type": "object",
+        "properties": {
+          "ReviewID": { "type": "integer", "example": 1 },
+          "UserID":   { "type": "integer", "example": 42 },
+          "EventID":  { "type": "integer", "example": 1 },
+          "rating":   { "type": "integer", "minimum": 1, "maximum": 5, "example": 4, "description": "tinyint — column name is lowercase 'rating'" }
+        }
+      },
+
+      "Favorite": {
+        "type": "object",
+        "properties": {
+          "FavoriteID": { "type": "integer", "example": 1 },
+          "UserID":     { "type": "integer", "example": 42, "nullable": true },
+          "PlaceID":    { "type": "integer", "example": 1,  "nullable": true },
+          "EventID":    { "type": "integer", "example": null, "nullable": true }
+        }
+      },
+
+      "WishList": {
+        "type": "object",
+        "properties": {
+          "ListID":  { "type": "integer", "example": 1 },
+          "UserID":  { "type": "integer", "example": 42,   "nullable": true },
+          "PlaceID": { "type": "integer", "example": 1,    "nullable": true },
+          "EventID": { "type": "integer", "example": null, "nullable": true }
+        }
+      },
+
+      "PhotoPlace": {
+        "type": "object",
+        "properties": {
+          "ImageID":  { "type": "integer", "example": 1 },
+          "PlaceID":  { "type": "integer", "example": 1 },
+          "ImageURL": { "type": "string",  "example": "https://example.com/images/pyramids.jpg" }
+        }
+      },
+
+      "PhotoEvent": {
+        "type": "object",
+        "properties": {
+          "ImageID":  { "type": "integer", "example": 1 },
+          "EventID":  { "type": "integer", "example": 1 },
+          "ImageURL": { "type": "string",  "example": "https://example.com/images/nile-festival.jpg" }
+        }
+      },
+
+      "TicketType": {
+        "type": "object",
+        "properties": {
+          "TicketTypeID": { "type": "integer", "example": 1 },
+          "Name":         { "type": "string",  "example": "Standard" }
+        }
+      },
+
+      "TicketCategory": {
+        "type": "object",
+        "properties": {
+          "TicketCategoryID": { "type": "integer", "example": 1 },
+          "TicketTypeID":     { "type": "integer", "example": 1 },
+          "Name":             { "type": "string",  "example": "Adult" }
+        }
+      },
+
+      "TicketPlace": {
+        "type": "object",
+        "properties": {
+          "TicketID":         { "type": "integer", "example": 1 },
+          "PlaceID":          { "type": "integer", "example": 1 },
+          "TicketCategoryID": { "type": "integer", "example": 1 },
+          "Price":            { "type": "number",  "example": 200.00 },
+          "Currency":         { "type": "string",  "example": "USD", "description": "Default is USD (matches DB)" }
+        }
+      },
+
+      "TicketEvent": {
+        "type": "object",
+        "properties": {
+          "TicketID":         { "type": "integer", "example": 1 },
+          "EventID":          { "type": "integer", "example": 1 },
+          "TicketCategoryID": { "type": "integer", "example": 1 },
+          "Price":            { "type": "number",  "example": 150.00 },
+          "Currency":         { "type": "string",  "example": "USD", "description": "Default is USD (matches DB)" }
+        }
+      }
+
+    }
+  },
+
+  "paths": {
+
+    "/auth/nationalities/": {
+      "get": {
+        "tags": ["Authentication"],
+        "summary": "Signup helper — list all nationalities for dropdown",
+        "description": "Returns all 195 rows from NATIONALITIES table ordered alphabetically.\n\n**Frontend usage:**\n- Call this when the signup page loads (before user starts filling the form)\n- Render result as a searchable dropdown (e.g. react-select)\n- Display field: `Nationality_Name`\n- Value field: `NationalityID` (this integer is what you send to `/auth/signup/`)\n- Implement client-side search: typing 'e' filters to names starting with 'e', typing 'egyptian' narrows to one result\n- User selects one entry; store its `NationalityID` and send it as `nationality_id` in the signup request body\n\nNo authentication required.",
+        "responses": {
+          "200": {
+            "description": "Full list of nationalities.",
+            "content": {
+              "application/json": {
+                "example": [
+                  { "NationalityID": 64,  "Nationality_Name": "Egyptian" },
+                  { "NationalityID": 76,  "Nationality_Name": "French" },
+                  { "NationalityID": 83,  "Nationality_Name": "German" },
+                  { "NationalityID": 91,  "Nationality_Name": "Greek" }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/auth/signup/": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Step 1 — Register a new user",
+        "description": "Validates the registration form, caches all data in Redis, sends a 5-digit OTP to the email.\n\nNothing is written to the USER table until OTP is verified.\n\n**Password rules:** min 8 chars, at least one uppercase, one lowercase, one digit.\n**Username rules:** min 6 chars, at least one uppercase, no spaces.\n**nationality_id:** integer FK from `/auth/nationalities/` — optional.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "first_name", "last_name", "email", "password", "confirm_password"],
+                "properties": {
+                  "username":         { "type": "string",  "example": "AhmedH",          "description": "Min 6 chars, 1 uppercase, no spaces. Stored in USER.Name column." },
+                  "first_name":       { "type": "string",  "example": "Ahmed",            "description": "Min 2 chars." },
+                  "last_name":        { "type": "string",  "example": "Hassan",           "description": "Min 2 chars." },
+                  "email":            { "type": "string",  "format": "email", "example": "ahmed@gmail.com" },
+                  "password":         { "type": "string",  "example": "Secret@123",       "description": "Min 8 chars, 1 uppercase, 1 lowercase, 1 digit." },
+                  "confirm_password": { "type": "string",  "example": "Secret@123" },
+                  "birth_date":       { "type": "string",  "format": "date", "example": "1998-05-14", "nullable": true, "description": "Optional." },
+                  "nationality_id":   { "type": "integer", "example": 64, "nullable": true, "description": "Optional. NationalityID from GET /auth/nationalities/ dropdown." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OTP sent to user email.",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Verification code sent to your email." }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "email_taken":      { "value": { "email":    ["An account with this email already exists."] } },
+                  "username_taken":   { "value": { "username": ["This name is already taken."] } },
+                  "password_mismatch":{ "value": { "confirm_password": ["Passwords do not match."] } },
+                  "weak_password":    { "value": { "password": ["Password must contain at least one uppercase letter."] } },
+                  "bad_nationality":  { "value": { "nationality_id": ["Invalid nationality selected."] } }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Email sending failed — check .env SMTP settings."
+          }
+        }
+      }
+    },
+
+    "/auth/verify-otp/": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Step 2 — Verify OTP and create user in USER table",
+        "description": "Validates the 5-digit OTP against Redis.\n- On success: writes the user to the USER table, clears Redis keys, returns JWT tokens.\n- OTP expires after 5 minutes.\n- The returned `access` token must be stored by the frontend and sent as `Authorization: Bearer <token>` for protected endpoints.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "otp"],
+                "properties": {
+                  "email": { "type": "string", "format": "email", "example": "ahmed@gmail.com" },
+                  "otp":   { "type": "string", "minLength": 5, "maxLength": 5, "example": "83921" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User written to USER table. Tokens returned.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail":  "Email verified. Please select your interests.",
+                  "user_id": 42,
+                  "access":  "<jwt_access_token>",
+                  "refresh": "<jwt_refresh_token>"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Wrong or expired OTP.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "expired": { "value": { "detail": "OTP has expired. Please sign up again." } },
+                  "wrong":   { "value": { "detail": "Invalid OTP. Please try again." } },
+                  "lost":    { "value": { "detail": "Session data lost. Please sign up again." } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/auth/categories/": {
+      "get": {
+        "tags": ["Authentication"],
+        "summary": "Step 3 helper — list all categories for interest selection",
+        "description": "Returns all rows from CATEGORY table. No authentication required.",
+        "responses": {
+          "200": {
+            "description": "List of categories.",
+            "content": {
+              "application/json": {
+                "example": [
+                  { "CategoryID": 1, "Name": "Historical" },
+                  { "CategoryID": 2, "Name": "Beach" },
+                  { "CategoryID": 3, "Name": "Safari" },
+                  { "CategoryID": 4, "Name": "Cultural" },
+                  { "CategoryID": 5, "Name": "Nile" }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/auth/interests/": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Step 3 — Save user interests (min 3)",
+        "description": "Bulk-inserts rows into USER_INTEREST.\n- Minimum 3 category IDs required.\n- No maximum limit.\n- No duplicates allowed.\n- Can only be submitted once per user (calling again returns 400).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["user_id", "category_ids"],
+                "properties": {
+                  "user_id":      { "type": "integer", "example": 42, "description": "UserID returned from /auth/verify-otp/" },
+                  "category_ids": {
+                    "type": "array",
+                    "items": { "type": "integer" },
+                    "minItems": 3,
+                    "example": [1, 3, 5],
+                    "description": "At least 3 CategoryID values, no duplicates."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Interests saved.",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Interests saved. Welcome to Kemet!" }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "too_few":        { "value": { "category_ids": ["You must select at least 3 interests."] } },
+                  "duplicates":     { "value": { "category_ids": ["Duplicate interests are not allowed."] } },
+                  "already_saved":  { "value": { "detail": "Interests already saved. You cannot change them from this page." } },
+                  "invalid_ids":    { "value": { "detail": "Invalid category IDs: {99}" } }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "UserID not found.",
+            "content": {
+              "application/json": {
+                "example": { "detail": "User not found." }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/auth/signin/": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Sign in — authenticate and get JWT tokens",
+        "description": "Checks Email + Password against USER table.\n- `redirect_to` tells the frontend where to navigate: `'home'` for regular users (RoleID=2), `'admin'` for admins (RoleID=1).\n- Store the returned `access` token in localStorage/sessionStorage.\n- The error message is intentionally generic — the backend never reveals whether the email or the password was wrong.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email":    { "type": "string", "format": "email", "example": "ahmed@gmail.com" },
+                  "password": { "type": "string", "example": "Secret@123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authenticated successfully.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "regular_user": {
+                    "value": {
+                      "redirect_to": "home",
+                      "user_id": 42,
+                      "name": "AhmedH",
+                      "access":  "<jwt_access_token>",
+                      "refresh": "<jwt_refresh_token>"
+                    }
+                  },
+                  "admin_user": {
+                    "value": {
+                      "redirect_to": "admin",
+                      "user_id": 1,
+                      "name": "AdminUser",
+                      "access":  "<jwt_access_token>",
+                      "refresh": "<jwt_refresh_token>"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Wrong credentials.",
+            "content": {
+              "application/json": {
+                "example": { "detail": "Email or password is incorrect." }
+              }
+            }
+          }
+        }
+      }
+    }
+
+  }
+}

@@ -1,0 +1,452 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* =========================
+   FPS SLIDER SECTION
+========================= */
+
+.fps-section *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+.fps-section{
+  width:100%;
+  min-height:100vh;
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  transition:.4s ease;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.fps-container{
+  width:90%;
+  margin:0 auto;
+  padding-top:60px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.fps-hero{
+  height:40vh;
+  position:relative;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.fps-content{
+  position:relative;
+
+  color: #ffffff;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+
+  text-align:center;
+  max-width:600px;
+}
+
+.fps-content h3{
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  font-weight:400;
+
+  opacity:.8;
+  margin-bottom:10px;
+}
+
+.fps-content h1{
+  font-family:'Playfair Display',serif;
+  font-size:72px;
+  font-weight:700;
+  color: #ffe6c2;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  margin-bottom:15px;
+}
+
+.fps-content p{
+  font-size:15px;
+  line-height:1.7;
+  opacity:.9;
+
+  margin-bottom:30px;
+}
+
+.fps-btn{
+  padding:12px 30px;
+
+  border:none;
+  border-radius:30px;
+
+  background:#d6a57c;
+  color:#fff;
+
+  font-size:14px;
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.fps-btn:hover{
+  background:#b5835a;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.fps-header{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  margin-top:60px;
+  margin-bottom:40px;
+}
+
+.fps-header h2{
+  font-size:28px;
+  font-weight:600;
+  color:#fff;
+}
+
+.fps-subtitle{
+ color: #f5f5f5;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  font-size:13px;
+  letter-spacing:2px;
+  margin-top:5px;
+}
+
+/* =========================
+   SWIPER
+========================= */
+
+.fps-swiper{
+  padding:30px 0 50px !important;
+  cursor:grab;
+}
+
+.fps-swiper:active{
+  cursor:grabbing;
+}
+
+.fps-swiper .swiper-slide{
+  display:flex;
+  justify-content:center;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.fps-card{
+  width:200px;
+  margin:auto;
+
+  text-decoration:none;
+  color:#fff;
+
+  display:block;
+}
+
+.fps-image-box{
+  position:relative;
+
+  width:200px;
+  height:200px;
+
+  border-radius:50%;
+  overflow:hidden;
+}
+
+.fps-image{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  transition:.4s;
+}
+
+.fps-card:hover .fps-image{
+  transform:scale(1.1);
+}
+
+/* =========================
+   PLUS ICON
+========================= */
+
+.fps-plus{
+  position:absolute;
+
+  bottom:10px;
+  left:10px;
+
+  width:45px;
+  height:45px;
+
+  background:#111;
+
+  border-radius:50%;
+  border:1px solid #666;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:30px;
+  color:#fff;
+
+  z-index:2000;
+}
+
+/* =========================
+   RANK
+========================= */
+
+.fps-rank{
+  margin-top:15px;
+
+  font-size:18px;
+  color:#fff;
+}
+
+.fps-rank span{
+  color:#2ecc71;
+  font-size:14px;
+  margin-left:4px;
+}
+
+.fps-down{
+  color:#e74c3c !important;
+}
+
+.fps-name{
+  margin-top:5px;
+
+  font-size:16px;
+  color:#fff;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.fps-swiper .swiper-pagination{
+  position:relative;
+  margin-top:30px;
+}
+
+.fps-swiper .swiper-pagination-bullet{
+  width:10px;
+  height:10px;
+
+  background:#555;
+
+  opacity:1;
+}
+
+.fps-swiper .swiper-pagination-bullet-active{
+  background:#f1c40f;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.fps-swiper .swiper-button-next,
+.fps-swiper .swiper-button-prev{
+  color:#fff;
+}
+
+.fps-swiper .swiper-button-next{
+  right:0;
+}
+
+.fps-swiper .swiper-button-prev{
+  left:0;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width:1200px){
+
+  .fps-content h1{
+    font-size:60px;
+  }
+
+}
+
+@media (max-width:900px){
+
+  .fps-content h1{
+    font-size:52px;
+  }
+
+  .fps-content h3{
+    font-size:22px;
+  }
+
+}
+
+@media (max-width:768px){
+
+  .fps-content{
+    max-width:90%;
+  }
+
+  .fps-content h1{
+    font-size:42px;
+  }
+
+  .fps-content p{
+    font-size:14px;
+  }
+
+  .fps-image-box{
+    width:180px;
+    height:180px;
+  }
+
+  .fps-card{
+    width:180px;
+  }
+
+}
+
+@media (max-width:480px){
+
+  .fps-hero{
+    height:35vh;
+  }
+
+  .fps-content h1{
+    font-size:34px;
+  }
+
+  .fps-content h3{
+    font-size:18px;
+  }
+
+  .fps-header h2{
+    font-size:22px;
+  }
+
+  .fps-image-box{
+    width:160px;
+    height:160px;
+  }
+
+  .fps-card{
+    width:160px;
+  }
+
+}
+/* ROW */
+.fps-bottom-row{
+  display:flex;
+  align-items:center;   /* 👈 أهم سطر: يخلي الاسم في نص الدائرة */
+  justify-content:flex-start;
+  gap:12px;
+  margin-top:12px;
+}
+
+/* CIRCLE */
+.fps-rating-circle{
+  position:relative;
+  width:55px;
+  height:55px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.fps-rating-circle svg{
+  position:absolute;
+  top:0;
+  left:0;
+  transform:rotate(-90deg);
+}
+
+.fps-rating-circle span{
+  font-size:12px;
+  font-weight:600;
+  color:#fff;
+}
+
+/* NAME */
+.fps-name{
+  font-size:15px;
+  color:#fff;
+  line-height:1;
+}
+
+/* SVG COLORS */
+.fps-rating-bg{
+  fill:none;
+  stroke:#333;
+  stroke-width:6;
+}
+
+.fps-rating-progress{
+  fill:none;
+  stroke:#fff;
+  stroke-width:6;
+  stroke-linecap:round;
+
+  stroke-dasharray:188.5;
+  transition:.6s ease;
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+
+@media (max-width:768px){
+
+  .fps-rating-circle{
+    width:48px;
+    height:48px;
+  }
+
+  .fps-rating-circle span{
+    font-size:11px;
+  }
+
+  .fps-name{
+    font-size:13px;
+  }
+
+  .fps-bottom-row{
+    gap:10px;
+  }
+}
+
+@media (max-width:480px){
+
+  .fps-rating-circle{
+    width:44px;
+    height:44px;
+  }
+
+  .fps-name{
+    font-size:12px;
+  }
+}

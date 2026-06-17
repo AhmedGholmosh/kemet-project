@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+openai
+faiss-cpu
+sentence-transformers
+SQLAlchemy
+PyMySQL
+pandas
+sqlglot
+python-dotenv
+tiktoken

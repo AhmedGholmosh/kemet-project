@@ -1,0 +1,14 @@
+# Django Core & REST API Framework
+Django>=6.0.0
+djangorestframework>=3.15.0
+
+# Database Connectors
+mysqlclient>=2.2.0
+
+# Testing and Automation
+pytest>=8.0.0
+pytest-django>=4.8.0
+
+# Utilities
+cryptography>=42.0.0
+python-dotenv>=1.0.1

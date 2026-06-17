@@ -1,0 +1,103 @@
+[
+  {
+    "model": "journey_planner.user",
+    "pk": 1,
+    "fields": {
+      "name": "Test User",
+      "first_name": "Test",
+      "last_name": "User",
+      "email": "test@example.com",
+      "password": "hashedpassword",
+      "birth_date": "1990-01-01"
+    }
+  },
+  {
+    "model": "journey_planner.governorate",
+    "pk": 1,
+    "fields": {
+      "name": "Cairo"
+    }
+  },
+  {
+    "model": "journey_planner.area",
+    "pk": 1,
+    "fields": {
+      "name": "Downtown",
+      "governorate": 1
+    }
+  },
+  {
+    "model": "journey_planner.location",
+    "pk": 1,
+    "fields": {
+      "area": 1,
+      "latitude": "30.04442000",
+      "longitude": "31.23571200"
+    }
+  },
+  {
+    "model": "journey_planner.category",
+    "pk": 1,
+    "fields": {
+      "name": "History"
+    }
+  },
+  {
+    "model": "journey_planner.category",
+    "pk": 2,
+    "fields": {
+      "name": "Culture"
+    }
+  },
+  {
+    "model": "journey_planner.place",
+    "pk": 1,
+    "fields": {
+      "name": "Egyptian Museum",
+      "location": 1,
+      "opening_time": "09:00:00",
+      "closing_time": "17:00:00",
+      "duration": 3
+    }
+  },
+  {
+    "model": "journey_planner.placecategory",
+    "pk": 1,
+    "fields": {
+      "place": 1,
+      "category": 1
+    }
+  },
+  {
+    "model": "journey_planner.ticketplace",
+    "pk": 1,
+    "fields": {
+      "place": 1,
+      "price_egp": "200.00",
+      "currency": "EGP"
+    }
+  },
+  {
+    "model": "journey_planner.journey",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "start_date": "2026-06-01",
+      "end_date": "2026-06-03",
+      "selected_governorate": 1,
+      "budget_egp": "1000.00",
+      "places_per_day": 2,
+      "interest_1_category": 1,
+      "status": "validated"
+    }
+  },
+  {
+    "model": "journey_planner.journeyday",
+    "pk": 1,
+    "fields": {
+      "journey": 1,
+      "day_number": 1,
+      "date": "2026-06-01"
+    }
+  }
+]

@@ -1,0 +1,601 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Kemet API — home Module",
+    "version": "4.0.0",
+    "description": "API specification for the home app. Authentication via JWT: Authorization: Bearer <access_token>"
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:8000", "description": "Local development server" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT access token from /auth/signin/ or /auth/verify-otp/. Format: Bearer <token>"
+      }
+    },
+    "schemas": {
+
+      "GovernorateItem": {
+        "type": "object",
+        "properties": {
+          "GovernorateID":   { "type": "integer", "example": 1 },
+          "GovernorateName": { "type": "string",  "example": "Cairo" }
+        }
+      },
+
+      "AreaItem": {
+        "type": "object",
+        "properties": {
+          "AreaID": { "type": "integer", "example": 3 },
+          "Name":   { "type": "string",  "example": "Giza" }
+        }
+      },
+
+      "CategoryItem": {
+        "type": "object",
+        "properties": {
+          "CategoryID": { "type": "integer", "example": 1 },
+          "Name":       { "type": "string",  "example": "Historical" }
+        }
+      },
+
+      "PlaceListItem": {
+        "type": "object",
+        "properties": {
+          "PlaceID":          { "type": "integer", "example": 10 },
+          "Name":             { "type": "string",  "example": "Pyramids of Giza" },
+          "Description":      { "type": "string",  "example": "One of the Seven Wonders of the Ancient World.", "nullable": true },
+          "AverageRating":    { "type": "number",  "example": 4.80, "nullable": true },
+          "TotalReviews":     { "type": "integer", "example": 320, "nullable": true },
+          "OpeningHours":     { "type": "string",  "example": "08:00 - 17:00", "nullable": true },
+          "Website":          { "type": "string",  "example": "https://egyptianmuseums.net", "nullable": true },
+          "governorate_id":   { "type": "integer", "example": 1, "nullable": true },
+          "governorate_name": { "type": "string",  "example": "Cairo", "nullable": true },
+          "area_id":          { "type": "integer", "example": 3, "nullable": true },
+          "area_name":        { "type": "string",  "example": "Giza", "nullable": true },
+          "address":          { "type": "string",  "example": "Al Haram, Giza", "nullable": true },
+          "thumbnail":        { "type": "string",  "example": "https://example.com/images/pyramids.jpg", "nullable": true },
+          "min_price":        { "type": "string",  "example": "200.00", "nullable": true, "description": "Lowest ticket price as string, null if no tickets" },
+          "currency":         { "type": "string",  "example": "EGP", "nullable": true },
+          "categories":       { "type": "array", "items": { "type": "string" }, "example": ["Historical", "Archaeological"] }
+        }
+      },
+
+      "PlaceDetailItem": {
+        "allOf": [
+          { "$ref": "#/components/schemas/PlaceListItem" },
+          {
+            "type": "object",
+            "properties": {
+              "photos":   { "type": "array", "items": { "type": "string" }, "example": ["https://example.com/img1.jpg", "https://example.com/img2.jpg"] },
+              "tickets":  { "type": "array", "items": { "$ref": "#/components/schemas/TicketItem" } },
+              "map_link": { "type": "string",  "example": "https://maps.google.com/?q=29.9792,31.1342", "nullable": true },
+              "lat":      { "type": "number",  "example": 29.979200, "nullable": true },
+              "lng":      { "type": "number",  "example": 31.134200, "nullable": true }
+            }
+          }
+        ]
+      },
+
+      "EventListItem": {
+        "type": "object",
+        "properties": {
+          "EventID":          { "type": "integer", "example": 7 },
+          "Name":             { "type": "string",  "example": "Luxor Hot Air Balloon Festival" },
+          "EventType":        { "type": "string",  "example": "Festival", "nullable": true },
+          "StartDate":        { "type": "string",  "format": "date", "example": "2026-02-02", "nullable": true },
+          "StartTime":        { "type": "string",  "example": "09:00:00", "nullable": true },
+          "AverageRating":    { "type": "number",  "example": 4.50, "nullable": true },
+          "TotalReviews":     { "type": "integer", "example": 150, "nullable": true },
+          "governorate_id":   { "type": "integer", "example": 4, "nullable": true },
+          "governorate_name": { "type": "string",  "example": "Luxor", "nullable": true },
+          "area_id":          { "type": "integer", "example": 11, "nullable": true },
+          "area_name":        { "type": "string",  "example": "East Bank", "nullable": true },
+          "address":          { "type": "string",  "example": "Luxor City, Luxor", "nullable": true },
+          "thumbnail":        { "type": "string",  "example": "https://example.com/images/balloon.jpg", "nullable": true },
+          "min_price":        { "type": "string",  "example": "500.00", "nullable": true, "description": "Lowest ticket price as string, null if no tickets" },
+          "currency":         { "type": "string",  "example": "EGP", "nullable": true },
+          "categories":       { "type": "array", "items": { "type": "string" }, "example": ["Cultural", "Ecotourism"] }
+        }
+      },
+
+      "EventDetailItem": {
+        "allOf": [
+          { "$ref": "#/components/schemas/EventListItem" },
+          {
+            "type": "object",
+            "properties": {
+              "photos":   { "type": "array", "items": { "type": "string" }, "example": ["https://example.com/img1.jpg", "https://example.com/img2.jpg"] },
+              "tickets":  { "type": "array", "items": { "$ref": "#/components/schemas/TicketItem" } },
+              "map_link": { "type": "string",  "example": "https://maps.google.com/?q=25.6872,32.6396", "nullable": true },
+              "lat":      { "type": "number",  "example": 25.687200, "nullable": true },
+              "lng":      { "type": "number",  "example": 32.639600, "nullable": true }
+            }
+          }
+        ]
+      },
+
+      "TicketItem": {
+        "type": "object",
+        "properties": {
+          "TicketID": { "type": "integer", "example": 1 },
+          "category": { "type": "string",  "example": "Adult" },
+          "type":     { "type": "string",  "example": "Standard" },
+          "price":    { "type": "string",  "example": "200.00" },
+          "currency": { "type": "string",  "example": "EGP" }
+        }
+      },
+
+      "PlaceReviewItem": {
+        "type": "object",
+        "properties": {
+          "ReviewID":      { "type": "integer", "example": 101 },
+          "reviewer_name": { "type": "string",  "example": "Aisha Ahmed" },
+          "reviewer_pic":  { "type": "string",  "example": "https://example.com/images/avatar.jpg", "nullable": true },
+          "rating":        { "type": "number",  "example": 4.5 },
+          "place_name":    { "type": "string",  "example": "Pyramids of Giza" }
+        }
+      },
+
+      "EventReviewItem": {
+        "type": "object",
+        "properties": {
+          "ReviewID":      { "type": "integer", "example": 202 },
+          "reviewer_name": { "type": "string",  "example": "Mohamed Ali" },
+          "reviewer_pic":  { "type": "string",  "example": "https://example.com/images/avatar2.jpg", "nullable": true },
+          "rating":        { "type": "number",  "example": 5.0 },
+          "event_name":    { "type": "string",  "example": "Luxor Hot Air Balloon Festival" }
+        }
+      },
+
+      "PaginatedPlaceList": {
+        "type": "object",
+        "properties": {
+          "count":    { "type": "integer", "example": 45 },
+          "next":     { "type": "string",  "example": "http://127.0.0.1:8000/explore/search/?page=2", "nullable": true },
+          "previous": { "type": "string",  "example": null, "nullable": true },
+          "results":  { "type": "array", "items": { "$ref": "#/components/schemas/PlaceListItem" } }
+        }
+      },
+
+      "PaginatedEventList": {
+        "type": "object",
+        "properties": {
+          "count":    { "type": "integer", "example": 18 },
+          "next":     { "type": "string",  "example": "http://127.0.0.1:8000/explore/search/?type=event&page=2", "nullable": true },
+          "previous": { "type": "string",  "example": null, "nullable": true },
+          "results":  { "type": "array", "items": { "$ref": "#/components/schemas/EventListItem" } }
+        }
+      }
+
+    }
+  },
+
+  "paths": {
+
+    "/explore/governorates/": {
+      "get": {
+        "tags": ["Explore — Dropdowns"],
+        "summary": "List governorates that have places or events",
+        "description": "Returns only governorates that actually contain places or events. Frontend uses this to populate the Destination dropdown in the hero search bar.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "type", "in": "query", "required": false,
+            "description": "Filter by entity type. Default: place.",
+            "schema": { "type": "string", "enum": ["place", "event"], "default": "place" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of governorates returned.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/GovernorateItem" } },
+                "example": [
+                  { "GovernorateID": 1, "GovernorateName": "Cairo" },
+                  { "GovernorateID": 4, "GovernorateName": "Luxor" }
+                ]
+              }
+            }
+          },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/explore/areas/": {
+      "get": {
+        "tags": ["Explore — Dropdowns"],
+        "summary": "List areas inside a governorate that have places or events",
+        "description": "Returns only areas inside the chosen governorate that contain places or events, so empty options never appear in the dropdown.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "governorate_id", "in": "query", "required": true,
+            "description": "GovernorateID to filter areas by.",
+            "schema": { "type": "integer", "example": 1 }
+          },
+          {
+            "name": "type", "in": "query", "required": false,
+            "description": "Filter by entity type. Default: place.",
+            "schema": { "type": "string", "enum": ["place", "event"], "default": "place" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of areas returned.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/AreaItem" } },
+                "example": [
+                  { "AreaID": 3, "Name": "Giza" },
+                  { "AreaID": 5, "Name": "Heliopolis" }
+                ]
+              }
+            }
+          },
+          "400": { "description": "governorate_id not provided.", "content": { "application/json": { "example": { "detail": "governorate_id is required." } } } },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/explore/categories/": {
+      "get": {
+        "tags": ["Explore — Dropdowns"],
+        "summary": "List categories that have places or events",
+        "description": "Returns only categories that are actually linked to places or events. Frontend uses this to populate the Category dropdown in the hero search filter.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "type", "in": "query", "required": false,
+            "description": "Filter by entity type. Default: place.",
+            "schema": { "type": "string", "enum": ["place", "event"], "default": "place" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of categories returned.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/CategoryItem" } },
+                "example": [
+                  { "CategoryID": 1, "Name": "Historical" },
+                  { "CategoryID": 2, "Name": "Adventure" },
+                  { "CategoryID": 3, "Name": "Cultural" }
+                ]
+              }
+            }
+          },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/explore/top-rated/": {
+      "get": {
+        "tags": ["Explore — Sliders"],
+        "summary": "Featured Tours slider — top-rated places or events",
+        "description": "Returns the highest-rated places or events for the Featured Tours slider on the homepage. Sorted by AverageRating DESC, TotalReviews DESC as tiebreaker. The All/Cairo/Luxor tabs on the frontend map to the governorate_id param.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "type", "in": "query", "required": false,
+            "description": "Entity type to return. Default: place.",
+            "schema": { "type": "string", "enum": ["place", "event"], "default": "place" }
+          },
+          {
+            "name": "governorate_id", "in": "query", "required": false,
+            "description": "Filter by governorate (used by All/Cairo/Luxor tabs). Omit for All.",
+            "schema": { "type": "integer", "example": 1 }
+          },
+          {
+            "name": "limit", "in": "query", "required": false,
+            "description": "Max number of items to return. Default 10, max 20.",
+            "schema": { "type": "integer", "default": 10, "maximum": 20 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of top-rated places or events returned.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/PlaceListItem" } },
+                "example": [
+                  {
+                    "PlaceID": 10, "Name": "Pyramids of Giza", "Description": "One of the Seven Wonders of the Ancient World.",
+                    "AverageRating": 4.80, "TotalReviews": 320, "OpeningHours": "08:00 - 17:00", "Website": null,
+                    "governorate_id": 1, "governorate_name": "Cairo", "area_id": 3, "area_name": "Giza",
+                    "address": "Al Haram, Giza", "thumbnail": "https://example.com/images/pyramids.jpg",
+                    "min_price": "200.00", "currency": "EGP", "categories": ["Historical", "Archaeological"]
+                  }
+                ]
+              }
+            }
+          },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/explore/events/slider/": {
+      "get": {
+        "tags": ["Explore — Sliders"],
+        "summary": "Events slider — upcoming top-rated events",
+        "description": "Returns upcoming events for the homepage Events slider. Sorted by StartDate ASC (upcoming first), then AverageRating DESC as tiebreaker.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "limit", "in": "query", "required": false,
+            "description": "Max number of events to return. Default 10, max 20.",
+            "schema": { "type": "integer", "default": 10, "maximum": 20 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of upcoming events returned.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/EventListItem" } },
+                "example": [
+                  {
+                    "EventID": 7, "Name": "Luxor Hot Air Balloon Festival", "EventType": "Festival",
+                    "StartDate": "2026-02-02", "StartTime": "09:00:00",
+                    "AverageRating": 4.50, "TotalReviews": 150,
+                    "governorate_id": 4, "governorate_name": "Luxor", "area_id": 11, "area_name": "East Bank",
+                    "address": "Luxor City, Luxor", "thumbnail": "https://example.com/images/balloon.jpg",
+                    "min_price": "500.00", "currency": "EGP", "categories": ["Cultural", "Ecotourism"]
+                  }
+                ]
+              }
+            }
+          },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/explore/search/": {
+      "get": {
+        "tags": ["Explore — Search"],
+        "summary": "Search places or events",
+        "description": "Unified search endpoint used by both the Navbar text search (?q=) and the Hero filter (?destination=&date=&price=). At least one of: q, destination, or governorate_id must be provided. Returns paginated results (default 10 per page, max 50).\n\n**Search flows:**\n- Navbar text search → ?q=cairo historical\n- Hero destination filter → ?destination=cairo&date=2026-02-02&price=20000\n- Hero dropdown filter → ?governorate_id=1&area_id=3&category_id=2",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "type", "in": "query", "required": false,
+            "description": "Entity type to search. Default: place.",
+            "schema": { "type": "string", "enum": ["place", "event"], "default": "place" }
+          },
+          {
+            "name": "q", "in": "query", "required": false,
+            "description": "Navbar text search. Searches across Name, Description, Address, Area, Governorate, and Category name (case-insensitive).",
+            "schema": { "type": "string", "example": "cairo historical" }
+          },
+          {
+            "name": "destination", "in": "query", "required": false,
+            "description": "Hero filter destination. Matches Governorate name OR Area name (case-insensitive).",
+            "schema": { "type": "string", "example": "cairo" }
+          },
+          {
+            "name": "governorate_id", "in": "query", "required": false,
+            "description": "Filter by exact GovernorateID.",
+            "schema": { "type": "integer", "example": 1 }
+          },
+          {
+            "name": "area_id", "in": "query", "required": false,
+            "description": "Filter by exact AreaID.",
+            "schema": { "type": "integer", "example": 3 }
+          },
+          {
+            "name": "category_id", "in": "query", "required": false,
+            "description": "Filter by CategoryID.",
+            "schema": { "type": "integer", "example": 1 }
+          },
+          {
+            "name": "price", "in": "query", "required": false,
+            "description": "Max price filter. Returns items that have at least one ticket with Price <= this value.",
+            "schema": { "type": "number", "example": 20000 }
+          },
+          {
+            "name": "date", "in": "query", "required": false,
+            "description": "Date filter (events only). Returns events with StartDate >= this date. Ignored for places. Format: YYYY-MM-DD.",
+            "schema": { "type": "string", "format": "date", "example": "2026-02-02" }
+          },
+          {
+            "name": "ordering", "in": "query", "required": false,
+            "description": "Sort order. Default: rating.",
+            "schema": { "type": "string", "enum": ["rating", "reviews"], "default": "rating" }
+          },
+          {
+            "name": "page", "in": "query", "required": false,
+            "description": "Page number for pagination. Default: 1.",
+            "schema": { "type": "integer", "default": 1, "example": 1 }
+          },
+          {
+            "name": "page_size", "in": "query", "required": false,
+            "description": "Number of results per page. Default: 10, max: 50.",
+            "schema": { "type": "integer", "default": 10, "maximum": 50 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated search results returned.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "place_results": {
+                    "summary": "Place search results",
+                    "value": {
+                      "count": 1, "next": null, "previous": null,
+                      "results": [
+                        {
+                          "PlaceID": 10, "Name": "Cairo Historical Tour", "Description": "A guided tour across historical Cairo.",
+                          "AverageRating": 4.60, "TotalReviews": 210, "OpeningHours": null, "Website": null,
+                          "governorate_id": 1, "governorate_name": "Cairo", "area_id": 3, "area_name": "Giza",
+                          "address": "Old Cairo, Cairo", "thumbnail": "https://example.com/images/cairo_tour.jpg",
+                          "min_price": "2000.00", "currency": "USD", "categories": ["Historical"]
+                        }
+                      ]
+                    }
+                  },
+                  "event_results": {
+                    "summary": "Event search results",
+                    "value": {
+                      "count": 1, "next": null, "previous": null,
+                      "results": [
+                        {
+                          "EventID": 7, "Name": "Luxor Hot Air Balloon Festival", "EventType": "Festival",
+                          "StartDate": "2026-02-02", "StartTime": "09:00:00",
+                          "AverageRating": 4.50, "TotalReviews": 150,
+                          "governorate_id": 4, "governorate_name": "Luxor", "area_id": 11, "area_name": "East Bank",
+                          "address": "Luxor City, Luxor", "thumbnail": "https://example.com/images/balloon.jpg",
+                          "min_price": "500.00", "currency": "EGP", "categories": ["Cultural"]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No search parameter provided.",
+            "content": { "application/json": { "example": { "detail": "Provide at least one of: 'q' (text search), 'destination', or 'governorate_id'." } } }
+          },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/explore/places/{place_id}/": {
+      "get": {
+        "tags": ["Explore — Detail"],
+        "summary": "Get place detail",
+        "description": "Returns full detail for a single place including all photos, all tickets, and map coordinates.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "place_id", "in": "path", "required": true,
+            "description": "The PlaceID to retrieve.",
+            "schema": { "type": "integer", "example": 10 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Place detail returned.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PlaceDetailItem" },
+                "example": {
+                  "PlaceID": 10, "Name": "Pyramids of Giza", "Description": "One of the Seven Wonders of the Ancient World.",
+                  "AverageRating": 4.80, "TotalReviews": 320, "OpeningHours": "08:00 - 17:00", "Website": null,
+                  "governorate_id": 1, "governorate_name": "Cairo", "area_id": 3, "area_name": "Giza",
+                  "address": "Al Haram, Giza", "thumbnail": "https://example.com/images/pyramids.jpg",
+                  "min_price": "200.00", "currency": "EGP", "categories": ["Historical", "Archaeological"],
+                  "photos": ["https://example.com/img1.jpg", "https://example.com/img2.jpg"],
+                  "tickets": [{ "TicketID": 1, "category": "Adult", "type": "Standard", "price": "200.00", "currency": "EGP" }],
+                  "map_link": "https://maps.google.com/?q=29.9792,31.1342",
+                  "lat": 29.979200, "lng": 31.134200
+                }
+              }
+            }
+          },
+          "404": { "description": "Place not found.", "content": { "application/json": { "example": { "detail": "Place not found." } } } },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/explore/events/{event_id}/": {
+      "get": {
+        "tags": ["Explore — Detail"],
+        "summary": "Get event detail",
+        "description": "Returns full detail for a single event including all photos, all tickets, and map coordinates.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "event_id", "in": "path", "required": true,
+            "description": "The EventID to retrieve.",
+            "schema": { "type": "integer", "example": 7 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Event detail returned.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/EventDetailItem" },
+                "example": {
+                  "EventID": 7, "Name": "Luxor Hot Air Balloon Festival", "EventType": "Festival",
+                  "StartDate": "2026-02-02", "StartTime": "09:00:00",
+                  "AverageRating": 4.50, "TotalReviews": 150,
+                  "governorate_id": 4, "governorate_name": "Luxor", "area_id": 11, "area_name": "East Bank",
+                  "address": "Luxor City, Luxor", "thumbnail": "https://example.com/images/balloon.jpg",
+                  "min_price": "500.00", "currency": "EGP", "categories": ["Cultural", "Ecotourism"],
+                  "photos": ["https://example.com/img1.jpg", "https://example.com/img2.jpg"],
+                  "tickets": [{ "TicketID": 5, "category": "Adult", "type": "Standard", "price": "500.00", "currency": "EGP" }],
+                  "map_link": "https://maps.google.com/?q=25.6872,32.6396",
+                  "lat": 25.687200, "lng": 32.639600
+                }
+              }
+            }
+          },
+          "404": { "description": "Event not found.", "content": { "application/json": { "example": { "detail": "Event not found." } } } },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    },
+
+    "/explore/testimonials/": {
+      "get": {
+        "tags": ["Explore — Testimonials"],
+        "summary": "Get testimonials for the homepage",
+        "description": "Returns the highest-rated reviews with reviewer name and profile picture. Used in the homepage 'Love From Our Clients' section.",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "type", "in": "query", "required": false,
+            "description": "Review type to return. Default: place.",
+            "schema": { "type": "string", "enum": ["place", "event"], "default": "place" }
+          },
+          {
+            "name": "limit", "in": "query", "required": false,
+            "description": "Max number of reviews to return. Default 10, max 20.",
+            "schema": { "type": "integer", "default": 10, "maximum": 20 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of testimonials returned.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "place_reviews": {
+                    "summary": "Place reviews",
+                    "value": [
+                      { "ReviewID": 101, "reviewer_name": "Aisha Ahmed", "reviewer_pic": "https://example.com/images/avatar.jpg", "rating": 4.5, "place_name": "Pyramids of Giza" }
+                    ]
+                  },
+                  "event_reviews": {
+                    "summary": "Event reviews",
+                    "value": [
+                      { "ReviewID": 202, "reviewer_name": "Mohamed Ali", "reviewer_pic": "https://example.com/images/avatar2.jpg", "rating": 5.0, "event_name": "Luxor Hot Air Balloon Festival" }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Not authenticated.", "content": { "application/json": { "example": { "detail": "Authentication required." } } } }
+        }
+      }
+    }
+
+  }
+}

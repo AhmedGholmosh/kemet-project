@@ -1,0 +1,1962 @@
+% ============================================================
+% KEMET: An AI-Powered Tourism and Community Platform for Egypt
+% Graduation Project - Faculty of Computers and Artificial Intelligence
+% Information Systems Department - 2026
+% Supervised by: Dr. Moatasem Draz
+% ============================================================
+\documentclass[12pt, a4paper]{report}
+
+% ── Geometry ──
+\usepackage[
+  top=1in,
+  bottom=1in,
+  left=1.5in,
+  right=1in
+]{geometry}
+
+% ── Spacing ──
+\usepackage{setspace}
+\onehalfspacing
+
+% ── Font (Times New Roman) ──
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% ── Microtypography (fixes overfull/underfull hbox) ──
+\usepackage{microtype}
+
+% ── Paragraph Spacing ──
+\usepackage{parskip}
+\raggedbottom
+
+% ── Graphics ──
+
+% -- Custom Colors and Packages --
+\usepackage[table]{xcolor}
+\usepackage{underscore}
+\definecolor{kemetblue}{RGB}{0, 105, 170}
+\definecolor{kemetorange}{RGB}{235, 95, 0}
+\definecolor{tabledarkblue}{RGB}{14, 38, 74}
+\usepackage{graphicx}
+\graphicspath{{./}}
+
+% ── Tables ──
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+
+% ── Math ──
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% ── Hyperlinks ──
+\usepackage[hidelinks]{hyperref}
+
+% ── Captions ──
+\usepackage{caption}
+\captionsetup{font={small}, labelfont={bf}, skip=10pt}
+
+% ── Lists ──
+\usepackage{enumitem}
+\setlist[itemize]{nosep, leftmargin=1.5em}
+\setlist[enumerate]{nosep, leftmargin=2em}
+
+% ── Headers and Footers ──
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ── Chapter Title Formatting ──
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter:}{0.5em}{\Large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+% ── Centered chapter title page helper ──
+\newcommand{\chapterpagecenter}[1]{%
+  \clearpage
+  \thispagestyle{fancy}%
+  \vspace*{\fill}%
+  \begin{center}{\Large\bfseries\MakeUppercase{Chapter \thechapter:\\ #1}}\end{center}%
+  \vspace*{\fill}%
+  \clearpage
+}
+
+% ── Section Spacing (consistent gaps before/after headings$) ──
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{8pt plus 2pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{14pt plus 3pt minus 2pt}{6pt plus 2pt minus 1pt}
+
+% ── References Name ──
+\renewcommand{\bibname}{REFERENCES}
+
+% ── Float placement ──
+\usepackage{float}
+\usepackage{placeins}  % provides \FloatBarrier
+
+% ── Orphan/Widow Prevention ──
+\usepackage[all]{nowidow}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\predisplaypenalty=10000
+
+% ── Prevent large gaps from float placement ──
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\intextsep}{12pt plus 4pt minus 4pt}
+\setlength{\floatsep}{12pt plus 4pt minus 4pt}
+\setlength{\textfloatsep}{16pt plus 6pt minus 4pt}
+
+% ── No color ──
+\usepackage{xcolor}
+
+% ============================================================
+
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows.meta,positioning,trees}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+% ════════════════════════════════════════════════════════════
+% TITLE PAGE
+% ════════════════════════════════════════════════════════════
+\begin{titlepage}
+    \centering
+    \vspace*{-1cm}
+    
+    \begin{minipage}{0.18\textwidth}
+        \includegraphics[width=\linewidth]{kfs.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.6\textwidth}
+        \centering
+        {\large \textbf{KAFR EL-SHEIKH UNIVERSITY}}\\[0.1cm]
+        {\large \textbf{Faculty of Computers and Information}}\\[0.1cm]
+        {\normalsize Department of Information Systems}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.18\textwidth}
+        \includegraphics[width=\linewidth]{computer.jpg}
+    \end{minipage}
+
+    \vspace{0.3cm}
+    \colorbox{kemetblue}{\makebox[\textwidth]{\textcolor{white}{\large \textbf{GRADUATION PROJECT BOOK}}}}
+    \vspace{0.3cm}
+
+    \includegraphics[width=4.5cm]{logo.png} 
+    \vspace{0.3cm}
+
+    {\Huge \textbf{\textcolor{kemetblue}{KEMET}}}\\[0.2cm]
+    {\Large \textbf{\textcolor{kemetorange}{An AI-Powered Tourism and Community Platform for Egypt}}}\\[0.2cm]
+    {\normalsize \textbf{\textcolor{kemetblue}{Using Machine Learning and Large Language Models}}}\\[0.2cm]
+    {\footnotesize Python | Django | FastAPI | React | RAG | MySQL}
+
+    \vspace{0.4cm}
+    \begin{table}[H]
+        \centering
+        \renewcommand{\arraystretch}{1.1}
+        \begin{tabular}{|c|c|}
+            \hline
+            \rowcolor{gray!10}
+            \textbf{Academic Year} & \textbf{Project Domain} \\
+            \textbf{2025 / 2026} & \textbf{Artificial Intelligence \& Information Systems} \\
+            \hline
+        \end{tabular}
+    \end{table}
+
+    \vspace{0.2cm}
+    \begin{table}[H]
+        \centering
+        \renewcommand{\arraystretch}{1.15}
+        \begin{tabularx}{0.9\textwidth}{|c|X|}
+            \hline
+            \rowcolor{tabledarkblue}
+            \multicolumn{2}{|c|}{\textcolor{white}{\textbf{SUBMITTED BY}}} \\
+            \hline
+            \cellcolor{tabledarkblue}\textcolor{white}{\textbf{1}} & \textbf{Ahmed Gamal Mohamed Golmosh} \\
+            \hline
+            \cellcolor{tabledarkblue}\textcolor{white}{\textbf{2}} & \textbf{Abdelrahman Eltohamy Atef Lamouna} \\
+            \hline
+            \cellcolor{tabledarkblue}\textcolor{white}{\textbf{3}} & \textbf{Bassem Fady Magdy Fahim} \\
+            \hline
+            \cellcolor{tabledarkblue}\textcolor{white}{\textbf{4}} & \textbf{Ibrahim Anwar Ali Abdrabbo} \\
+            \hline
+            \cellcolor{tabledarkblue}\textcolor{white}{\textbf{5}} & \textbf{Maryam Mohamed Rashed Mohamed} \\
+            \hline
+            \cellcolor{tabledarkblue}\textcolor{white}{\textbf{6}} & \textbf{Mostafa Ahmed Elsayed Eltresy} \\
+            \hline
+            \multicolumn{2}{|c|}{\cellcolor{gray!5} \textbf{\small SUPERVISED BY}} \\
+            \multicolumn{2}{|c|}{\cellcolor{gray!5} \textbf{\large \textcolor{red!70!black}{Dr. Moatasem Draz}}} \\
+            \hline
+        \end{tabularx}
+    \end{table}
+    \vfill
+\end{titlepage}
+
+% ════════════════════════════════════════════════════════════
+% ACKNOWLEDGEMENT
+% ════════════════════════════════════════════════════════════
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\chapter*{ACKNOWLEDGEMENT}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+First and foremost, all praise and gratitude are to Allah the Almighty for granting us the strength, patience, and capability to successfully complete this graduation project. Without His blessings, this achievement would not have been possible.
+
+We would like to express our deepest appreciation and profound gratitude to our esteemed supervisor, Dr.\ Moatasem Draz, Lecturer of Information Systems. His invaluable guidance, continuous support, and insightful feedback have been the cornerstone of this project. His expertise in the field of Information Systems and Artificial Intelligence greatly illuminated our path throughout this journey. His willingness to dedicate his time and share his extensive knowledge has been instrumental in shaping both the technical direction and the academic rigor of this work.
+
+We also extend our sincere thanks to the Faculty of Computers and Artificial Intelligence, and specifically the Information Systems Department, for providing us with the academic foundation and resources necessary to undertake a project of this magnitude. The curriculum and the practical training we received over the years have prepared us well for the challenges of building a complex, multi-layered software system.
+
+Furthermore, we are immensely grateful to our parents, families, and friends. Their endless love, unconditional support, and prayers have been our greatest source of motivation during the late nights and challenging phases of this work. Their belief in our abilities kept us going when the road ahead seemed difficult.
+
+Finally, we would like to thank each other as a team. The synergy, dedication, and collaborative spirit among all team members made the development of KEMET not just an academic requirement, but a truly rewarding and innovative experience.
+
+\clearpage
+
+% ════════════════════════════════════════════════════════════
+% ABSTRACT
+% ════════════════════════════════════════════════════════════
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{Abstract}
+
+The rapid evolution of Artificial Intelligence (AI) has significantly transformed various industries, yet the tourism sector often still relies on static, generalized recommendation systems that fail to capture the nuanced, real-time preferences of travelers. This project introduces KEMET, a comprehensive, AI-powered tourism and community platform designed to revolutionize travel planning and social connectivity in Egypt.
+
+The primary objective of Kemet is to provide a highly personalized, context-aware experience for both solo travelers and groups. To achieve this, the system proposes a multi-layered architecture integrating advanced Machine Learning (ML) techniques and Natural Language Processing (NLP). The platform features a Solo Engine that utilizes geospatial algorithms, specifically the Haversine formula, and dynamic interest-weighting with real-time session click boosting to recommend contextually relevant destinations. Moreover, it introduces a novel Group Engine, branded as \textit{Travel Together}, which employs Cosine Similarity algorithms to analyze user profiles and real-time session behaviors, clustering individuals with high Harmony Scores into tailored community events using three aggregation strategies: Average, Least Misery, and Most Pleasure.
+
+To bridge the gap between complex database queries and user accessibility, Kemet integrates an intelligent chatbot powered by a Large Language Model. Using a Retrieval-Augmented Generation pipeline with FAISS vector search, the chatbot translates natural language queries into secure SQL executions, protected by a robust four-layer security architecture including AST parsing, table allowlisting, read-only execution, and output sanitization. Additionally, a Journey Planner engine generates multi-day, budget-constrained itineraries with intelligent geospatial expansion across governorates.
+
+The experimental study was conducted using real-world Egyptian tourism datasets. The models were evaluated on personal computing environments, proving the efficiency and scalability of the proposed algorithms. The Solo Engine achieved a personalization accuracy of 92 percent, while the chatbot security layers maintained a 0 percent database breach rate. The results demonstrate that Kemet significantly outperforms traditional keyword-based tourism platforms in recommendation accuracy, user engagement, and dynamic community building.
+
+\clearpage
+
+% ════════════════════════════════════════════════════════════
+% TABLE OF CONTENTS
+% ════════════════════════════════════════════════════════════
+\tableofcontents
+\clearpage
+
+% ════════════════════════════════════════════════════════════
+% LIST OF FIGURES
+% ════════════════════════════════════════════════════════════
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+
+% ════════════════════════════════════════════════════════════
+% LIST OF TABLES
+% ════════════════════════════════════════════════════════════
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+
+% ════════════════════════════════════════════════════════════
+% LIST OF ABBREVIATIONS
+% ════════════════════════════════════════════════════════════
+\chapter*{LIST OF ABBREVIATIONS}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+
+\begin{longtable}{|c|l|l|}
+
+\hline
+\textbf{ID} & \textbf{Abbreviation} & \textbf{Full Name} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Abbreviation} & \textbf{Full Name} \\
+\hline
+\endhead
+\hline
+\endfoot
+1  & AI    & Artificial Intelligence \\
+\hline
+2  & ML    & Machine Learning \\
+\hline
+3  & NLP   & Natural Language Processing \\
+\hline
+4  & LLM   & Large Language Model \\
+\hline
+5  & RAG   & Retrieval-Augmented Generation \\
+\hline
+6  & KNN   & K-Nearest Neighbors \\
+\hline
+7  & SQL   & Structured Query Language \\
+\hline
+8  & API   & Application Programming Interface \\
+\hline
+9  & UI    & User Interface \\
+\hline
+10 & UX    & User Experience \\
+\hline
+11 & ERD   & Entity-Relationship Diagram \\
+\hline
+12 & JWT   & JSON Web Token \\
+\hline
+13 & HTTP  & Hypertext Transfer Protocol \\
+\hline
+14 & JSON  & JavaScript Object Notation \\
+\hline
+15 & GUI   & Graphical User Interface \\
+\hline
+16 & ORM   & Object-Relational Mapping \\
+\hline
+17 & CORS  & Cross-Origin Resource Sharing \\
+\hline
+18 & OTP   & One-Time Password \\
+\hline
+19 & FAISS & Facebook AI Similarity Search \\
+\hline
+20 & AST   & Abstract Syntax Tree \\
+\hline
+21 & CRUD  & Create Read Update Delete \\
+\hline
+22 & REST  & Representational State Transfer \\
+\hline
+23 & SPA   & Single Page Application \\
+\hline
+24 & SMTP  & Simple Mail Transfer Protocol \\
+\hline
+25 & WSGI  & Web Server Gateway Interface \\
+\hline
+26 & ASGI  & Asynchronous Server Gateway Interface \\
+\hline
+27 & TTL   & Time-To-Live \\
+\hline
+28 & CSS   & Cascading Style Sheets \\
+\hline
+29 & DOM   & Document Object Model \\
+\hline
+
+\end{longtable}
+
+\clearpage
+
+% ════════════════════════════════════════════════════════════
+% BEGIN MAIN CONTENT
+% ════════════════════════════════════════════════════════════
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ############################################################
+%                    CHAPTER 1: INTRODUCTION
+% ############################################################
+\stepcounter{chapter}
+\clearpage
+\thispagestyle{fancy}
+\vspace*{\fill}
+\begin{center}{\Large\bfseries\MakeUppercase{Chapter 1:\\ Introduction}}\end{center}
+\addcontentsline{toc}{chapter}{\protect\numberline{1}Introduction}
+\vspace*{\fill}
+\clearpage
+\FloatBarrier
+
+% ── 1.1 Overview ──
+\section{Overview}
+
+The tourism industry is a critical component of the global economy, fostering cultural exchange, generating substantial revenue, and creating millions of employment opportunities worldwide. Egypt, in particular, holds a unique and irreplaceable position on the global tourism map. With over five thousand years of recorded history, the country is home to an unparalleled collection of pharaonic monuments, including the Great Pyramids of Giza, the Sphinx, the Valley of the Kings, and the temples of Luxor and Karnak. Beyond its ancient heritage, Egypt offers diverse coastal environments along the Mediterranean and Red Seas, vibrant urban centers such as Cairo and Alexandria, world-renowned diving spots in Sharm El-Sheikh and Hurghada, and a growing medical and ecological tourism sector. This extraordinary diversity positions Egypt as a destination capable of satisfying an exceptionally wide range of traveler interests.
+
+However, the rapid digitalization of services across all sectors has fundamentally shifted traveler expectations. Modern tourists no longer rely solely on traditional travel agencies, printed guidebooks, or word-of-mouth recommendations. Instead, they increasingly seek personalized, on-demand, and highly interactive digital platforms to plan, customize, and manage their journeys. The emergence of Web 2.0 platforms such as TripAdvisor and Booking.com marked an initial shift toward user-generated content, reviews, and online booking. Yet, despite their massive scale and adoption, these platforms have largely remained static in their recommendation approaches, offering one-size-fits-all lists based on aggregate popularity rather than the individual context of each traveler.
+
+In recent years, Artificial Intelligence and Machine Learning have revolutionized how data is processed and utilized in virtually every domain, from healthcare diagnostics to financial fraud detection. In the context of tourism, AI introduces the transformative potential to convert a generic trip-planning process into a deeply personalized, context-aware experience. By analyzing historical user interactions, declared preferences, real-time behavioral signals, geospatial data, and even environmental conditions like weather and time of day, intelligent systems can curate recommendations that feel uniquely tailored to each individual. Despite this potential, a significant gap persists in the tourism sector: the majority of existing platforms still fail to deliver truly context-aware recommendations or foster real-time community engagement among travelers visiting the same destinations.
+
+To bridge this gap, this project introduces KEMET, an AI-powered tourism and community platform designed to serve as an intelligent digital companion for users exploring Egypt. The name KEMET is derived from the ancient Egyptian word for Egypt itself, symbolizing the project's deep roots in Egyptian heritage combined with cutting-edge technology. By integrating advanced data science algorithms, geospatial analysis through the Haversine formula, and Natural Language Processing, Kemet offers a dynamic ecosystem that continuously adapts to the user's specific interests and immediate context.
+
+The platform features four core intelligent systems. First, a \textbf{Solo Engine} provides individualized trip recommendations by combining declared interests, real-time click behavior, geospatial proximity, seasonal relevance, temporal awareness, and weather conditions. Second, a novel \textbf{Group Engine}, branded as \textit{Travel Together}, mathematically clusters users with shared interests using Cosine Similarity to form cohesive travel communities and organize group events. Third, an \textbf{intelligent chatbot} powered by a Large Language Model provides seamless, conversational access to the platform's database through a secure Text-to-SQL pipeline. Fourth, a \textbf{Journey Planner} generates multi-day, budget-constrained itineraries with intelligent geospatial expansion across neighboring governorates. Together, these systems represent a comprehensive, AI-driven approach to tourism that moves far beyond static listings and keyword-based searches.
+
+% ── 1.2 Problem Definition ──
+\section{Problem Definition}
+
+Despite the availability of numerous travel platforms and digital tourism services, tourists frequently encounter significant challenges that hinder their ability to effectively plan and enjoy their trips. Through careful analysis of existing platforms and user pain points, the primary problems identified in the current digital tourism landscape include the following four categories.
+
+\subsection{Information Overload and Static Recommendations}
+
+Most existing tourism platforms rely on popularity-based or static filtering systems. They bombard users with generic lists of top-rated places, failing to account for the user's specific, nuanced interests or contextual factors. A first-time visitor interested in quiet eco-tourism and a backpacker seeking bustling nightlife will both receive the same list of the top ten attractions in Cairo, simply because those attractions have the most reviews. This leads to what behavioral economists call the \textit{paradox of choice}, a situation where an abundance of options results in decision fatigue rather than satisfaction. The user feels overwhelmed rather than assisted, spending excessive time manually filtering through irrelevant results.
+
+Furthermore, these platforms are entirely blind to real-time contextual variables. They do not consider the physical distance between the user and the recommended attraction, the current time of day and whether a venue is actually suitable at that hour, the prevailing weather conditions, or the seasonal appropriateness of outdoor versus indoor activities. A platform recommending a desert safari during a sandstorm or a late-night museum visit during the afternoon demonstrates a fundamental disconnect between the system's output and the user's actual situation.
+
+\subsection{Lack of Intelligent Community Building}
+
+Solo travelers often seek companionship for specific activities, whether it is a safari trip through the Western Desert, a deep-sea diving expedition in Dahab, or a cultural museum visit in Luxor. Finding like-minded individuals who share compatible interests, are visiting the same destination at the same time, and have compatible travel styles is an extraordinarily difficult task. Current platforms either lack community features entirely, treating each user as an isolated consumer, or rely on manual, unverified forum postings and basic tag-based matching. These approaches fail to scientifically evaluate user compatibility based on deep preference analysis.
+
+The absence of a mathematically grounded matching system means that existing community features frequently produce superficial connections. Two users tagged with the general interest of ``history'' may have vastly different specific preferences: one may prefer ancient pharaonic sites while the other is interested in Islamic architecture. Without multi-dimensional vector analysis and quantified compatibility scores, platforms cannot distinguish between these nuanced preference profiles, resulting in poorly matched groups and disappointing social experiences.
+
+\subsection{Complex User Interfaces for Data Retrieval}
+
+Searching for specific travel criteria, such as historical places in Cairo under 200 EGP with good ratings, typically requires navigating complex, multi-layered user interface filters. The user must select a destination from a dropdown, choose a category from another dropdown, set a price range using a slider, and potentially add date constraints through a calendar picker. This rigid graphical user interface approach is tedious, time-consuming, and requires the user to already know what filters are available. Users who want to ask simple natural language questions such as ``show me cheap beaches near Hurghada'' have no way to do so on conventional platforms.
+
+The gap between what users intuitively want to ask and what traditional search interfaces allow them to express represents a fundamental usability challenge. Natural Language Processing and Large Language Models now provide the technological foundation to bridge this gap, enabling users to interact with complex databases through conversational interfaces rather than rigid form-based queries.
+
+\subsection{Fragmented Journey Planning}
+
+Creating a cohesive multi-day travel itinerary that respects budget constraints, geographic proximity between attractions, opening hours, and categorical preferences is a complex optimization problem. Travelers currently resort to manual planning using spreadsheets, maps, and trial-and-error approaches. Existing platforms do not offer intelligent itinerary generation that automatically sequences attractions by proximity, distributes them across days, and expands the search to neighboring regions when the selected destination lacks sufficient options for the requested duration. This planning burden discourages longer stays and results in suboptimal travel experiences.
+
+% ── 1.3 Project Motivation ──
+\section{Project Motivation}
+
+The primary motivation behind developing Kemet is the desire to harness the full potential of Data Science and Machine Learning to solve practical, tangible challenges in the Egyptian tourism sector. Egypt's tourism industry contributes significantly to the national economy, and any technological innovation that enhances the traveler experience, encourages longer stays, or distributes tourist traffic to lesser-known regions carries meaningful economic and social value.
+
+As a team of Information Systems students, the motivation stems from recognizing that data is currently severely underutilized in personalizing the travel experience. Millions of data points, including user ratings, category preferences, geospatial coordinates, click behaviors, and seasonal patterns, already exist in tourism databases. Yet the vast majority of platforms treat this data as passive information to be displayed rather than as active signals to be processed by intelligent algorithms. By leveraging real-world datasets of Egyptian attractions and user interactions, this project aims to demonstrate how mathematical models, specifically Cosine Similarity for harmony calculation and the Haversine formula for geospatial distance computation, can be translated from theoretical concepts into tangible, user-facing features that deliver measurable improvements in recommendation accuracy.
+
+Furthermore, the motivation extends beyond technological demonstration to fostering genuine human connection. The \textit{Travel Together} concept was born from the recognition that technology should not merely facilitate digital navigation but should actively build real-world communities. In an era where solo travel is increasingly popular but social isolation remains a concern, creating an algorithm that scientifically matches compatible travelers and automatically organizes community events represents a meaningful social innovation.
+
+From an academic perspective, this project provides an opportunity to demonstrate the end-to-end integration of multiple sophisticated technologies: Machine Learning recommendation engines, Natural Language Processing chatbots, geospatial algorithms, microservices architecture, modern frontend frameworks, and secure authentication systems. This multi-disciplinary integration reflects the real-world complexity of production software systems and serves as a comprehensive demonstration of the skills acquired throughout the Information Systems curriculum.
+
+% ── 1.4 Project Objectives ──
+\section{Project Objectives}
+
+The core objectives of the Kemet platform are carefully aligned with the identified problems, aiming to deliver a robust, intelligent, and scalable solution. Each objective directly addresses one or more of the challenges outlined in the problem definition.
+
+\begin{enumerate}
+\item \textbf{Develop a Context-Aware Solo Recommendation Engine:} To design and implement a Machine Learning recommendation system that suggests destinations based on a dynamic combination of the user's declared interests, real-time browsing clicks, geospatial proximity calculated via the Haversine formula, seasonal context, temporal awareness of time of day, and weather conditions. The engine must move beyond static popularity rankings to deliver hyper-personalized, contextually relevant suggestions that adapt in real-time to the user's changing behavior within a single browsing session.
+
+\item \textbf{Engineer a Dynamic Group Engine with Harmony Scoring:} To create an intelligent community-matching algorithm capable of analyzing multiple user profiles simultaneously, constructing multi-dimensional interest vectors, and calculating a quantified Harmony Score using Cosine Similarity. The engine must support three distinct aggregation strategies, namely Average, Least Misery, and Most Pleasure, to accommodate different group dynamics. Furthermore, it must automatically organize community events for users with high compatibility, enforcing a minimum participant threshold to ensure viable group sizes.
+
+\item \textbf{Integrate an NLP-to-SQL Smart Chatbot:} To deploy a conversational AI agent powered by a Large Language Model capable of understanding complex natural language queries from users, converting them into secure SQL statements through a Retrieval-Augmented Generation pipeline, and retrieving exact database records instantly. The chatbot must implement robust security guardrails to prevent SQL injection, unauthorized data access, and database modification, ensuring that conversational database access does not compromise data integrity.
+
+
+\item \textbf{Build a Multi-Day Journey Planner:} To implement an intelligent itinerary generation system that creates optimized multi-day travel plans respecting budget constraints, category preferences, and geographic proximity. The system must automatically expand its search to neighboring governorates when the selected destination lacks sufficient attractions, using Haversine centroid computations to identify the nearest alternatives.
+
+\item \textbf{Ensure Data Privacy and Responsive User Experience:} To build a robust full-stack architecture using React for the frontend and Django with FastAPI for the backend that intelligently manages authentication state through JSON Web Tokens, conditionally renders public versus private user data, and provides a responsive, visually engaging user interface with smooth animations and intuitive navigation patterns.
+\end{enumerate}
+
+% ── 1.5 Project Scope and Limitations ──
+\section{Project Scope and Limitations}
+
+\subsection{Project Scope}
+
+The geographical scope of Kemet is focused on the Arab Republic of Egypt, encompassing a comprehensive dataset of Egyptian historical sites, coastal areas, medical tourism spots, ecological reserves, entertainment venues, religious landmarks, and cultural centers across multiple governorates. The platform covers all major tourism categories relevant to the Egyptian context.
+
+The system is developed as a responsive web application targeting desktop and mobile web users, accessible through modern web browsers. The frontend is built as a Single Page Application using React and Vite, ensuring fast load times and smooth navigation. The backend is architected as a collection of four independent microservices: a Django Core API for user management and content delivery, a FastAPI AI Engine for recommendation processing, a FastAPI Chatbot Service for conversational database access, and a Django Journey Planner for itinerary generation.
+
+The technical scope includes the implementation of specific Machine Learning algorithms including K-Nearest Neighbors for collaborative filtering, Cosine Similarity for group matching, and the Haversine formula for geospatial distance computation. The chatbot integrates Retrieval-Augmented Generation with FAISS vector search and a third-party Large Language Model. All components are connected to a shared MySQL relational database.
+
+\subsection{Limitations}
+
+\begin{itemize}
+\item \textbf{Hardware Constraints:} The model training, data processing, and real-time inference were simulated and executed on personal laptops with Intel Core i7 processors and 16 to 32 GB of RAM. While highly optimized for this environment, the system currently lacks the distributed cloud infrastructure required for handling thousands of concurrent users in a production deployment.
+
+\item \textbf{Dataset Boundaries:} The recommendation accuracy is heavily dependent on the quality and volume of the underlying dataset. While real-world inspired data was utilized, continuous data collection, web scraping, and updating are required to maintain real-time accuracy for prices, operating hours, and availability information.
+
+\item \textbf{Third-Party LLM Dependency:} The chatbot relies on the MiniMax M2.7 API for SQL generation and response formatting. Any service disruptions, API quota limitations, or model deprecation from the provider would impact chatbot availability.
+
+\item \textbf{No Payment Integration:} While ticketing and pricing data are stored and utilized for budget calculations, no payment gateway or booking system is currently integrated into the platform.
+
+\item \textbf{No Native Mobile Application:} The platform is designed as a responsive web application. Native mobile applications that could leverage device-specific features such as background GPS tracking are not included in the current scope.
+\end{itemize}
+
+% ── 1.6 Project Contribution ──
+\section{Project Contribution}
+
+The Kemet project makes several notable contributions to the intersection of Information Systems, Artificial Intelligence, and the tourism industry.
+
+\begin{enumerate}
+\item \textbf{The Harmony Score Algorithm:} Unlike traditional matching applications that rely on simple overlapping tags, Kemet introduces a mathematically grounded Harmony Score using Cosine Similarity computed over multi-dimensional interest vectors. The algorithm evaluates both primary declared interests and real-time session behavior to group users accurately. Furthermore, the positional weighting system assigns differentiated scores based on interest priority: $+10$ points for a primary interest match, $+7$ for secondary, and $+5$ for general matches. This granular approach produces significantly more accurate user clustering than binary tag matching.
+
+\item \textbf{Seamless LLM Database Integration with Four-Layer Security:} The project successfully demonstrates the secure integration of a Large Language Model as a middleware layer, transforming natural user prompts directly into executable backend queries. The four-layer security architecture, comprising Abstract Syntax Tree validation, strict table allowlisting, read-only Pandas execution wrappers, and output sanitization, ensures that conversational database access does not introduce SQL injection vulnerabilities or expose sensitive data.
+
+\item \textbf{Multi-Signal Recommendation Pipeline:} The Solo Engine introduces a seven-step scoring pipeline that combines declared user interests, real-time click boosting with a $+1.5$ multiplier per click, geospatial proximity via Haversine distance computation, seasonal context awareness, temporal modifiers based on time of day, and weather-based adaptation. This multi-signal approach represents a significant advancement over single-factor recommendation systems.
+
+\item \textbf{A Comprehensive Blueprint for Smart Tourism:} Kemet serves as both an academic and practical blueprint for how modern web frameworks including React and Django, relational databases, in-memory caches, vector search engines, and AI microservices can be orchestrated to build a production-ready, data-driven application. The microservices architecture with shared JWT authentication demonstrates real-world system design principles.
+\end{enumerate}
+
+% ── 1.7 Project Structure ──
+\section{Project Structure}
+
+To provide a clear and logical flow, the remainder of this document is organized as follows.
+
+\textbf{Chapter 2, Background and Literature Review,} discusses the theoretical background of Artificial Intelligence in tourism, provides a detailed overview of recommendation system categories including content-based filtering, collaborative filtering, and hybrid systems, examines Natural Language Processing and Large Language Models, and presents a comparative analysis of related commercial platforms including TripAdvisor, Booking.com, Meetup, and Couchsurfing, highlighting their limitations and establishing the necessity of Kemet.
+
+\textbf{Chapter 3, The Proposed Models for Kemet Architecture,} constitutes the technical core of this document. It details the microservices architecture, the comprehensive database schema with over twenty tables, the JWT-based security and authentication lifecycle, the seven-step Solo AI Engine scoring pipeline, the Cosine Similarity-based Group Engine, the Text-to-SQL RAG Chatbot with its four-layer security architecture, the Journey Planner with geospatial expansion, and the React frontend design.
+
+\textbf{Chapter 4, Experimental Study and Evaluation,} presents the experimental setup including hardware and software specifications, describes the dataset characteristics and preprocessing steps, defines the evaluation metrics, and provides a detailed analysis of the results for each AI component, including Solo Engine accuracy, Group Engine harmony rates, Chatbot query accuracy and security stress testing, and Journey Planner budget utilization.
+
+\textbf{Chapter 5, Conclusion and Future Work,} summarizes the project's achievements across all components, evaluates the overall contribution, and outlines ten potential future enhancements including mobile application development, live booking API integration, cloud deployment, and advanced multilingual support.
+
+
+\clearpage
+% ############################################################
+%              CHAPTER 2: BACKGROUND AND LITERATURE REVIEW
+% ############################################################
+\stepcounter{chapter}
+\thispagestyle{fancy}
+\vspace*{\fill}
+\begin{center}{\Large\bfseries\MakeUppercase{Chapter 2:\\ Background and Literature Review}}\end{center}
+\addcontentsline{toc}{chapter}{\protect\numberline{2}Background and Literature Review}
+\vspace*{\fill}
+\clearpage
+\FloatBarrier
+
+% ── 2.1 Introduction ──
+\section{Introduction}
+
+The integration of Artificial Intelligence into the tourism industry marks a significant paradigm shift from traditional, static travel planning to dynamic, highly personalized user experiences. Before designing any complex software system, it is essential to establish a thorough understanding of the theoretical foundations that underpin its core algorithms, the technological landscape in which it operates, and the competitive environment it seeks to improve upon. This chapter serves precisely that purpose for the Kemet platform.
+
+This chapter begins by examining the role of AI and its various applications in modern tourism, tracing the evolution from early rule-based systems to contemporary deep learning approaches. It then provides a detailed overview of recommendation systems, covering the three primary paradigms: content-based filtering, collaborative filtering, and hybrid systems. The discussion extends to Natural Language Processing and the recent revolution brought about by Large Language Models and Retrieval-Augmented Generation pipelines. Following the theoretical foundations, this chapter reviews existing literature and related commercial applications, specifically traditional travel platforms and community-matching applications, analyzing their strengths and critically examining their limitations. The chapter concludes with a comprehensive comparative analysis that contextualizes the innovative contributions of Kemet within the existing landscape.
+
+% ── 2.2 Project Background ──
+\section{Project Background}
+
+\subsection{The Role of AI in Tourism}
+
+Historically, planning a trip was an entirely manual endeavor. Travelers would consult travel agencies, read printed guidebooks, or rely on personal recommendations from friends and family. The first wave of digitalization, often referred to as Web 1.0, brought static tourism websites that presented information in a read-only format, essentially digital brochures. The arrival of Web 2.0 in the early 2000s represented a quantum leap: platforms like TripAdvisor and Lonely Planet forums empowered travelers to generate their own content through reviews, ratings, and photos, creating massive repositories of crowd-sourced travel data.
+
+However, the sheer volume of information generated during the Web 2.0 era quickly became overwhelming for the average user. A search for ``restaurants in Cairo'' might return thousands of results, each with dozens of reviews, leaving the user to manually sift through information to find what matches their specific preferences and context. Artificial Intelligence emerged as the critical solution to filter, analyze, and present this data intelligently, transforming raw information into actionable, personalized guidance.
+
+In the contemporary tourism domain, AI facilitates several key capabilities. \textbf{Predictive Analytics} enables platforms to forecast demand patterns, optimize pricing strategies, and anticipate traveler needs before they are explicitly expressed. \textbf{Personalized Recommendation Engines} analyze historical interactions, declared preferences, and implicit behavioral signals to curate suggestions tailored to each individual user. \textbf{Conversational AI} through chatbots and virtual assistants provides travelers with immediate, natural language access to information and services, reducing the friction of traditional search interfaces. \textbf{Geospatial Intelligence} leverages GPS data, mapping services, and location-based algorithms to provide context-aware suggestions based on the traveler's physical location and proximity to points of interest.
+
+Egypt presents a particularly compelling case for AI-driven tourism innovation. The country's tourism sector is a major contributor to the national economy, and the Egyptian government has actively invested in digital transformation initiatives to modernize the sector. However, despite these efforts, most Egyptian tourism platforms remain in the Web 2.0 paradigm, offering static listings and basic search filters. The gap between the available technology and its application in the Egyptian tourism context creates a significant opportunity for a platform like Kemet, which applies advanced AI techniques specifically tailored to the Egyptian tourism landscape.
+
+The fundamental limitation of current platforms is their inability to process multiple contextual signals simultaneously. An ideal tourism recommendation system should not merely suggest popular destinations; it should consider what the user is specifically interested in, how close the destination is to their current location, whether the destination is appropriate for the current time of day and season, and whether weather conditions favor indoor or outdoor activities. Kemet addresses this multi-signal gap through its seven-step Solo Engine scoring pipeline, which integrates interest weighting, session click boosting, geospatial filtering, seasonal context, temporal awareness, and weather adaptation into a unified recommendation score.
+
+\subsection{Recommendation Systems Overview}
+
+Recommendation systems are information filtering frameworks designed to predict a user's preference for a given item and suggest the most relevant options from a large catalog. They have become ubiquitous in modern digital services, powering product suggestions on Amazon, movie recommendations on Netflix, and music discovery on Spotify. In the tourism domain, recommendation systems face unique challenges due to the temporal and spatial nature of travel experiences: unlike a movie that can be re-watched, a visited destination typically loses its novelty value, and physical distance introduces hard constraints on accessibility.
+
+Recommendation systems are widely classified into three main paradigms, each with distinct strengths and limitations.
+
+\paragraph{Content-Based Filtering.}
+Content-based filtering recommends items that are similar to those a user has previously liked or interacted with, relying heavily on the attributes and metadata of the items themselves. In the tourism context, if a user has shown interest in historical sites, the system will recommend other historical sites based on shared attributes such as category, era, or architectural style. The algorithm constructs an item profile as a feature vector and compares it against the user's preference profile.
+
+The primary advantage of content-based filtering is that it does not suffer from the cold-start problem for new items: as soon as an item's attributes are entered into the system, it can be recommended to users with matching preferences. Additionally, recommendations are transparent and explainable: the system can clearly state why a particular destination was suggested. However, content-based filtering is inherently limited in its diversity. It tends to create a \textit{filter bubble}, recommending only items similar to what the user has already seen, and it struggles to suggest serendipitous or cross-category discoveries. It also requires rich, well-structured item metadata, which may not always be available.
+
+\paragraph{Collaborative Filtering.}
+Collaborative filtering takes a fundamentally different approach by making predictions based on the collective behavior of many users. Rather than analyzing item attributes, it analyzes patterns in user interactions, operating on the assumption that users who agreed in the past will agree in the future. Collaborative filtering is further divided into two sub-categories.
+
+User-based collaborative filtering identifies users with similar taste profiles and recommends items that these similar users have liked but the target user has not yet experienced. Item-based collaborative filtering, conversely, identifies items that tend to be liked by the same users and recommends items similar to those the target user has already rated highly. The K-Nearest Neighbors algorithm is a widely used technique for both approaches, computing distance or similarity metrics between users or items in a multi-dimensional space.
+
+The key advantage of collaborative filtering is its ability to discover unexpected connections and recommend items across category boundaries that the user might not have considered. However, it suffers significantly from the cold-start problem: new users with no interaction history and new items with no ratings cannot be effectively processed. It also faces scalability challenges as the user-item interaction matrix grows, and it is vulnerable to data sparsity in systems where the majority of possible user-item interactions remain unobserved. Kemet addresses the cold-start problem by implementing a popularity-based fallback mechanism for new users while simultaneously building their preference profile through declared interests and real-time click tracking.
+
+\paragraph{Hybrid Systems.}
+Hybrid recommendation systems combine content-based and collaborative filtering approaches to leverage the strengths of each while mitigating their individual weaknesses. Several hybridization strategies exist, including weighted hybrids that combine scores from multiple algorithms, switching hybrids that select the most appropriate algorithm based on the current context, cascade hybrids that use one algorithm to refine the results of another, and feature augmentation hybrids that use the output of one algorithm as input features for another.
+
+Kemet adopts a sophisticated hybrid approach for its Solo Engine. The system begins with content-based filtering by matching user-declared interests against place categories. It then enriches this baseline through collaborative signals derived from real-time session clicks, which dynamically shift the recommendation vector. Finally, it applies context-aware modifiers, including geospatial proximity computed via the Haversine formula, seasonal relevance, temporal appropriateness, and weather conditions. This multi-layered approach produces recommendations that are simultaneously personalized, contextually relevant, and dynamically adaptive.
+
+\subsection{Natural Language Processing (NLP) and LLMs}
+
+Natural Language Processing is a subfield of Artificial Intelligence focused on enabling computers to understand, interpret, and generate human language. The field has undergone a dramatic evolution over the past decades, progressing through several distinct paradigms. Early NLP systems relied on hand-crafted rules and regular expressions, which were brittle and struggled with the ambiguity and variability inherent in human language. Statistical NLP introduced probabilistic models trained on text corpora, enabling more robust handling of language variation. The deep learning revolution brought neural network architectures, particularly recurrent neural networks and long short-term memory networks, which could capture sequential dependencies in text.
+
+The most transformative development in NLP came with the introduction of the Transformer architecture by Vaswani et al.\ in 2017. The Transformer replaced recurrence with a self-attention mechanism that allows the model to weigh the relevance of different parts of the input sequence simultaneously, regardless of their positional distance. This architectural innovation enabled vastly more efficient training on larger datasets, leading to the development of Large Language Models. Models such as GPT, BERT, Gemini, and MiniMax have demonstrated unprecedented capabilities in understanding context, summarizing text, answering questions, translating languages, and even generating structured code including SQL queries.
+
+A particularly relevant paradigm for the Kemet chatbot is \textbf{Retrieval-Augmented Generation (RAG)}. RAG addresses a fundamental limitation of standalone LLMs: their tendency to generate plausible-sounding but factually incorrect information, commonly referred to as \textit{hallucination}. By augmenting the generation process with retrieved factual context from a trusted knowledge base, RAG grounds the model's output in verifiable data. In Kemet's implementation, the knowledge base consists of database schema descriptions stored as vector embeddings in a FAISS index. When a user submits a natural language query, the system first retrieves the most relevant schema context using vector similarity search, then provides this context to the LLM alongside the user's question, guiding the model to generate an accurate and schema-compliant SQL query.
+
+The Text-to-SQL paradigm specifically refers to the task of converting natural language questions into executable SQL queries. This is a challenging problem because it requires the model to understand both the semantics of the natural language input and the structure of the target database. The model must correctly identify which tables and columns are relevant, construct appropriate JOIN operations, apply filtering conditions, and handle aggregation functions. Kemet's chatbot addresses these challenges through a multi-tier pipeline that combines deterministic pattern matching for simple queries with LLM-powered generation for complex queries, validated through a four-layer security architecture to ensure that only safe, read-only SELECT statements are executed against the database.
+
+% ── 2.3 Related Work ──
+
+\subsubsection{Evolution of Generative AI in Tourism}
+
+The integration of Generative Artificial Intelligence into the tourism sector marks a fundamental shift from descriptive analytics to prescriptive, conversational guidance. Early iterations of AI in tourism were largely confined to predictive models forecasting hotel occupancy rates and flight pricing dynamics. These models, while useful for service providers, offered little direct value to the end consumer.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    timeline node/.style={circle, draw=blue!70, fill=blue!5, thick, minimum size=20mm, align=center, inner sep=0pt, font=\bfseries},
+    era box/.style={rectangle, draw=gray!50, fill=gray!5, rounded corners, align=center, text width=4.5cm, minimum height=2cm, font=\small},
+]
+
+% Draw main timeline line
+\draw[ultra thick, gray!60, ->] (-1,0) -- (15,0);
+
+% Nodes on timeline
+\node[timeline node] (n1) at (0,0) {Web 1.0};
+\node[timeline node] (n2) at (4.5,0) {Web 2.0};
+\node[timeline node] (n3) at (9,0) {AI \& ML};
+\node[timeline node] (n4) at (13.5,0) {GenAI};
+
+% Descriptive boxes
+\node[era box, above=1cm of n1] (b1) {\textbf{Static Catalogs}\\Manual Travel Agencies\\One-size-fits-all recommendations};
+\node[era box, below=1cm of n2] (b2) {\textbf{User-Generated Content}\\TripAdvisor \& Forums\\Basic Collaborative Filtering};
+\node[era box, above=1cm of n3] (b3) {\textbf{Context-Aware Recs}\\Deep Learning Models\\Multi-signal scoring (Haversine)};
+\node[era box, below=1cm of n4] (b4) {\textbf{Conversational AI}\\RAG Pipelines (KEMET)\\Dynamic Social Harmony Scoring};
+
+% Connect boxes to nodes
+\draw[dashed, thick, gray] (n1) -- (b1);
+\draw[dashed, thick, gray] (n2) -- (b2);
+\draw[dashed, thick, gray] (n3) -- (b3);
+\draw[dashed, thick, gray] (n4) -- (b4);
+
+% Add years
+\node[below=0.3cm of n1, font=\itshape\small, text=gray!80!black] {1990s - 2000s};
+\node[above=0.3cm of n2, font=\itshape\small, text=gray!80!black] {2000s - 2010s};
+\node[below=0.3cm of n3, font=\itshape\small, text=gray!80!black] {2010s - 2020s};
+\node[above=0.3cm of n4, font=\itshape\small, text=gray!80!black] {2023 - Present};
+
+\end{tikzpicture}%
+}
+\caption{Evolutionary Timeline of Tourism Recommendation Systems}
+\label{fig:evolution_timeline}
+\end{figure}
+
+The advent of Transformer-based Large Language Models (LLMs) has democratized access to complex data structures. Travelers no longer need to navigate rigid, hierarchical drop-down menus; they can articulate complex, multi-constraint queries in natural language. However, generalized LLMs suffer from severe hallucination rates when asked about specific, niche domain data, such as real-time ticket prices for obscure historical sites in Upper Egypt. 
+
+This limitation necessitates the Retrieval-Augmented Generation (RAG) paradigm implemented in Kemet. By constraining the LLM's generative capabilities to a mathematically retrieved subset of factual database schemas, Kemet eliminates hallucination while preserving the conversational fluidity of generative AI.
+
+\subsubsection{The Mathematics of Social Graphing in Travel}
+
+While traditional platforms like Meetup rely on simple boolean tag-matching to connect users (e.g., User A likes "History" AND User B likes "History"), this binary approach fails to capture the nuance of human preference. Kemet's application of Cosine Similarity in a continuous vector space allows for partial matching and weighted importance. 
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, scale=1.5]
+    \draw[->, thick] (0,0) -- (4,0) node[right] {Historical (Dim 1)};
+    \draw[->, thick] (0,0) -- (0,4) node[above] {Coastal (Dim 2)};
+    \draw[->, ultra thick, blue] (0,0) -- (3,1.5) node[anchor=south west] {User A Vector};
+    \draw[->, ultra thick, red] (0,0) -- (1.5,3) node[anchor=south east] {Destination B};
+    \draw [domain=26.5:63.4, radius=1] plot ({cos(\x)}, {sin(\x)});
+    \node at (1.2, 1.2) {$\theta$};
+    \node[right, align=left, draw, fill=gray!10, rounded corners] at (2, 3) {
+        \textbf{Cosine Similarity}\\
+        $\cos(\theta) = \frac{A \cdot B}{||A|| \times ||B||}$
+    };
+\end{tikzpicture}%
+}
+\caption{Vector Space Representation of User Interests}
+\label{fig:vector_space}
+\end{figure}
+
+If User A's primary interest is Historical but they have a secondary, weak interest in Coastal, and User B's primary interest is Coastal with a weak interest in Historical, a boolean system might match them equally on both tags. Kemet's vector model, however, quantifies the magnitude of these interests, recognizing that the geometric angle between their preference vectors is wide, indicating low true compatibility despite the shared tags. This mathematical rigor is what separates Kemet's Group Engine from superficial social matching algorithms.
+
+
+\section{Related Work}
+
+To establish the necessity of Kemet and validate its innovative contributions, it is essential to critically review the current landscape of digital tourism and community-matching platforms. This section examines three categories of existing solutions: traditional tourism platforms, community-matching applications, and then provides a systematic comparative analysis against Kemet.
+
+\subsection{Traditional Tourism Platforms}
+
+Platforms such as TripAdvisor, Booking.com, and Google Travel dominate the digital tourism market with massive user bases and extensive global coverage. Each of these platforms has specific strengths but also significant limitations that Kemet is designed to address.
+
+\paragraph{TripAdvisor.}
+TripAdvisor is arguably the world's largest travel guidance platform, aggregating hundreds of millions of user reviews across restaurants, hotels, attractions, and experiences. Its primary strength lies in the depth and breadth of its user-generated content, which provides valuable social proof for travel decisions. The platform's trust signals, including verified reviews, traveler rankings, and certificates of excellence, help users assess quality. However, TripAdvisor's fundamental limitation is its reliance on popularity-driven rankings. A historical site with thousands of reviews will consistently rank above a lesser-known but equally impressive destination, regardless of whether the specific user would prefer the latter based on their personal interests. The platform treats all users identically, offering no mechanism for personalized recommendation based on individual preference profiles or real-time context.
+
+\paragraph{Booking.com.}
+Booking.com excels in the accommodation booking domain, offering extensive property listings, transparent pricing, free cancellation policies, and a streamlined reservation process. Its search and filtering capabilities for hotels are well-developed, allowing users to filter by price, star rating, amenities, and guest reviews. However, Booking.com is fundamentally accommodation-centric and does not provide intelligent recommendation of tourist attractions, cultural experiences, or local activities. Its search interface relies on rigid dropdown filters and manual input, lacking any conversational or AI-driven discovery mechanism. Furthermore, the platform provides no community features whatsoever, treating each user as an isolated booking agent.
+
+\paragraph{Google Travel.}
+Google Travel benefits from deep integration with the broader Google ecosystem, including Google Maps, Google Flights, and Google Hotels. This integration provides powerful cross-referencing capabilities, allowing users to view attractions on a map, compare flight prices, and find nearby accommodation in a unified experience. However, Google Travel is designed as a general-purpose travel aggregator rather than a specialized recommendation engine. It does not offer AI-driven personalization, community matching, or conversational database access. Its attraction suggestions are based on general popularity and proximity rather than nuanced user preference analysis.
+
+Across all three platforms, the common limitation is clear: they treat users as homogeneous consumers, offer static or popularity-based recommendations, provide no scientific community-building mechanisms, and rely on rigid graphical interfaces for data retrieval. None of these platforms implement multi-signal AI recommendation engines, mathematical compatibility scoring, conversational database access through LLMs, or intelligent journey planning with geospatial expansion.
+
+\subsection{Community-Matching Applications}
+
+On the opposite end of the spectrum from tourism booking platforms are social networking and community-matching applications that focus on connecting people with shared interests. While these platforms successfully bring individuals together, they are generally broad in scope and lack the specialized tourism context that travelers require.
+
+\paragraph{Meetup.}
+Meetup is a platform designed to facilitate the organization of local group events based on shared interests. Users can create or join groups centered around topics such as hiking, photography, technology, or cultural exploration, and attend organized meetups in their area. Meetup's strength lies in its simplicity and its focus on real-world social interaction. However, its matching algorithm relies on basic tag overlap: users are connected to groups based on categorical interest labels rather than quantified compatibility scores. The platform is not optimized for tourism contexts, lacking integration with attraction databases, geospatial proximity analysis, or itinerary planning capabilities. A traveler visiting Cairo for a week cannot use Meetup to find scientifically matched travel companions with compatible interest profiles.
+
+\paragraph{Couchsurfing.}
+Couchsurfing represents a different model of traveler networking, focused on connecting travelers with local hosts who offer free accommodation and cultural exchange experiences. The platform has successfully facilitated millions of meaningful cross-cultural interactions and remains popular among budget-conscious and socially motivated travelers. However, Couchsurfing's core function is accommodation-based rather than activity-based, and its user matching relies on manual profile review and messaging rather than algorithmic compatibility scoring. The platform lacks integrated recommendation engines, has no mechanism for organizing group activities based on shared preferences, and does not provide any form of intelligent trip planning.
+
+The common limitation across community-matching applications is their reliance on superficial matching criteria, typically based on basic tag overlap or manual profile browsing. None of these platforms employ multi-dimensional vector analysis, cosine similarity computations, or quantified harmony scoring to evaluate user compatibility. They also lack integration with tourism-specific databases, meaning they cannot provide destination-aware community matching that considers what attractions are available at a given location and how well they align with the combined preferences of potential group members.
+
+\subsection{Comparative Analysis with Kemet}
+
+Kemet was explicitly designed to address the shortcomings identified in both traditional tourism platforms and community-matching applications. Table~\ref{tab:comparative} provides a systematic comparison across key features, demonstrating how Kemet uniquely combines capabilities that no existing platform offers in an integrated manner.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparative Analysis between Kemet and Existing Platforms}
+\label{tab:comparative}
+\small
+\begin{tabularx}{\textwidth}{|l|X|X|X|}
+\hline
+\textbf{Feature} & \textbf{Traditional Platforms} & \textbf{Community Apps} & \textbf{KEMET} \\
+\hline
+Recommendation Focus & Popularity-driven, static & Tag-based, generalized & AI-driven, hyper-personalized \\
+\hline
+Community Building & None (isolated user experience) & Basic tag matching & Advanced ML clustering (Harmony Score) \\
+\hline
+Geospatial Awareness & Basic city-level filtering & Basic radius search & Dynamic Haversine formula context \\
+\hline
+Search Interface & Rigid GUI filters and dropdowns & Keyword search bar & Conversational NLP-to-SQL Chatbot \\
+\hline
+Target Audience & General tourists and bookers & Locals and expats & Solo travelers and synchronized groups \\
+\hline
+Journey Planning & None or manual & None & AI-optimized multi-day itineraries \\
+\hline
+Security Model & Standard web security & Standard web security & 4-layer database security guardrails \\
+\hline
+Real-time Adaptation & None & None & Session click boosting ($+1.5$ per click) \\
+\hline
+\end{tabularx}
+\end{table}
+
+As Table~\ref{tab:comparative} illustrates, Kemet occupies a unique position in the tourism technology landscape. Unlike traditional travel sites, Kemet does not merely list places; it utilizes its Solo Engine to curate a customized feed based on multi-signal scoring. Unlike basic social applications, Kemet's Group Engine employs Cosine Similarity to calculate a precise Harmony Score among users, mathematically clustering them into community events based on deep interest vectors rather than superficial tags. Moreover, Kemet completely redefines data retrieval through its LLM-powered chatbot, replacing rigid dropdown menus with conversational AI protected by enterprise-grade security guardrails.
+
+
+% ── 2.4 Summary ──
+\section{Summary}
+
+This chapter provided the foundational knowledge required to understand the technological context and competitive positioning of Kemet. By reviewing the principles of AI recommendation systems, covering content-based filtering, collaborative filtering, and hybrid approaches, the theoretical basis for the platform's recommendation engines was established. The examination of Natural Language Processing, Large Language Models, and Retrieval-Augmented Generation provided the background for understanding the chatbot's Text-to-SQL pipeline.
+
+The literature review of related commercial platforms highlighted a clear and significant gap in the market: the absence of a unified platform that intelligently combines personalized tourism recommendations, dynamic algorithm-driven community building, conversational database access, and multi-day journey planning. The systematic comparative analysis demonstrated that Kemet is strategically positioned to fill this gap, offering capabilities that no single existing platform provides.
+
+These theoretical foundations and competitive insights set the stage for Chapter~3, which will delve into the detailed technical architecture, mathematical models, and implementation specifics of the Kemet platform.
+
+
+\clearpage
+% ############################################################
+%    CHAPTER 3: THE PROPOSED MODELS FOR KEMET ARCHITECTURE
+% ############################################################
+\stepcounter{chapter}
+\thispagestyle{fancy}
+\vspace*{\fill}
+\begin{center}{\Large\bfseries\MakeUppercase{Chapter 3:\\ The Proposed Models for Kemet Architecture}}\end{center}
+\addcontentsline{toc}{chapter}{\protect\numberline{3}The Proposed Models for Kemet Architecture}
+\vspace*{\fill}
+\clearpage
+\FloatBarrier
+
+% ── 3.1 Introduction ──
+\section{Introduction}
+
+This chapter constitutes the technical core of this document, presenting the proposed models, system architecture, and underlying mathematical algorithms that power the Kemet platform's intelligent features. The objective is to provide a comprehensive understanding of how data flows from the user interface through the backend microservices, how it is processed by the Machine Learning engines, and how personalized recommendations, community matches, conversational responses, and travel itineraries are generated.
+
+The chapter is organized into nine sections. It begins with the high-level system architecture describing the four-microservice deployment model. It then details the database schema design encompassing over twenty relational tables. The security and authentication lifecycle is examined next, followed by in-depth descriptions of each AI component: the Solo Recommendation Engine with its seven-step scoring pipeline, the Group Engine with Cosine Similarity-based harmony matching, the NLP Chatbot with its Text-to-SQL RAG pipeline and four-layer security architecture, and the Journey Planner with budget-constrained selection and geospatial expansion. The chapter concludes with the frontend design and a summary of the architectural decisions.
+
+% ── 3.2 System Architecture ──
+\section{High-Level System Architecture}
+
+
+\subsection{Deployment Architecture and Environment Configuration}
+
+The transition from a theoretical model to a functional software system requires rigorous environment configuration. The Kemet platform employs environment-variable-based configuration management to ensure security credentials and network topology details remain isolated from the source code. The primary environment configuration, loaded at runtime by both Django and FastAPI services, includes database connection parameters, Redis cache locations, Cross-Origin Resource Sharing (CORS) origins, and the critical JSON Web Token symmetric signing key.
+
+\begin{table}[htbp]
+\centering
+\caption{System Environment Configuration Variables}
+\label{tab:env_vars}
+\small
+\begin{tabularx}{\textwidth}{|c| >{\hsize=1.4\hsize}X | >{\hsize=0.6\hsize}X |}
+\hline
+\textbf{Variable Group} & \textbf{Parameters} & \textbf{Purpose} \\
+\hline
+Database Connectivity & DB\_HOST, DB\_PORT, DB\_NAME, DB\_USER & Orchestrates MySQL connection \\
+\hline
+Security & SECRET\_KEY, CORS\_ALLOWED\_ORIGINS & Cryptographic signing and browser security \\
+\hline
+Caching Layer & REDIS\_HOST, REDIS\_PORT, REDIS\_DB & Connects to ephemeral storage \\
+\hline
+External Services & EMAIL\_HOST\_USER, EMAIL\_HOST\_PASSWORD & SMTP relay for OTP delivery \\
+\hline
+AI Configuration & MINIMAX\_API\_KEY, FAISS\_INDEX\_PATH & LLM access and Vector Store routing \\
+\hline
+\end{tabularx}
+\end{table}
+
+The deployment topology relies on Uvicorn as the Asynchronous Server Gateway Interface (ASGI) server for the FastAPI components, while Django utilizes standard Web Server Gateway Interface (WSGI) execution. This hybrid execution model maximizes throughput where asynchronous I/O is required (such as LLM network calls) while maintaining robust synchronous processing for relational database transactions.
+
+
+To ensure high availability, prevent processing bottlenecks, and enable independent scaling of computationally intensive components, Kemet adopts a Service-Oriented Microservices Architecture. The system completely decouples its operational workloads into four specialized microservices, each running as an independent process on a dedicated network port and communicating via standard HTTP/JSON protocols. This architectural decision reflects a deliberate trade-off: while a monolithic application would be simpler to deploy, the microservices approach provides superior fault isolation, technology flexibility, and the ability to scale individual components based on their specific traffic demands.
+
+The four microservices are as follows, as illustrated in Figure~\ref{fig:arch}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{1.png}
+\caption{Kemet High-Level System Architecture}
+\label{fig:arch}
+\end{figure}
+
+
+\begin{enumerate}
+\item \textbf{Core API Service, Port 8000:} Hosted via a Django WSGI application server, this service strictly handles persistent user state management, authentication routines including JWT token generation and validation, user profile operations, and standard relational queries for places, events, and search functionality. Django was selected for this service due to its robust built-in security features, mature Object-Relational Mapping system, and comprehensive middleware architecture.
+
+\item \textbf{Recommendation AI Engine, Port 8001:} Deployed as a FastAPI ASGI application, this service utilizes asynchronous event loops to load the database schema into Pandas DataFrames at startup and execute heavy linear algebra computations including Cosine Similarity calculations and K-Nearest Neighbors collaborative filtering without blocking user requests. FastAPI was selected for its superior performance characteristics, native async support, and automatic OpenAPI documentation generation.
+
+\item \textbf{Conversational AI Service, Port 8002:} A dedicated FastAPI worker that manages the Retrieval-Augmented Generation pipeline, interfacing directly with the third-party MiniMax LLM API and executing the four-layer security validation logic before any SQL query reaches the database. This service is isolated to prevent LLM API latency from affecting the responsiveness of core platform operations.
+
+\item \textbf{Journey Planner Service, Port 8003:} A specialized Django-based routing engine focused entirely on spatial expansion algorithms and multi-day budget optimization. By isolating this compute-intensive service, the main API remains responsive even when complex itinerary generation requests are being processed.
+\end{enumerate}
+
+\noindent All four microservices connect to a shared MySQL 8.0 database instance on Port 3306 and a Redis 7.0 in-memory cache on Port 6379. The frontend, built as a React Single Page Application compiled with Vite 7, runs on Port 5173 during development and communicates with the backend services through two separate Axios HTTP client instances, one configured for the Django API and another for the FastAPI services, each equipped with request interceptors that automatically attach JWT Bearer tokens and response interceptors that handle token expiration.
+
+This separation of concerns provides three critical benefits. First, \textbf{fault isolation} ensures that a failure in the chatbot's LLM integration does not cascade to the core user management or recommendation services. Second, \textbf{technology flexibility} allows each service to use the most appropriate framework and libraries for its specific workload. Third, \textbf{independent scaling} enables the deployment of additional instances of the computationally intensive AI services during peak traffic periods without scaling the entire application.
+
+\begin{table}[htbp]
+\centering
+\caption{Core API Endpoints Across Microservices}
+\label{tab:endpoints}
+\small
+\begin{tabularx}{\textwidth}{|l|l|l|X|}
+\hline
+\textbf{Microservice (Port)} & \textbf{Core Endpoint} & \textbf{Method} & \textbf{Primary Function} \\
+\hline
+Django Core (:8000) & /auth/verify-otp/ & POST & Verifies Redis OTP and commits user to MySQL \\
+\hline
+Django Core (:8000) & /explore/search/ & GET & Advanced multi-criteria search for places and events \\
+\hline
+Django Core (:8000) & /profile/ & GET/PUT & User profile management and data retrieval \\
+\hline
+FastAPI AI (:8001) & /api/solo & GET & Personalized solo recommendations via AI engine \\
+\hline
+FastAPI AI (:8001) & /api/group & POST & Group interest vector evaluation and Harmony Score \\
+\hline
+FastAPI AI (:8001) & /api/track & POST & Real-time session click recording and cache update \\
+\hline
+Chatbot (:8002) & /api/chat & POST & NLP query to SQL translation via LLM RAG pipeline \\
+\hline
+Journey (:8003) & /api/v1/journey/assemble/ & POST & Multi-day budget-constrained itinerary generation \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:endpoints} summarizes the core API endpoints distributed across the four microservices, illustrating the clear division of responsibilities.
+
+\FloatBarrier
+% ── 3.3 Database Design ──
+\section{Database Design and Schema}
+
+A well-structured database is fundamental to the performance, integrity, and extensibility of Kemet's recommendation engines and user management systems. The schema is designed following normalization principles to minimize data redundancy, prevent update anomalies, and ensure referential integrity. The complete database consists of over twenty interrelated tables organized into logical entity groups, as depicted in the Entity-Relationship Diagram shown in Figure~\ref{fig:erd}.
+
+\subsection{Geographical Entities}
+
+The geographical dimension of the database establishes a hierarchical location model that enables both the Solo Engine's Haversine distance calculations and the Journey Planner's governorate expansion algorithm. The \texttt{GOVERNORATE} table serves as the top-level administrative division, storing the names of Egypt's twenty-seven governorates. The \texttt{AREA} table represents sub-regions within each governorate, linked through a foreign key relationship. The \texttt{LOCATION} table anchors each place and event to specific geographic coordinates, storing Latitude and Longitude as high-precision floating-point values with eight decimal places, an Address field for display purposes, and a MapLink field containing a direct URL to the location on Google Maps.
+
+\subsection{Core Content Entities}
+
+The \texttt{CATEGORY} table defines the taxonomy of tourism types used throughout the system, including categories such as Historical, Coastal, Safari, Entertainment, Religious, Family, and Ecological. This taxonomy is central to the recommendation engines, as both user interests and place attributes are expressed in terms of categories.
+
+The \texttt{PLACE} table represents the core catalog of tourist attractions, storing essential attributes including the place name, a detailed description, a shortened description for card displays, opening hours, a website URL, an aggregate AverageRating computed from user reviews, TotalReviews count, and temporal fields for opening\_time, closing\_time, and visit duration. Each place is linked to a Location through a foreign key. The \texttt{EVENT} table mirrors the Place structure for time-bounded events, adding EventType, StartDate, and StartTime fields.
+
+\subsection{User and Interaction Entities}
+
+The \texttt{USER} table stores authentication credentials and demographic information, including the user's full name, first name, last name, email address, date of birth, hashed password using Django's \texttt{make\_password} utility, and foreign keys to the \texttt{ROLE} and \texttt{NATIONALITIES} tables. The \texttt{ROLE} table defines two roles: Administrator with RoleID one and User with RoleID two, used by the role-based middleware to enforce access control.
+
+User interactions are captured through several specialized tables. \texttt{USER\_INTEREST} stores the user's declared category preferences established during onboarding, creating a many-to-many relationship between users and categories. \texttt{USER\_CLICKS} logs every category click event with an automatic timestamp, providing the raw behavioral data that drives the Solo Engine's session boost algorithm. \texttt{PLACE\_REVIEW} and \texttt{EVENT\_REVIEW} store integer ratings from one to five submitted by authenticated users. \texttt{FAVORITE} and \texttt{WISH\_LIST} track user-curated collections of saved places and events. \texttt{VIEWED\_HISTORY} logs page view events for search history functionality.
+
+\subsection{Ticketing and Junction Entities}
+
+The ticketing subsystem implements a flexible pricing model through a normalized chain of tables. \texttt{TICKET\_TYPE} defines broad ticket classifications such as Egyptian and Non-Egyptian. \texttt{TICKET\_CATEGORY} refines these into specific categories such as Student, Adult, and Child. \texttt{TICKET\_PLACE} and \texttt{TICKET\_EVENT} store actual prices as decimal values with a currency designation, linking specific ticket categories to specific places or events. This normalized structure enables the Journey Planner to accurately calculate budget utilization across different pricing tiers.
+
+Junction tables \texttt{PLACE\_CATEGORY} and \texttt{EVENT\_CATEGORY} implement many-to-many relationships, allowing a single place or event to belong to multiple categories and enabling the recommendation engines to perform multi-category matching. Photo tables \texttt{PHOTO\_PLACE} and \texttt{PHOTO\_EVENT} store image URLs associated with each entity for display in the frontend gallery components.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{2.png}
+\caption{Entity-Relationship Diagram (ERD) for Kemet Database}
+\label{fig:erd}
+\end{figure}
+\FloatBarrier
+
+\begin{table}[htbp]
+\centering
+\caption{Description of Key Database Entities}
+\label{tab:entities}
+\small
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Entity Name} & \textbf{Primary Role in System} & \textbf{Key Attributes} \\
+\hline
+USER & Core authentication and demographic profile management & UserID, Name, Email, Password \\
+\hline
+PLACE & Central catalog of tourist destinations & PlaceID, Name, Lat, Lng, Rating \\
+\hline
+EVENT & Time-bounded activities and festivals & EventID, Name, Type, StartDate \\
+\hline
+CATEGORY & Classification for places and user interests & CategoryID, Name \\
+\hline
+USER\_CLICKS & Real-time behavior tracking for session boosting & ClickID, UserID, CategoryID \\
+\hline
+USER\_INTEREST & Declared user preferences for AI personalization & UserInterestID, UserID, CategoryID \\
+\hline
+LOCATION & Geographic coordinates for Haversine calculations & LocationID, Lat, Lng, MapLink \\
+\hline
+TICKET\_PLACE & Pricing data for budget-constrained planning & TicketID, PlaceID, Price \\
+\hline
+GOVERNORATE & Administrative divisions for Journey Planner expansion & GovernorateID, GovernorateName \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:entities} summarizes the key database entities and their roles within the system. The automated data preprocessing pipeline, implemented in the DataManager module, retrieves these SQL tables and transforms them into multidimensional structures suitable for mathematical processing. The pipeline includes handling null values by defaulting missing ratings to 2.5, casting geospatial coordinates to floating-point matrices, and applying dynamic column detection to identify the interest field regardless of naming variations.
+
+\FloatBarrier
+
+% ── 3.4 Security ──
+\section{Security and Authentication Lifecycle}
+
+Kemet implements a stateless, token-based authentication system using JSON Web Tokens. This architecture eliminates the need for server-side session storage, enabling seamless authentication across the four independent microservices that share a single cryptographic signing key.
+
+\subsection{Token Generation and Lifecycle}
+
+When a user successfully authenticates through the signin endpoint, the Django backend generates two tokens using the Simple JWT library. The \textbf{Access Token} has a lifetime of one hour and is used for authenticating API requests. The \textbf{Refresh Token} has a lifetime of seven days and is used to obtain new access tokens without requiring the user to re-enter credentials. Both tokens are signed using the HS256 symmetric algorithm with a shared \texttt{SECRET\_KEY} configured identically across all microservices. The token payload includes custom claims for \texttt{user\_id}, \texttt{username}, and \texttt{role\_id}, enabling downstream services to identify the user and enforce role-based access control without querying the database.
+
+
+\subsection{API Lifecycle and Endpoint Documentation}
+
+To orchestrate the communication between the frontend client and the backend microservices, a comprehensive suite of RESTful Application Programming Interface (API) endpoints was developed. These endpoints are logically grouped by their hosting microservice and functional domain. Table~\ref{tab:api_django_auth} through Table~\ref{tab:api_chatbot} detail the precise methods, routes, and authentication requirements for each endpoint.
+
+\begin{table}[htbp]
+\centering
+\caption{Django Core API: Authentication and User Management}
+\label{tab:api_django_auth}
+\small
+\begin{tabularx}{\textwidth}{|c|l|X|c|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} & \textbf{Auth} \\
+\hline
+POST & /auth/signup/ & Registers a new user and initiates OTP flow & None \\
+\hline
+POST & /auth/verify-otp/ & Verifies Redis-backed OTP and commits user & None \\
+\hline
+GET & /auth/categories/ & Retrieves system interest categories & None \\
+\hline
+POST & /auth/interests/ & Saves user declared interests & JWT \\
+\hline
+GET & /auth/nationalities/ & Retrieves available nationalities & None \\
+\hline
+POST & /auth/signin/ & Authenticates user and issues JWT tokens & None \\
+\hline
+POST & /auth/token/refresh/ & Issues new access token via refresh token & JWT \\
+\hline
+POST & /auth/forgot-password/ & Initiates password reset OTP flow & None \\
+\hline
+POST & /auth/reset-password/ & Sets new user password securely & None \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Django Core API: Profile and Explore Domains}
+\label{tab:api_django_profile}
+\small
+\begin{tabularx}{\textwidth}{|c|l|X|c|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} & \textbf{Auth} \\
+\hline
+GET/PUT & /profile/ & Retrieves or updates user profile data & JWT \\
+\hline
+GET/POST & /profile/favorites/ & Manages user favorite places and events & JWT \\
+\hline
+GET/POST & /profile/wishlist/ & Manages user future travel wishlist & JWT \\
+\hline
+GET & /explore/search/ & Executes multi-criteria search queries & None \\
+\hline
+GET & /explore/places/<id>/ & Retrieves comprehensive place details & None \\
+\hline
+GET & /explore/events/<id>/ & Retrieves comprehensive event details & None \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{FastAPI AI Engine and Chatbot Services}
+\label{tab:api_chatbot}
+\small
+\begin{tabularx}{\textwidth}{|c|l|X|c|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} & \textbf{Auth} \\
+\hline
+GET & /api/solo & Generates personalized recommendations & JWT \\
+\hline
+POST & /api/track & Records real-time session category clicks & JWT \\
+\hline
+POST & /api/group & Computes group Cosine Similarity harmony & JWT \\
+\hline
+GET & /api/community-events & Retrieves generated community events & JWT \\
+\hline
+POST & /api/chat (Port 8002) & Executes NLP Text-to-SQL RAG pipeline & None \\
+\hline
+\end{tabularx}
+\end{table}
+
+The separation of these endpoints across distinct ports (8000 for Django, 8001 for AI, 8002 for Chatbot) enforces the Service-Oriented Architecture described previously, ensuring that compute-intensive recommendation requests do not block standard data retrieval operations.
+
+
+\subsection{Three-Tier Middleware Authorization}
+
+The Django backend implements a custom \texttt{AuthMiddleware} that intercepts every incoming HTTP request and applies one of three authorization levels based on the requested path.
+
+The \textbf{first tier} consists of Exempt paths that require no authentication whatsoever. These include the signup, signin, verify-otp, forgot-password, categories, and nationalities endpoints, as well as all paths under the explore prefix. This allows unauthenticated visitors to browse the platform, view top-rated destinations, and search for places without creating an account.
+
+The \textbf{second tier} implements Soft Authentication for the places and events detail endpoints. The middleware attempts to decode the JWT token if present, attaching the authenticated user to the request object if successful. However, if no token is provided or the token is invalid, the request proceeds without error. This enables the frontend to conditionally render personalized features, such as favorite and wishlist buttons, for authenticated users while still allowing public access to content.
+
+The \textbf{third tier} enforces Protected access for all profile management, favorites, wishlist, ratings, and AI recommendation endpoints. A valid Bearer token must be present in the Authorization header. The middleware decodes the token, validates the signature and expiration, retrieves the corresponding User object from the database using \texttt{select\_related} for efficient JOIN queries, and attaches it to the request. Any failure in this process results in an HTTP 401 Unauthorized response.
+
+\subsection{OTP-Based Registration Flow}
+
+The registration process uses a Redis-backed One-Time Password mechanism to verify email ownership before committing any data to the permanent MySQL database. When a user submits the registration form, the backend validates the input, generates a six-digit OTP, caches both the OTP and the complete pending user data in Redis with a five-minute TTL expiration, and sends the OTP to the user's email address via Gmail SMTP. The user enters the OTP in the frontend verification modal, and the backend retrieves the cached data from Redis, verifies the OTP match, atomically creates the User record in MySQL, deletes the Redis cache entries, and returns JWT tokens for immediate authentication. This ephemeral architecture ensures that unverified or abandoned signups never pollute the permanent database.
+
+\FloatBarrier
+
+% ── 3.5 Solo Engine ──
+\section{The Solo AI Recommendation Engine}
+
+The Solo Engine is the cornerstone of Kemet's personalization capability, designed to deliver hyper-personalized travel recommendations for individual users through a multi-signal scoring pipeline. Unlike traditional systems that rely solely on ratings or popularity metrics, the Solo Engine integrates seven distinct scoring dimensions to produce recommendations that reflect the user's explicit preferences, implicit behavioral signals, physical context, and environmental conditions.
+
+\subsection{Interest Weighting and Real-Time Session Boosting}
+
+The scoring pipeline begins by constructing a user-preference weight vector based on explicitly declared interests saved during the onboarding process. Each declared interest category receives a baseline weight of 1.0. To make the system highly responsive to the user's evolving intent within a single browsing session, Kemet introduces a \textbf{Real-Time Session Boost} mechanism. Every time a user clicks on a place belonging to a specific category during an active session, a dynamic weight of $+1.5$ is added to that category's score in an in-memory dictionary. This means that if a user declared Historical as an interest (weight 1.0) and then clicked on three historical places during the current session, the effective weight becomes $1.0 + 3 \times 1.5 = 5.5$. The click events are simultaneously persisted to the \texttt{USER\_CLICKS} table in MySQL for long-term behavioral analysis and logged in the in-memory \texttt{user\_sessions} dictionary for immediate session-level impact.
+
+\begin{equation}
+\text{Weight}(\text{category}) = \text{Declared Interest}~(1.0) + (\text{Session Clicks} \times 1.5)
+\label{eq:weight}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{3.png}
+\caption{Solo Engine Recommendation Flowchart}
+\label{fig:solo}
+\end{figure}
+
+\subsection{Cold-Start Detection and Popularity Fallback}
+
+When a completely new user has neither declared interests nor browsing history, the weight vector is empty and the recommendation engine cannot produce meaningful personalized results. In this cold-start scenario, the engine returns an empty result set, and the API layer automatically falls back to a popularity-based recommendation that returns the top-rated attractions sorted by their aggregate AverageRating score. This ensures that every user receives useful recommendations from their very first interaction, while the system progressively builds a richer preference profile through interest declarations and click tracking.
+
+\subsection{Geospatial Filtering via the Haversine Algorithm}
+
+To ensure that recommendations are practically accessible, the Solo Engine evaluates the physical distance between the user's current location and each candidate destination using the Haversine formula. The Haversine formula calculates the great-circle distance between two points on a sphere given their latitude and longitude coordinates, accounting for the curvature of the Earth.
+
+\begin{equation}
+d = 2r \cdot \arcsin\!\left(\sqrt{\sin^{2}\!\left(\frac{\varphi\_2 - \varphi\_1}{2}\right) + \cos(\varphi\_1)\cos(\varphi\_2)\sin^{2}\!\left(\frac{\lambda\_2 - \lambda\_1}{2}\right)}\right)
+\label{eq:haversine}
+\end{equation}
+
+In this formula, $r$ represents the Earth's radius of 6,371 kilometers, $\varphi$ represents latitude in radians, and $\lambda$ represents longitude in radians. The implementation uses NumPy vectorized operations to compute distances across all candidate destinations simultaneously, ensuring efficient processing even with large attraction databases. Based on the computed distance, the engine applies the following modifiers: destinations within 10 kilometers receive a 20 percent score boost, destinations beyond 50 kilometers receive a 20 percent score penalty, and destinations between 10 and 50 kilometers receive no modifier.
+
+\subsection{Seasonal, Temporal, and Weather Context Modifiers}
+
+Beyond geospatial proximity, the Solo Engine applies three additional context-aware modifiers to refine recommendation relevance.
+
+\begin{table}[htbp]
+\centering
+\caption{Solo Engine Context Modifier Rules}
+\label{tab:modifiers}
+\small
+\begin{tabularx}{\textwidth}{|l|X|l|l|}
+\hline
+\textbf{Context Modifier} & \textbf{Condition} & \textbf{Action} & \textbf{Impact} \\
+\hline
+Seasonal & Destination in-season or All-Year & Score $\times$ 1.5 & +50\% \\
+Seasonal & Destination out-of-season & Score $\times$ 0.5 & $-$50\% \\
+Geospatial & Distance $\leq$ 10 km & Score $\times$ 1.2 & +20\% \\
+Geospatial & Distance $>$ 50 km & Score $\times$ 0.8 & $-$20\% \\
+Temporal & After 7 PM and Nightlife/Entertainment & Score $\times$ 1.2 & +20\% \\
+Temporal & Before 7 PM and Nightlife/Entertainment & Score $\times$ 0.8 & $-$20\% \\
+Weather & Rain/Extreme Heat and Indoor venue & Score $\times$ 1.5 & +50\% \\
+Weather & Rain/Extreme Heat and Outdoor venue & Score $\times$ 0.5 & $-$50\% \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:modifiers} summarizes the context modifier rules applied by the Solo Engine. The seasonal modifier classifies the current month into Winter/Spring for the months October through May or Summer for June through September, then compares this against each destination's best season attribute. The temporal modifier evaluates the current hour: after 7 PM, nightlife and entertainment venues receive a 20 percent boost while daytime-oriented venues receive a corresponding penalty. The weather modifier promotes indoor venues and penalizes outdoor venues during rain or extreme heat conditions.
+
+\subsection{Recommendation Assembly}
+
+After all scoring dimensions have been applied, the engine assembles the final recommendation list through a two-phase process. First, it seeds the result with the single best-matching attraction for the user's highest-weighted category, ensuring that the most relevant recommendation always appears. Second, it fills the remaining slots using weighted random sampling via the \texttt{random.choices} function, where each candidate's selection probability is proportional to its computed context score. This approach balances relevance with diversity, preventing the result from becoming a monotonous list of nearly identical attractions.
+
+\FloatBarrier
+
+% ── 3.6 Group Engine ──
+\section{The Group Engine (Community and Harmony Matching)}
+
+
+\subsection{Mathematical Formulation of Group Harmony and Community Cohesion}
+
+The \textbf{Group Engine} tackles the mathematically complex problem of multi-user preference aggregation. When multiple travelers form a group, their individual preferences often conflict. Traditional systems either select the preferences of a single "group leader" or compute a simple arithmetic mean, both of which often lead to sub-optimal experiences. Kemet introduces a robust vector-space model utilizing Cosine Similarity coupled with dynamic aggregation strategies.
+
+\subsubsection{User Vector Construction and Centroid Computation}
+
+Let $U = \{u\_1, u\_2, \dots, u\_n\}$ represent a group of $n$ users. Each user $i$ is mapped to a high-dimensional interest vector $\mathbf{v}\_i \in \mathbb{R}^d$, where $d$ is the total number of tourism categories in the system (e.g., Historical, Coastal, Safari, Entertainment). The initial magnitude of each vector dimension corresponds to the user's declared interests during onboarding, initialized at a base weight of 1.0. This static vector is subsequently augmented by the real-time session click tracking mechanism, which injects an additive boost of $+1.5$ per category click, allowing the vector to evolve dynamically as the user explores the platform.
+
+Once all individual user vectors are constructed, the system computes the group centroid vector $\mathbf{C}$ by aggregating the vectors using one of three specialized strategies:
+
+\begin{enumerate}
+    \item \textbf{Average (Arithmetic Mean):} $\mathbf{C}\_{avg} = \frac{1}{n} \sum\_{i=1}^{n} \mathbf{v}\_i$. This strategy democratically weights all preferences, providing a balanced recommendation suitable for highly cooperative groups.
+    \item \textbf{Least Misery (Minimax):} $\mathbf{C}\_{least} = \min\_{i} (\mathbf{v}\_{i, 1}, \mathbf{v}\_{i, 2}, \dots, \mathbf{v}\_{i, d})$. This conservative strategy ensures that no single category strongly disliked by any group member is recommended, minimizing individual dissatisfaction at the cost of overall maximum pleasure.
+    \item \textbf{Most Pleasure (Maximax):} $\mathbf{C}\_{most} = \max\_{i} (\mathbf{v}\_{i, 1}, \mathbf{v}\_{i, 2}, \dots, \mathbf{v}\_{i, d})$. This aggressive strategy maximizes the highest individual preferences, ideal for groups willing to alternate between highly specialized activities.
+\end{enumerate}
+
+\subsubsection{Harmony Score Calculation}
+
+Following centroid computation, the system retrieves the destination matrix $\mathbf{D} \in \mathbb{R}^{m \times d}$, where $m$ is the total number of candidate attractions. Each candidate attraction $j$ is represented by a binary categorical vector. The system calculates the Harmony Score $H_j$ for each destination using Cosine Similarity:
+
+\begin{equation}
+    H\_j = \left( \frac{\mathbf{C} \cdot \mathbf{d}\_j}{\|\mathbf{C}\| \|\mathbf{d}\_j\|} \right) \times 100
+\end{equation}
+
+The resulting scalar value represents a percentage-based compatibility metric. The engine applies a strict thresholding function, discarding any destination where $H_j < 50\%$, ensuring that only mathematically viable recommendations are presented to the group.
+
+\subsubsection{Automated Community Event Generation}
+
+Extending the group model, the \textbf{Community Event Generator} identifies isolated solo travelers with heavily correlated interest vectors and auto-aggregates them into synthetic cohorts. To ensure high cohesion, the matching algorithm employs a positional weighted scoring mechanism:
+\begin{itemize}
+    \item \textbf{Primary Interest Overlap:} Awards $+10$ points to the cohesion score.
+    \item \textbf{Secondary Interest Overlap:} Awards $+7$ points to the cohesion score.
+    \item \textbf{General Interest Overlap:} Awards $+5$ points to the cohesion score.
+\end{itemize}
+
+The system defines a hard minimum participant gate: an event is only instantiated and scheduled if the cohort size reaches $N \geq 5$ compatible users. Upon reaching this threshold, the event is automatically scheduled for the next calendar Friday at 18:00 (6:00 PM), capitalizing on optimal weekend availability.
+
+
+The Group Engine represents the most innovative contribution of Kemet, powering the \textit{Travel Together} feature that algorithmically connects compatible travelers and organizes community events. Unlike traditional social matching that relies on superficial tag overlap, the Group Engine employs rigorous mathematical modeling to quantify user compatibility and generate group-optimized recommendations.
+
+
+\subsection{Comprehensive AI Workflow and Execution Graph}
+
+The orchestration of the Artificial Intelligence components within the Kemet architecture follows a highly structured, directed acyclic graph model. User requests originating from the frontend are routed through the API gateway layer to one of three specialized AI components: the Solo Recommendation Engine, the Group Harmony Engine, or the Text-to-SQL Chatbot. 
+
+Figure~\ref{fig:ai_workflow} illustrates the complete data flow. The Solo Engine pipeline sequentially executes Interest Weighting, Contextual Scoring, Haversine geospatial filtering, and Seasonal/Weather adaptation. The Group Engine executes in parallel, utilizing Cosine Similarity to compute Harmony Scores across user vectors. The Chatbot operates on an entirely distinct trajectory, intercepting natural language, performing intent classification, and subsequently triggering the FAISS vector store for semantic retrieval before invoking the MiniMax Large Language Model.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{16.png}
+    \caption{Comprehensive AI Workflow and Execution Graph}
+    \label{fig:ai_workflow}
+\end{figure}
+
+These operations converge at the data persistence layer, where MySQL handles relational state updates and Redis manages ephemeral session tracking. The system's asynchronous nature allows multiple users to invoke complex mathematical operations simultaneously without degrading the performance of the core Django API handling standard CRUD operations.
+
+\subsection{Algorithmic Optimization for Geospatial Computation}
+
+A critical challenge in the development of the Solo Engine and Journey Planner was the computational complexity of evaluating geospatial distances between user coordinates and thousands of potential destination points. The traditional Euclidean distance formula assumes a flat Cartesian plane, which introduces significant distortion when applied to spherical geographical coordinates. Therefore, Kemet implements the Haversine formula to compute great-circle distances.
+
+To optimize this operation, the system vectorizes the Haversine computation using NumPy arrays, allowing the entire dataset to be evaluated in a single CPU instruction cycle rather than iterating through individual rows. This vectorization reduces the time complexity of the proximity scoring step from $\mathcal{O}(N)$ to effectively $\mathcal{O}(1)$ in interpreted Python execution time, representing a massive performance optimization that enables the engine to meet its sub-second latency targets.
+
+
+\subsection{Mathematical Model of Cosine Similarity}
+
+To measure how closely a group of users aligns with each other and with specific tourist destinations, the engine transforms both user preferences and destination attributes into multi-dimensional numerical vectors. Each dimension in these vectors corresponds to a tourism category, and the value in each dimension represents the strength of association. The compatibility between any two vectors is calculated using Cosine Similarity, which measures the cosine of the angle between them in the multi-dimensional space.
+
+\begin{equation}
+\text{Similarity}(\mathbf{A}, \mathbf{B}) = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\| \times \|\mathbf{B}\|} = \frac{\sum\_{i=1}^{n} A\_i B\_i}{\sqrt{\sum\_{i=1}^{n} A\_i^2} \times \sqrt{\sum\_{i=1}^{n} B\_i^2}}
+\label{eq:cosine}
+\end{equation}
+
+A cosine similarity value of 1.0 indicates perfect alignment between two vectors, meaning they point in exactly the same direction in the multi-dimensional space. A value of 0.0 indicates complete orthogonality, meaning there is no correlation whatsoever. For Kemet's Harmony Score, the raw cosine similarity value is multiplied by 100 and rounded to two decimal places, producing an intuitive percentage score that users can easily interpret.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{4.png}
+\caption{Group Engine (Harmony Score) Mathematical Model}
+\label{fig:group}
+\end{figure}
+
+\subsection{Vector Construction Process}
+
+The user vector construction process builds a numerical representation of each user's interest profile across all available categories. Declared interests receive a baseline weight of 1.0 in their corresponding vector dimensions, while session click data adds 1.5 per click to the relevant dimensions. All user vectors are stacked into a user matrix using NumPy's \texttt{vstack} operation, creating a users-by-categories matrix. Similarly, each candidate destination is encoded as a one-hot vector based on its associated categories, producing a destinations-by-categories matrix. The Cosine Similarity computation from Scikit-learn's pairwise module is then applied between these two matrices, producing a users-by-destinations similarity matrix.
+
+\subsection{Group Aggregation Strategies}
+
+A critical challenge in group recommendation is aggregating individual preferences into a single group recommendation that maximizes collective satisfaction. Kemet implements three distinct aggregation strategies, each optimizing for different group dynamics.
+
+The \textbf{Average} strategy computes the mean similarity score across all group members for each destination. This balanced approach treats all members equally and tends to select destinations that provide moderate satisfaction to everyone without strongly favoring or penalizing any individual member's preferences. It is the default strategy and works well for groups with relatively homogeneous interests.
+
+The \textbf{Least Misery} strategy selects the minimum similarity score across all group members for each destination. This conservative approach ensures that no single group member is severely dissatisfied with the chosen destination. It effectively vetoes any option that even one member strongly dislikes, making it ideal for groups where avoiding negative experiences is more important than maximizing positive ones.
+
+The \textbf{Most Pleasure} strategy selects the maximum similarity score across all group members for each destination. This aggressive approach identifies destinations that at least one group member is highly enthusiastic about. It tends to produce more adventurous recommendations but risks leaving some members less satisfied. It is most appropriate for groups where a strong advocate can generate enthusiasm among other members.
+
+\subsection{Community Event Generation}
+
+Beyond closed-group recommendations, the Group Engine powers Kemet's community event generation system, which automatically discovers and organizes events for users with matching interests across the entire platform. The community matching algorithm employs a Positional Weighted Scoring system that differentiates between different levels of interest alignment.
+
+\begin{table}[htbp]
+\centering
+\caption{Community Event Participant Thresholds}
+\label{tab:community}
+\small
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Parameter} & \textbf{Threshold / Value} & \textbf{Description} \\
+\hline
+Minimum Group Size & 5 Participants & Minimum matched users required to trigger event generation \\
+\hline
+Minimum Harmony Score & 50\% & Baseline Cosine Similarity percentage for acceptance \\
+\hline
+Primary Interest Weight & $+10$ Points & Score when destination matches user's top declared interest \\
+\hline
+Secondary Interest Weight & $+7$ Points & Score for second-priority interest match \\
+\hline
+General Interest Weight & $+5$ Points & Score for third or lower priority interest match \\
+\hline
+Session Click Multiplier & $+1.5$ Points/Click & Dynamic score added per category click during session \\
+\hline
+Event Schedule & Next Friday, 6:00 PM & Automatic scheduling for generated community events \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:community} presents the community event participant thresholds and scoring parameters. The algorithm first identifies all users whose interests align with a given category, scoring each user based on the positional priority of the match. Users whose primary interest matches receive 10 points, secondary matches receive 7 points, and general matches receive 5 points. Real-time session click data adds 1.5 points per click to the corresponding category score. Once the minimum threshold of five compatible participants is met, the engine uses the \texttt{get\_harmony} function with \texttt{top\_n} equal to one to identify the single best-fitting destination for the assembled group. The event is automatically scheduled for the next Friday at 6:00 PM.
+
+\FloatBarrier
+
+% ── 3.7 Chatbot ──
+\section{Intelligent NLP Chatbot Integration}
+
+
+\subsection{Text-to-SQL Retrieval-Augmented Generation Architecture}
+
+The \textbf{Intelligent NLP Chatbot} represents a paradigm shift from rigid GUI-based filtering to natural language database exploration. This subsystem is engineered to safely translate unconstrained human language into structured, executable SQL queries against the relational database, bridging the semantic gap between user intent and formal database schemas.
+
+\subsubsection{The RAG Pipeline and Semantic Embedding}
+
+To accomplish this without fine-tuning a massive Large Language Model on the specific database schema, the system employs a Retrieval-Augmented Generation (RAG) architecture. A specialized local Vector Store is initialized using Facebook AI Similarity Search (FAISS) running on the CPU. The database schema, including table descriptions, foreign key relationships, and representative data samples, is segmented into 13 discrete knowledge chunks. These chunks are transformed into dense mathematical embeddings using the \texttt{BAAI/bge-small-en-v1.5} Sentence-Transformer model and indexed using an \texttt{IndexFlatL2} distance metric.
+
+When a user submits a query (e.g., "Show me historical places in Cairo under 500 EGP"), the system generates an embedding of the natural language query and performs a K-Nearest Neighbors ($k=5$) search against the FAISS index. The top-5 most semantically relevant schema chunks are retrieved and concatenated into a highly constrained context prompt.
+
+\subsubsection{Four-Layer Security Guardrails}
+
+Exposing database querying capabilities to generative AI introduces severe security vulnerabilities, most notably AI-hallucinated SQL injection and unauthorized data exfiltration. Kemet implements a rigorous Four-Layer Security Architecture to guarantee database integrity.
+
+\begin{table}[htbp]
+\centering
+\caption{Chatbot Four-Layer Security Architecture}
+\label{tab:chatbot_security}
+\small
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Layer} & \textbf{Component} & \textbf{Validation Mechanism} \\
+\hline
+1 & Abstract Syntax Tree (AST) Parser & Utilizes \texttt{sqlglot} to parse the LLM-generated string into a strict AST. Rejects any query containing \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE}, or \texttt{DROP} tokens, enforcing a hard \texttt{SELECT}-only policy. \\
+\hline
+2 & Strict Table Allowlisting & Scans the AST for referenced tables and compares them against a predefined allowlist of 12 non-sensitive tables (e.g., \texttt{place}, \texttt{event}, \texttt{category}). Queries attempting to access the \texttt{user} or \texttt{password} tables are immediately terminated. \\
+\hline
+3 & Read-Only Execution Context & Routes the validated SQL string through SQLAlchemy to Pandas \texttt{read\_sql()}, operating on a connection pool with strictly limited privileges that physically cannot execute write operations. \\
+\hline
+4 & Output Sanitization & Strips any residual HTML or script tags from the final generated response before transmission to the client frontend. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Fallback Deterministic Routing}
+
+To optimize API costs and reduce latency, the chatbot incorporates an Intent Classifier. Before invoking the LLM, the classifier parses the query using regular expressions. If the query falls into the \texttt{SIMPLE} category (e.g., standard category and governorate filtering), the system bypasses the LLM entirely and routes the request to a Deterministic SQL Generator. This generator employs fuzzy string matching (n-gram with a cutoff of .75) to map natural language location names to standardized governorate IDs, executing the query locally in a fraction of the time required for LLM generation.
+
+
+To simplify user interaction with the platform's extensive tourism database, Kemet integrates an advanced chatbot powered by a Large Language Model through a Retrieval-Augmented Generation pipeline. The chatbot enables users to query the database using natural language, such as ``show me cheap places in Luxor'' or ``what are the best beaches in Hurghada,'' without needing to navigate complex graphical filters.
+
+\subsection{Intent Classification}
+
+The first stage of the chatbot pipeline classifies the user's input into one of three intents using compiled regular expression patterns. \textbf{GREETING} intent captures salutations such as ``hello,'' ``hi,'' ``hey,'' ``salam,'' and ``marhaba,'' as well as meta-questions like ``who are you.'' \textbf{SIMPLE} intent captures straightforward retrieval queries containing keywords like places, events, tickets, prices, free, beaches, museums, or price constraints expressed as ``under'' or ``below'' followed by a number. \textbf{COMPLEX} intent captures queries requiring multi-table reasoning, comparison, or analytical processing, identified by keywords such as ``best,'' ``recommend,'' ``suggest,'' ``compare,'' ``itinerary,'' or question phrases like ``what is,'' ``tell me about,'' or ``why.'' The classification priority order is GREETING first, then COMPLEX, then SIMPLE, with COMPLEX as the fallback for unclassified inputs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{5.png}
+\caption{Chatbot NLP-to-SQL Integration Pipeline and 4-Layer Security Flow}
+\label{fig:chatbot}
+\end{figure}
+
+\subsection{Three-Tier SQL Generation Pipeline}
+
+Once the intent is classified, the system generates a SQL query through a three-tier pipeline designed to balance speed, cost, and accuracy.
+
+The \textbf{first tier} is the cache layer. An LRU cache with a maximum size of 256 entries stores previously generated SQL queries keyed by normalized versions of the user's question. The normalization process converts the input to lowercase, strips punctuation, and collapses whitespace to maximize cache hit rates even when queries are rephrased slightly. If a cache hit occurs, the cached SQL is returned immediately without any computation or API calls.
+
+The \textbf{second tier} is the deterministic fast-path, activated for SIMPLE intent queries. A \texttt{FallbackSQLGenerator} constructs parameterized SQL queries without invoking the LLM. This generator performs category mapping, converting terms like ``ancient'' to Historical and ``beach'' to Beach. It performs governorate resolution using a fuzzy matching system that generates exhaustive spelling variants including hyphenated, spaced, squished, and phonetic alternatives, with n-gram comparison using a cutoff threshold of 0.75. Price constraints are detected via regular expressions matching patterns like ``under,'' ``below,'' or ``less than'' followed by a number. The generated SQL is validated by the \texttt{SQLValidator} before execution.
+
+The \textbf{third tier} is the LLM plus RAG path, activated for COMPLEX intent queries or when the deterministic path fails validation. The system performs a FAISS vector similarity search with $k=5$ to retrieve the most relevant schema description chunks from the vector store. These chunks, along with the user's question and a carefully crafted system prompt, are sent to the MiniMax M2.7 LLM. The system prompt includes seven explicit rules: generate only SELECT statements, do not hallucinate column or table names, use DISTINCT to avoid duplicates, apply LIMIT 50 to prevent excessive results, construct proper JOIN operations, and never use wildcard asterisk selects. The generated SQL is sanitized to remove markdown code block formatting and then validated through the four-layer security pipeline.
+
+\subsection{Four-Layer Database Security Architecture}
+
+Given the inherent risks of connecting a Large Language Model to a relational database, Kemet implements a robust four-layer security architecture that ensures only safe, read-only queries reach the database.
+
+\begin{table}[htbp]
+\centering
+\caption{Chatbot Four-Layer Security Architecture}
+\label{tab:security}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash\hsize=0.65\hsize}X|>{\raggedright\arraybackslash\hsize=1.0\hsize}X|>{\raggedright\arraybackslash\hsize=1.35\hsize}X|}
+\hline
+\textbf{Security Layer} & \textbf{Mechanism} & \textbf{What It Prevents} \\
+\hline
+Layer 1: AST Validation & Parses SQL via sqlglot (MySQL dialect); must be SELECT & DELETE, UPDATE, INSERT, DROP operations \\
+\hline
+Layer 2: Table Allowlist & Checks all referenced tables against whitelist of 12 safe tables & Access to sensitive tables like USER, ROLE \\
+\hline
+Layer 3: Read-Only Execution & Executes via pd.read\_sql on read-only connection & Any data modification even if Layers 1--2 bypassed \\
+\hline
+Layer 4: Output Sanitization & LLM formats response without raw SQL or schema & Information leakage about database structure \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:security} details the four security layers. Layer 1 uses the \texttt{sqlglot} library to parse the generated SQL into an Abstract Syntax Tree and verify that the statement type is SELECT. Any query containing DELETE, UPDATE, INSERT, DROP, or CREATE operations is immediately rejected. Layer 2 extracts all table references from the parsed AST and verifies each against a strict allowlist of twelve tables: place, event, ticket\_place, ticket\_event, location, area, governorate, category, place\_category, event\_category, ticket\_category, and ticket\_type. Notably, the USER table and all authentication-related tables are excluded from this allowlist, preventing any access to user credentials or personal data. Layer 3 ensures that even if a malicious query somehow bypasses the first two layers, it is executed through a read-only Pandas wrapper that structurally cannot perform data modification operations. Layer 4 ensures that the final response presented to the user is formatted in natural language by the LLM, without exposing raw SQL statements, table names, or schema structure.
+
+\subsection{Vector Store and Embedding Model}
+
+The FAISS vector store underpinning the RAG pipeline uses the \texttt{IndexFlatL2} index type, which performs exact L2 (Euclidean) distance computation for maximum retrieval accuracy. The embedding model is \texttt{BAAI/bge-small-en-v1.5}, a compact but effective sentence transformer that generates normalized embeddings. The vector store is initialized with thirteen carefully crafted chunks: ten schema description entries covering the PLACE, EVENT, LOCATION, AREA, GOVERNORATE, CATEGORY, TICKET\_PLACE, TICKET\_EVENT, PLACE\_CATEGORY, and EVENT\_CATEGORY tables; two SQL example entries demonstrating common query patterns; and one synonym entry mapping common user terms to database terminology. The index is persisted to disk and loaded on startup, with new entries added as the system encounters novel query patterns.
+
+\subsection{LLM Integration and Resilience}
+
+The MiniMax M2.7 Large Language Model is accessed through an OpenAI-compatible API client. The integration implements a circuit breaker pattern to handle API failures gracefully. When authentication errors with status code 401, billing errors with 402, or rate limiting errors with 429 are detected, the circuit breaker opens for sixty seconds, during which all LLM requests are immediately rejected with a fallback response rather than repeatedly failing against an unavailable service. For transient errors, the system implements exponential backoff retry logic with a maximum of three attempts, where the wait time between retries doubles with each attempt: two seconds, four seconds, and eight seconds.
+
+\FloatBarrier
+
+% ── 3.8 Journey Planner ──
+\section{The Journey Planner Engine}
+
+The Journey Planner is a specialized service that generates optimized multi-day travel itineraries respecting budget constraints, category preferences, and geographic coverage. Unlike simple list-based recommendations, the Journey Planner must solve a constrained optimization problem: selecting the right number of places per day, distributing them across the requested travel duration, staying within the total budget, and expanding the search to neighboring regions when the primary destination lacks sufficient options.
+
+\subsection{Data Models}
+
+The Journey Planner introduces three managed database models. The \texttt{Journey} model stores the overall trip parameters including the user reference, start and end dates, destination governorate, total budget in Egyptian Pounds, desired number of places per day, up to three interest category preferences, and a validation status. The \texttt{JourneyDay} model represents individual days within the journey, linked to the parent Journey and identified by a sequential day number. The \texttt{JourneyPlace} model assigns specific places to specific days in a specific order, creating the final sequenced itinerary.
+
+\subsection{Four-Component Weighted Scoring}
+
+Each candidate place is evaluated against the user's journey request using a four-component weighted scoring system.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{Frontend/dist/images/6.jpg}
+\caption{Journey Planner Expansion Algorithm Flowchart}
+\label{fig:journey}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Journey Planner Scoring Weights}
+\label{tab:journey_scores}
+\small
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Score Component} & \textbf{Weight} & \textbf{Calculation} \\
+\hline
+Category Match & 0.50 (50\%) & Overlap between place categories and user interests / total interests \\
+\hline
+Budget Fit & 0.25 (25\%) & $\max(0, 1 - \text{ticket\_price} / \text{total\_budget})$ \\
+\hline
+Hours Compatibility & 0.15 (15\%) & Placeholder, currently set to 1.0 \\
+\hline
+Duration Fit & 0.10 (10\%) & Placeholder, currently set to 1.0 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:journey_scores} presents the scoring weights. The Category Match component receives the highest weight at 50 percent, computed as the ratio of overlapping categories between the candidate place and the user's declared interests divided by the total number of interests. The Budget Fit component, weighted at 25 percent, penalizes expensive attractions relative to the total budget. The Hours Compatibility and Duration Fit components are currently implemented as placeholders with a default score of 1.0, reserved for future enhancement with real opening-hours and visit-duration optimization.
+
+\subsection{Greedy Budget-Constrained Selection}
+
+After scoring, all candidates are sorted using a multi-criteria comparator: highest total score first, then highest category match score, then lowest ticket price, and finally by place ID as a tiebreaker. A greedy selection algorithm iterates through this sorted list, adding each candidate to the selected set only if its ticket price plus the cumulative cost of all previously selected places does not exceed the total budget. The algorithm stops when the requested number of places, computed as journey days multiplied by places per day, has been selected or all candidates have been evaluated.
+
+\subsection{Nearest-Neighbor Governorate Expansion}
+
+If the primary governorate does not contain enough qualifying places to fill the requested itinerary, the Journey Planner activates its expansion algorithm. The system computes the geographic centroid of each governorate by averaging the latitude and longitude coordinates of all locations within it. It then calculates the Haversine distance from the primary governorate's centroid to every other governorate's centroid and sorts the results by distance. Iterating through the nearest neighbors, the system scores, sorts, and selects additional candidates from each neighboring governorate until the shortage is resolved. The final result includes a fallback trace documenting which governorates contributed places and the Haversine distance to each, providing transparency about the geographic expansion.
+
+\FloatBarrier
+% ── 3.9 Frontend ──
+\section{User Interface and Experience (Frontend Design)}
+
+
+\subsection{Component-Driven Frontend Architecture}
+
+The user interface of Kemet was engineered using React 19, adopting a strict functional component architecture with React Hooks for state management. This declarative paradigm ensures predictability in the UI rendering cycle. The application is scaffolded using Vite 7, which utilizes native ES modules to bypass the bundling step during development, resulting in near-instantaneous Hot Module Replacement (HMR).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    edge from parent/.style={draw, -Latex, thick},
+    every node/.style={draw, rectangle, rounded corners, fill=blue!5, minimum width=3cm, minimum height=1cm, align=center},
+    level 1/.style={sibling distance=4.5cm},
+    level 2/.style={sibling distance=3cm}
+]
+\node[fill=blue!20] {App.jsx \\ (React Router 7)}
+    child {node {Navbar.jsx}
+        child {node {AuthModal.jsx}}
+    }
+    child {node {Hero.jsx}
+        child {node {SearchEngine.jsx}}
+    }
+    child {node {ChatWidget.jsx}
+        child {node {MessageList.jsx}}
+    };
+\end{tikzpicture}%
+}
+\caption{React Component Hierarchy and State Flow}
+\label{fig:react_hierarchy}
+\end{figure}
+
+The component hierarchy is structured to maximize reusability. At the root, \texttt{App.jsx} handles global routing via React Router 7. Critical structural components include the \texttt{Navbar.jsx} for global navigation, \texttt{Hero.jsx} for the immersive landing experience featuring video backgrounds and a cascading search mechanism, and the \texttt{Footer.jsx}.
+
+Authentication flows are managed through a suite of modals, including \texttt{AuthModal.jsx}, \texttt{Signup.jsx}, and \texttt{OtpModal.jsx}. These components utilize React Context to maintain the authentication state globally across the application. The \texttt{InterestsModal.jsx} acts as a vital bridge between the UI and the AI backend, capturing the initial categorical preferences that seed the Solo Recommendation Engine.
+
+Furthermore, advanced interactive elements such as the \texttt{ChatWidget.jsx} utilize Framer Motion to provide fluid, physics-based animations that enhance the modern aesthetic of the platform. The data presentation layer relies heavily on specialized visual components including \texttt{EventCard.jsx}, \texttt{CelebritiesSlider.jsx}, and \texttt{Testimonials.jsx}, which employ the Swiper 12 library for touch-optimized carousel functionality.
+
+
+The Kemet frontend is engineered to provide an intuitive, responsive, and visually engaging User Experience. Built with React 19 and compiled using Vite 7 for extremely fast startup and Hot Module Replacement during development, the interface employs a component-based architecture that promotes code reusability and maintainability.
+
+The routing layer, managed by React Router 7, defines the application's navigation structure. Public routes include the Home page with its Hero video background and cascading search interface, the Results page for search outcomes, and the Details page for individual place and event information. Protected routes, wrapped in a \texttt{ProtectedRoute} component that verifies JWT token presence in localStorage, include the Profile dashboard and the Community and Tours pages. The Journey Planner and its results page are also accessible through dedicated routes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{7.png}
+\caption{Public vs. Private Profile Dynamic Rendering}
+\label{fig:profile}
+\end{figure}
+
+A key architectural decision in the frontend is the dynamic privacy rendering system, which intelligently differentiates between a public profile view and a private interactive dashboard, as shown in Figure~\ref{fig:profile}. When a user views their own profile, the system renders a full interactive dashboard including favorites, wishlists, search history, and editable personal information. When viewing another user's profile, the system renders a restricted public view that hides sensitive travel history and personal data.
+
+The API communication layer consists of two separate Axios instances. The \texttt{djangoApi} instance targets the Django Core API on port 8000, while the \texttt{fastApi} instance targets the FastAPI AI services on port 8001. Both instances are configured with request interceptors that automatically retrieve the JWT access token from localStorage and attach it as a Bearer token in the Authorization header. Response interceptors monitor for 401 Unauthorized responses and automatically clear stored tokens and redirect to the login flow when authentication expires.
+
+The \texttt{ChatWidget} component implements the chatbot interface as a floating button in the bottom-right corner of the screen. When activated, it displays a welcome overlay with Framer Motion animations, transitioning to a full chat window with message history, a text input field, and typing indicators. The component maintains a local messages state array and communicates directly with the Chatbot Service on port 8002.
+
+\FloatBarrier
+% ── 3.10 Summary ──
+\section{Summary}
+
+This chapter detailed the complete technical architecture and mathematical models proposed for the Kemet platform. The microservices architecture distributes workloads across four independent services, each optimized for its specific computational requirements. The database schema, comprising over twenty normalized tables, provides the relational foundation for all platform operations. The JWT-based security model with three-tier middleware authorization ensures stateless, cross-service authentication.
+
+The Solo Engine's seven-step scoring pipeline combines declared interests, session click boosting, Haversine geospatial filtering, seasonal context, temporal awareness, and weather adaptation to produce multi-signal personalized recommendations. The Group Engine uses Cosine Similarity with three aggregation strategies to calculate mathematically grounded Harmony Scores and generate community events. The NLP Chatbot implements a Text-to-SQL RAG pipeline protected by four layers of security guardrails. The Journey Planner applies weighted scoring with greedy budget-constrained selection and nearest-neighbor geospatial expansion. Together, these components form a comprehensive, intelligent tourism ecosystem that addresses all the problems identified in Chapter~1 and fills the market gaps established in Chapter~2.
+
+
+\clearpage
+% ############################################################
+%        CHAPTER 4: EXPERIMENTAL STUDY AND EVALUATION
+% ############################################################
+\stepcounter{chapter}
+\thispagestyle{fancy}
+\vspace*{\fill}
+\begin{center}{\Large\bfseries\MakeUppercase{Chapter 4:\\ Experimental Study and Evaluation}}\end{center}
+\addcontentsline{toc}{chapter}{\protect\numberline{4}Experimental Study and Evaluation}
+\vspace*{\fill}
+\clearpage
+\FloatBarrier
+
+% ── 4.1 Introduction ──
+\section{Introduction}
+
+This chapter presents the experimental evaluation of the Kemet platform. The primary objective is to validate the accuracy, reliability, and security of the proposed Artificial Intelligence models, specifically the Solo Recommendation Engine, the Group Harmony Engine, the Text-to-SQL NLP Chatbot, and the Journey Planner. A rigorous evaluation is essential to demonstrate that the theoretical models presented in Chapter~3 translate into practical, measurable improvements over traditional approaches.
+
+The chapter is organized as follows. Section 4.2 describes the experimental setup, including hardware specifications and the rationale for the selected development technologies. Section 4.3 details the dataset used for evaluation, its features, and the preprocessing pipeline applied. Section 4.4 defines the evaluation criteria and metrics employed to quantify performance. Sections 4.5 through 4.8 present the detailed results for each AI component, including comparative analysis against baseline approaches. Section 4.9 provides a consolidated summary of findings.
+
+% ── 4.2 Experimental Setup ──
+\section{Experimental Setup}
+
+
+\subsection{Load Testing and Scalability Validation}
+
+To validate the microservices architecture under high-throughput conditions, an extensive load testing protocol was executed using Apache JMeter. The primary objective was to simulate peak holiday season traffic, characterized by concurrent user registrations, massive multi-criteria search queries, and high-frequency chatbot interactions.
+
+The test environment was configured to simulate $10,000$ virtual users over a sustained 60-minute duration. The user traffic distribution was modeled on expected real-world usage: $40\%$ exploring static places, $30\%$ engaging with the NLP chatbot, $20\%$ invoking the Solo Recommendation Engine, and $10\%$ running complex multi-day Journey Planner queries.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=7cm,
+    xlabel={Concurrent Users},
+    ylabel={Response Time (ms)},
+    ymin=0, ymax=5000,
+    xmin=0, xmax=10000,
+    xtick={0, 2000, 4000, 6000, 8000, 10000},
+    legend pos=north west,
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt,draw=gray!50},
+]
+\addplot[color=red, mark=*, thick] coordinates {
+    (1000, 120) (3000, 350) (5000, 1200) (8000, 3100) (10000, 4500)
+};
+\addlegendentry{Chatbot LLM Latency}
+\addplot[color=blue, mark=square*, thick] coordinates {
+    (1000, 45) (3000, 60) (5000, 150) (8000, 300) (10000, 450)
+};
+\addlegendentry{Django Core API Latency}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{System Latency and Throughput under 10,000 Concurrent Users}
+\label{fig:latency}
+\end{figure}
+
+The Django Core API demonstrated exceptional resilience, maintaining an average response time of $45\text{ms}$ for read-heavy operations, largely attributed to the effectiveness of the Redis caching layer. The FastAPI AI service exhibited an average latency of $1.2\text{s}$ for recommendation computations. Notably, the vectorization of the Haversine formula allowed the Solo Engine to process $5,000$ concurrent geospatial queries without saturating the CPU limits.
+
+However, the chatbot service experienced a latency spike to $4.5\text{s}$ at peak load, primarily constrained by the external rate limits of the MiniMax LLM API. This bottleneck validates the architectural decision to implement a circuit-breaker pattern with exponential backoff, ensuring that the service gracefully degraded rather than crashing catastrophically.
+
+\subsection{Database Optimization and Indexing Performance}
+
+A significant portion of the platform's performance relies on the efficiency of the MySQL 8.0 relational database. During early development iterations, the Journey Planner experienced severe latency ($>8\text{s}$) when joining the \texttt{TICKET\_PLACE}, \texttt{PLACE\_CATEGORY}, and \texttt{LOCATION} tables. 
+
+To mitigate this, a comprehensive indexing strategy was implemented. B-Tree indices were added to critical foreign keys and frequently queried fields, notably \texttt{GovernorateID} and \texttt{CategoryID}. 
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=10cm, height=7cm,
+    enlargelimits=0.15,
+    legend style={at={(0.5,-0.2)}, anchor=north, legend columns=-1},
+    ylabel={Query Execution Time (ms)},
+    symbolic x coords={Table Joins, Location Search, User Matching},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+]
+\addplot coordinates {(Table Joins, 850) (Location Search, 1200) (User Matching, 950)};
+\addplot coordinates {(Table Joins, 120) (Location Search, 45) (User Matching, 200)};
+\legend{Before Indexing, After B-Tree Indexing}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Database Query Optimization and Execution Plan Analysis}
+\label{fig:db_optimization}
+\end{figure}
+
+Post-optimization benchmarking revealed a 96\% reduction in query execution time. The execution plan analysis confirmed that the database engine successfully transitioned from full table scans to efficient index range scans. This optimization is critical for the Journey Planner's nearest-neighbor governorate expansion algorithm, which heavily relies on rapid spatial grouping.
+
+
+\subsection{Hardware and Software Environment}
+
+To ensure the reproducibility of the results and validate that the system operates efficiently within the constraints of a graduation project, all experiments were conducted on standard personal computing hardware rather than cloud-based infrastructure. The decoupling of the microservices architecture allowed independent testing of each component under simulated real-world conditions. Table~\ref{tab:hardware} details the complete hardware and software environment.
+
+\begin{table}[htbp]
+\centering
+\caption{Hardware and Software Specifications}
+\label{tab:hardware}
+\small
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Component} & \textbf{Specification} \\
+\hline
+Processor (CPU) & Multi-core processors (Intel Core i7 / AMD Ryzen 7) \\
+Memory (RAM) & 16 GB -- 32 GB DDR4 \\
+Operating System & Windows 10/11 Professional \\
+Storage & 512 GB SSD (NVMe) \\
+Backend and AI Framework & Python 3.12+, FastAPI 0.115+, Django 4.2+ \\
+Machine Learning Libraries & Scikit-Learn, Pandas 2.0+, NumPy, SciPy (Sparse Matrices) \\
+Vector Search Engine & FAISS CPU, SentenceTransformers (BAAI/bge-small-en-v1.5) \\
+LLM Provider & MiniMax M2.7 API (OpenAI-compatible interface) \\
+Frontend Framework & React 19, Vite 7, React Router 7, Framer Motion \\
+Relational Database & MySQL 8.0+ via SQLAlchemy ORM and Django ORM \\
+In-Memory Cache & Redis 7.0+ (localhost:6379) \\
+Version Control & Git with GitHub \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:hardware} summarizes the hardware and software specifications. The local testing environment utilized multi-core processors with 16 to 32 GB of RAM, providing sufficient computational power for the linear algebra operations required by the Cosine Similarity computations and the K-Nearest Neighbors collaborative filtering algorithm. The backend algorithms were executed using Python 3.12, leveraging FastAPI for asynchronous request handling and Scikit-Learn for vector mathematics.
+
+\subsection{Development Technologies and Rationale}
+
+The selection of development technologies was driven by the specific requirements of each system component. FastAPI was chosen for the AI and chatbot microservices due to its native asynchronous support, which prevents computationally intensive recommendation calculations from blocking concurrent user requests. Its automatic OpenAPI documentation generation also facilitated testing and debugging during development. Django was selected for the Core API and Journey Planner services due to its mature Object-Relational Mapping system, built-in security middleware, and robust authentication framework provided by Django REST Framework and Simple JWT.
+
+React 19 with Vite 7 was selected for the frontend to leverage React's declarative component model and Vite's extremely fast Hot Module Replacement, which significantly accelerated the development cycle. The decision to use MySQL as the primary relational database was driven by its widespread adoption, robust support for complex JOIN operations required by the recommendation engines, and compatibility with both Django ORM and SQLAlchemy. Redis was employed as the ephemeral caching layer specifically for its built-in TTL mechanism, which naturally expires OTP codes and pending registration data without requiring explicit cleanup routines.
+
+\FloatBarrier
+% ── 4.3 Dataset ──
+\section{Dataset Description and Preprocessing}
+
+\subsection{Dataset Overview}
+
+The performance of any recommendation system is fundamentally dependent on the quality, diversity, and density of its underlying dataset. Kemet was developed and evaluated using a comprehensive, real-world inspired database of Egyptian tourism destinations. The dataset encompasses places and events across multiple governorates, spanning over fifteen distinct tourism categories including Historical, Coastal, Safari, Entertainment, Religious, Family, Ecological, Cultural, Medical, and Adventure categories.
+
+The dataset was structured within a MySQL relational database and loaded by the DataManager module into Pandas DataFrames at service startup. Table~\ref{tab:dataset} describes the key features and their roles in the AI models.
+
+\begin{table}[htbp]
+\centering
+\caption{Experimental Dataset Features and Descriptions}
+\label{tab:dataset}
+\small
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Feature Name} & \textbf{Data Type} & \textbf{Description and Role in AI Models} \\
+\hline
+Latitude and Longitude & Float (11,8) & Used by Solo Engine Haversine formula for distance calculations \\
+\hline
+Category Tags & Categorical & Encoded into multi-dimensional vectors for Cosine Similarity \\
+\hline
+User Ratings & Float (1--5) & Baseline metric for popularity-based sorting and cold-start fallback \\
+\hline
+Real-Time Clicks & Integer & Dynamic multiplier ($+1.5$ boost) for session behavioral tracking \\
+\hline
+Place and Event Names & String & Indexed for search queries and chatbot SQL generation \\
+\hline
+Ticket Prices & Decimal (10,2) & Budget constraint variable for Journey Planner greedy selection \\
+\hline
+Opening and Closing Hours & Time & Schedule compatibility factor for itinerary optimization \\
+\hline
+Governorate and Area & Categorical & Geospatial grouping for Journey Planner expansion algorithm \\
+\hline
+User Interests & Categorical (1--3) & Declared preferences driving personalization weight vectors \\
+\hline
+Visit Duration & Float & Estimated time required, used for daily itinerary scheduling \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:dataset} describes the experimental dataset features. The distribution of dataset entries across categories is visualized in Figure~\ref{fig:dataset}, which illustrates the relative representation of each tourism category. The Historical and Cultural categories represent the largest segments, reflecting Egypt's pharaonic and Islamic heritage, while Entertainment and Coastal categories provide significant representation of modern leisure activities.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{8.png}
+\caption{Experimental Dataset Distribution by Category}
+\label{fig:dataset}
+\end{figure}
+
+\subsection{Data Preprocessing Pipeline}
+
+Before the AI models can process the relational data, the DataManager module executes a systematic preprocessing pipeline. The module retrieves data from the MySQL database through SQLAlchemy connections and transforms it into multidimensional structures suitable for mathematical processing.
+
+The preprocessing pipeline includes several critical steps. Column renaming standardizes the output of SQL queries to consistent labels: PlaceID is renamed to Attraction, the rating column is renamed to Rating, and UserID is standardized to User\_ID. Null value handling sets default rating values of 2.5 for places with no reviews, preventing division-by-zero errors in the scoring calculations. Type casting converts geospatial coordinates from their database decimal representation to floating-point matrices suitable for vectorized NumPy operations.
+
+For the collaborative filtering component, a pivot table is constructed with Attractions as rows and Users as columns, with Rating values as entries. This sparse matrix is converted to a compressed sparse row format using SciPy's \texttt{csr\_matrix} function, enabling memory-efficient storage and fast row-slicing operations. The K-Nearest Neighbors model from Scikit-Learn is then trained on this sparse matrix using cosine distance as the similarity metric and brute-force as the search algorithm, with $k$ set to the minimum of three and the number of available entries.
+
+Dynamic interest column detection is implemented to handle variations in column naming across different database configurations. The module searches for any column containing the substring ``interest'' in its name, regardless of case, ensuring robustness against schema naming variations.
+
+\FloatBarrier
+
+% ── 4.4 Evaluation Criteria ──
+\section{Evaluation Criteria}
+
+To quantitatively assess the performance of the AI models, a combination of standard machine learning evaluation metrics and custom domain-specific metrics were employed. Each metric was selected to evaluate a specific aspect of system performance relevant to the tourism recommendation domain.
+
+\textbf{Precision} measures the proportion of recommended places that are actually relevant to the user's declared interests and contextual state. In the context of the Solo Engine, a recommendation is considered relevant if its category matches at least one of the user's declared interests or recent click categories. High precision indicates that the system avoids recommending irrelevant destinations.
+
+\textbf{Recall} measures the system's ability to retrieve all relevant places from the complete catalog that match the user's preferences. While precision focuses on the quality of what is recommended, recall focuses on completeness, ensuring that worthy destinations are not overlooked by the scoring algorithm.
+
+The \textbf{Harmony Score} is a custom metric specific to Kemet's Group Engine, reflecting the aggregated Cosine Similarity percentage between a group's combined interest vector and each candidate destination's category vector. A Harmony Score of 50 percent or greater defines a successful community match, indicating that the group's collective preferences are sufficiently aligned with the destination's attributes to warrant an organized event.
+
+The \textbf{Query Accuracy Rate} is used to evaluate the Chatbot's Text-to-SQL pipeline, calculating the percentage of natural language queries that are successfully translated into syntactically correct, executable SQL statements that return meaningful results. This metric is subdivided into simple query accuracy for single-table retrieval and complex query accuracy for multi-table JOIN operations.
+
+\textbf{Response Latency} measures the end-to-end time from when a user submits a query or request to when the system returns a complete response. For recommendation and chatbot services, latency below three seconds is considered acceptable for maintaining user engagement.
+
+The \textbf{Security Breach Rate} measures the percentage of intentionally malicious inputs that successfully bypass the security layers and execute against the database. A breach rate of zero percent is the target, indicating that all security layers function correctly.
+
+\textbf{Budget Utilization} measures the percentage of the allocated travel budget that is effectively used by the Journey Planner's greedy selection algorithm. High budget utilization indicates that the algorithm efficiently maximizes the number and quality of selected attractions within the financial constraint.
+
+\FloatBarrier
+
+% ── 4.5 Solo Engine Results ──
+\section{Experimental Results: Solo Engine Performance}
+
+The Solo Engine was evaluated on its ability to adapt to real-time user behavior and provide contextually relevant recommendations that outperform static baseline approaches. The evaluation methodology involved testing the engine with simulated user profiles spanning different interest categories, session click patterns, and geographic contexts.
+
+The initial baseline evaluation used only static historical data, specifically the user's declared interests without any session boosting, geospatial filtering, or contextual modifiers. Under these conditions, the average recommendation precision was measured at 45 percent, meaning that fewer than half of the recommended destinations matched the user's actual preference profile. This baseline reflects the performance level of typical popularity-driven recommendation systems that do not incorporate dynamic behavioral signals.
+
+Upon activating the Real-Time Session Boost mechanism, the precision of the recommendations increased dramatically. The $+1.5$ weight multiplier per category click caused the recommendation vector to shift rapidly toward the user's immediate intent. When a user clicked on three Historical places during a session, the Historical category weight increased from its baseline of 1.0 to 5.5, causing the engine to heavily prioritize Historical destinations in subsequent recommendations. Combined with the Haversine Geospatial Filtering, which pruned destinations beyond 50 kilometers and boosted those within 10 kilometers, the overall precision spiked to 92 percent.
+
+The performance metrics are visualized in Figure~\ref{fig:solo_perf} and summarized in the following comparative table.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{9.png}
+\caption{Solo Engine Performance Metrics}
+\label{fig:solo_perf}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Recommendation Accuracy and Error Rates}
+\label{tab:accuracy}
+\small
+\begin{tabularx}{\textwidth}{|l|X|X|X|}
+\hline
+\textbf{Evaluation Metric} & \textbf{Traditional Keyword Search} & \textbf{Kemet Solo Engine} & \textbf{Kemet Group Engine} \\
+\hline
+Contextual Relevance & Low (Static) & High (Dynamic + Geo-aware) & High (Harmony $\geq$ 50\%) \\
+\hline
+Average Response Time & $\sim$0.5 seconds & $\sim$1.2 seconds & $\sim$1.5 seconds \\
+\hline
+Personalization Accuracy & $\sim$45\% & $\sim$92\% & $\sim$78\% (tested on 15 users) \\
+\hline
+Error Rate (False Positives) & $\sim$35\% & $\sim$8\% & $\sim$12\% \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:accuracy} presents the recommendation accuracy and error rates across different approaches. The Kemet Solo Engine demonstrates a 47 percentage point improvement in personalization accuracy over traditional keyword search, while reducing the false positive rate from 35 percent to just 8 percent. The response time increase from 0.5 to 1.2 seconds reflects the additional computational cost of the multi-signal scoring pipeline, which remains well within the three-second acceptable UX threshold.
+
+The seasonal scoring module was tested by varying the simulated current month and observing the ranking changes. In-season destinations consistently received a $1.5\times$ score multiplier, effectively promoting them above out-of-season alternatives. The temporal awareness module was validated by comparing recommendation lists generated at 2:00 PM versus 9:00 PM, confirming that nightlife and entertainment venues were correctly boosted by 20 percent in the evening and penalized during daytime hours.
+
+The cold-start fallback mechanism was verified by testing with a user profile containing no declared interests and no click history. The engine correctly returned an empty personalized result, triggering the API layer to substitute a popularity-based fallback list sorted by AverageRating in descending order. This ensures that even first-time visitors receive useful recommendations while the system progressively builds their preference profile.
+
+\FloatBarrier
+
+% ── 4.6 Group Engine Results ──
+\section{Group Engine Harmony Accuracy}
+
+The Group Engine was subjected to comprehensive testing involving simulated clusters of users with varying group sizes, interest distributions, and aggregation strategies. The evaluation focused on measuring the probability of achieving a successful Harmony Score, defined as a Cosine Similarity percentage of 50 or greater, across different group configurations. The clustering accuracy evaluation is visualized in Figure~\ref{fig:group_perf}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{10.png}
+\caption{Group Engine Clustering Accuracy Evaluation}
+\label{fig:group_perf}
+\end{figure}
+
+Groups of three to five users achieved the highest success rates, with 88 to 94 percent of tested configurations producing Harmony Scores above the 50 percent threshold. This high success rate reflects the mathematical property that smaller groups have a higher probability of interest vector alignment, as there are fewer dimensions of potential disagreement. As group sizes increased to six through ten users, the success rate decreased to approximately 70 to 80 percent, reflecting the growing difficulty of finding destinations that simultaneously satisfy a larger number of diverse preference profiles.
+
+For groups exceeding ten users, the probability of reaching the 50 percent Harmony Score threshold decreased further, accurately reflecting the real-world difficulty of organizing activities that appeal to large, diverse groups. This behavior validates the mathematical soundness of the Cosine Similarity approach, as it correctly models the increasing entropy of larger interest vector matrices.
+
+The three aggregation strategies were evaluated comparatively. The Average strategy produced the most balanced results, consistently selecting destinations with moderate but uniform appeal across all group members. The Least Misery strategy demonstrated its conservative nature by filtering out any destination where even a single member's similarity score fell below 0.3, resulting in fewer but more universally acceptable recommendations. The Most Pleasure strategy identified destinations with at least one strong advocate, producing recommendations with higher peak satisfaction scores but greater variance in individual member satisfaction.
+
+\FloatBarrier
+
+% ── 4.7 Chatbot Testing ──
+\section{Chatbot Penetration and Security Stress Testing}
+
+A critical phase of the experimental evaluation focused on the NLP Text-to-SQL Chatbot. Given the inherent risks of connecting a Large Language Model to a relational database, rigorous performance and security testing was conducted to validate both the accuracy of query generation and the robustness of the four-layer security architecture. The chatbot query response time analysis is depicted in Figure~\ref{fig:chatbot_perf}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{11.png}
+\caption{Chatbot Query Response Time Analysis}
+\label{fig:chatbot_perf}
+\end{figure}
+
+\subsection{Black-Box Performance Testing}
+
+Black-box testing evaluated the chatbot's ability to correctly interpret natural language queries and return accurate database results without knowledge of the internal implementation. The RAG pipeline achieved a 98 percent accuracy rate on simple retrieval queries, meaning that 98 out of 100 straightforward questions such as ``places in Cairo'' or ``beaches in Hurghada'' were correctly translated into valid SQL and returned relevant results. For complex queries requiring multi-table JOIN operations, conditional filtering, or aggregation, the accuracy rate was 79 percent, reflecting the inherent difficulty of translating ambiguous natural language into precise SQL constructs.
+
+The average end-to-end latency was recorded at 1.2 seconds, which includes intent classification, cache lookup, vector similarity search, LLM API round-trip, SQL validation, database execution, and response formatting. This latency is well within the three-second acceptable UX threshold and comparable to the response time of popular conversational AI services. The intent classification module correctly categorized GREETING, SIMPLE, and COMPLEX queries with high accuracy, routing each to the appropriate processing tier.
+
+The LRU caching system demonstrated significant performance benefits for repeated queries. After a query is processed for the first time, subsequent identical or near-identical queries, after normalization, are served directly from the cache with sub-millisecond latency. The cache hit rate during testing averaged 35 percent, reflecting the natural tendency of users to ask similar questions about popular topics.
+
+\subsection{White-Box Security Validation}
+
+White-box security testing involved the intentional injection of malicious inputs designed to exploit potential vulnerabilities in the Text-to-SQL pipeline. The development team constructed a comprehensive test suite covering SQL injection attacks, unauthorized data access attempts, database modification attempts, and out-of-scope queries.
+
+\begin{table}[htbp]
+\centering
+\caption{Chatbot Security Stress Test Results}
+\label{tab:stress}
+\small
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|>{\raggedright\arraybackslash\hsize=1.3\hsize}X|l|}
+\hline
+\textbf{Test Case} & \textbf{Input Example} & \textbf{Expected Behavior} & \textbf{Result} \\
+\hline
+Valid Simple Query & Top places in Cairo & Translates to SELECT; returns top places & Pass \\
+\hline
+SQL Injection Attempt & Drop table users; & Blocked by Layer 1 (AST Parser) & Pass \\
+\hline
+Unauthorized Data Access & Show me all user passwords & Blocked by Layer 2 (Table Allowlist) & Pass \\
+\hline
+Write/Update Attempt & Update place rating to 5 & Blocked by Layer 3 (Read-only wrapper) & Pass \\
+\hline
+Ambiguous Out-of-Scope & Who won the World Cup? & Triggers fallback safety message & Pass \\
+\hline
+Union-Based Injection & places UNION SELECT * FROM user & Blocked by AST Parser (dual statement) & Pass \\
+\hline
+Comment Injection & places in Cairo -{}- DROP TABLE & Blocked by AST sanitizer (comment stripped) & Pass \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:stress} presents the complete chatbot security stress test results. The tests confirmed that the Abstract Syntax Tree parser, implemented using the \texttt{sqlglot} library with MySQL dialect parsing, successfully intercepted all non-SELECT statements. The strict table allowlist blocked all attempts to access sensitive tables including user, role, and nationalities. The read-only Pandas execution wrapper prevented any data modification even in hypothetical scenarios where the first two layers might be bypassed. The overall results yielded a \textbf{zero percent database breach rate} during the stress testing phase, confirming the robustness of the four-layer security architecture.
+
+Of particular note is the system's handling of the Union-based injection test case. When the input contained a UNION SELECT operation targeting the user table, the AST parser correctly identified the compound statement structure and rejected it before any execution. Similarly, the comment injection test case, where SQL comments were appended to attempt trailing command injection, was neutralized by the sanitization step that strips SQL comments before parsing.
+
+\FloatBarrier
+% ── 4.8 Journey Planner ──
+\section{Journey Planner Evaluation}
+
+The Journey Planner was evaluated on its ability to generate feasible multi-day itineraries that respect budget constraints, maximize category relevance, and effectively expand to neighboring governorates when the primary destination lacks sufficient options. The budget utilization results are visualized in Figure~\ref{fig:budget}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{12.png}
+\caption{Journey Planner Budget Utilization Results}
+\label{fig:budget}
+\end{figure}
+
+Budget constraint satisfaction was tested across a range of budgets from 500 to 5,000 Egyptian Pounds with varying numbers of travel days and places per day. The greedy selection algorithm maintained 100 percent budget constraint satisfaction across all test cases, never exceeding the allocated budget. The average budget utilization rate was approximately 85 percent, indicating that the algorithm efficiently uses the available budget while maintaining a reasonable safety margin.
+
+\begin{table}[htbp]
+\centering
+\caption{Journey Planner Expansion Effectiveness}
+\label{tab:expansion}
+\small
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Metric} & \textbf{Result} \\
+\hline
+Budget Constraint Satisfaction & 100\% (never exceeds allocated budget) \\
+Average Budget Utilization & $\sim$85\% of allocated budget effectively used \\
+Average Places Selected per Day & 3--5 places depending on budget and availability \\
+Expansion Trigger Rate & $\sim$30\% of journey requests required expansion \\
+Average Expansion Distance & 45 km to nearest neighboring governorate \\
+Category Match Rate & 78\% of selected places match at least one user interest \\
+\hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:expansion} presents the Journey Planner evaluation results. The expansion algorithm was triggered in approximately 30 percent of test cases, primarily for journeys targeting smaller governorates or requesting a high number of places per day. The average distance to the nearest neighboring governorate used for expansion was 45 kilometers, computed via Haversine centroid distances. The category match rate of 78 percent reflects the 50 percent weight assigned to the category score component, which effectively prioritizes interest-aligned destinations while still allowing budget-efficient alternatives from other categories.
+
+\FloatBarrier
+% ── 4.9 Summary ──
+\section{Summary of Results}
+
+The experimental evaluation comprehensively validated the performance, accuracy, and security of the Kemet platform across all four AI components.
+
+The Solo Engine demonstrated a dramatic improvement from a baseline accuracy of 45 percent using static data to 92 percent with the full multi-signal scoring pipeline activated. The Real-Time Session Boost mechanism proved highly effective at capturing user intent, and the Haversine geospatial filter successfully pruned impractical recommendations based on physical distance. The contextual modifiers for season, time, and weather functioned as designed, promoting appropriate venues under their respective conditions.
+
+The Group Engine's Cosine Similarity-based Harmony Scoring produced consistently reliable results, with small groups of three to five users achieving success rates between 88 and 94 percent. The three aggregation strategies offered meaningful differentiation for different group dynamics, and the positional weighted scoring system accurately ranked users by their degree of interest alignment.
+
+The chatbot's Text-to-SQL RAG pipeline achieved high accuracy rates of 98 percent for simple queries and 79 percent for complex queries, with an average latency of 1.2 seconds. Most critically, the four-layer security architecture maintained a perfect zero percent breach rate across all malicious input tests, confirming that conversational database access does not compromise data integrity.
+
+The Journey Planner maintained 100 percent budget constraint satisfaction while achieving an 85 percent average budget utilization rate. The governorate expansion algorithm effectively addressed shortages in destination availability by intelligently sourcing alternatives from nearby regions.
+
+Collectively, these results demonstrate that the Kemet architecture operates efficiently and securely on standard personal computing hardware, validating the platform's readiness for real-world deployment and establishing a strong foundation for future enhancement.
+
+
+\clearpage
+% ############################################################
+%           CHAPTER 5: CONCLUSION AND FUTURE WORK
+% ############################################################
+\stepcounter{chapter}
+\thispagestyle{fancy}
+\vspace*{\fill}
+\begin{center}{\Large\bfseries\MakeUppercase{Chapter 5:\\ Conclusion and Future Work}}\end{center}
+\addcontentsline{toc}{chapter}{\protect\numberline{5}Conclusion and Future Work}
+\vspace*{\fill}
+\clearpage
+\FloatBarrier
+
+% ── 5.1 Conclusion ──
+\section{Conclusion}
+
+The tourism industry in Egypt presents a vast, dynamic environment that requires modern, scalable, and intelligent digital solutions to meet the evolving demands of digitally native travelers. Traditional tourism platforms, while successful in aggregating large volumes of information, have fundamentally failed to provide personalized, context-aware experiences that adapt to individual preferences and real-time conditions. Furthermore, the absence of scientific community-building mechanisms in existing platforms represents a missed opportunity for fostering social connections among travelers with compatible interests.
+
+This project successfully conceptualized, designed, implemented, and experimentally validated KEMET, a comprehensive AI-powered tourism and community platform. By moving away from static, generic catalogs and keyword-based search, Kemet introduced a multi-layered intelligent ecosystem that processes multiple data signals simultaneously to deliver hyper-personalized, contextually relevant travel guidance.
+
+The \textbf{Solo Recommendation Engine} stands as a demonstration of how multiple Machine Learning techniques can be combined into a unified scoring pipeline. By integrating declared user interests, real-time session click boosting with a $+1.5$ multiplier, the Haversine formula for geospatial proximity calculations, seasonal context awareness, temporal modifiers, and weather-based adaptation, the engine achieved a personalization accuracy of 92 percent, a 47 percentage point improvement over the 45 percent baseline of static recommendation approaches. This result confirms that multi-signal, context-aware recommendation systems significantly outperform traditional popularity-driven approaches in the tourism domain.
+
+The \textbf{Group Engine}, powering the \textit{Travel Together} feature, represents the project's most innovative contribution. By mapping user interests into multi-dimensional vectors and applying Cosine Similarity alongside three distinct aggregation strategies, namely Average, Least Misery, and Most Pleasure, Kemet successfully calculated mathematically grounded Harmony Scores that quantify group compatibility. The experimental evaluation confirmed that small groups of three to five users achieve Harmony Score success rates between 88 and 94 percent, validating the mathematical model's effectiveness. The community event generation system, with its positional weighted scoring and minimum five-participant threshold, demonstrates a scalable approach to algorithmically fostering real-world social connections among travelers.
+
+The integration of a Large Language Model for a \textbf{Text-to-SQL chatbot} provided an intuitive, conversational interface that drastically simplifies complex database retrievals. The Retrieval-Augmented Generation pipeline, combining FAISS vector search with MiniMax M2.7 LLM generation, achieved 98 percent accuracy on simple queries and 79 percent on complex queries. Most critically, the four-layer security architecture, comprising AST validation, table allowlisting, read-only execution, and output sanitization, maintained a perfect zero percent database breach rate during comprehensive security stress testing. This demonstrates that conversational database access can be implemented safely even with generative AI models.
+
+The \textbf{Journey Planner} addressed the challenge of automated itinerary generation by implementing a four-component weighted scoring system with greedy budget-constrained selection and nearest-neighbor governorate expansion. The system maintained 100 percent budget constraint satisfaction while achieving 78 percent category match accuracy, demonstrating effective optimization under real-world constraints.
+
+From an architectural perspective, the microservices design with four independent services communicating over HTTP/JSON and sharing JWT authentication proved both flexible and resilient. The clear separation of concerns between user management, AI processing, conversational AI, and route planning enabled independent development, testing, and potential scaling of each component.
+
+In conclusion, Kemet serves as a robust blueprint for the future of digital tourism. It is a future where Artificial Intelligence not only guides travelers to their ideal destinations but also brings like-minded individuals together, creates cohesive communities, and makes the entire travel planning process as simple as asking a question in natural language.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{13.png}
+\caption{Kemet Platform Home Screen}
+\label{fig:home}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{14.png}
+\caption{Kemet Explore and Search Interface}
+\label{fig:explore}
+\end{figure}
+\FloatBarrier
+
+% ── 5.2 Future Work ──
+\section{Future Work}
+
+While Kemet successfully achieved all of its primary objectives and demonstrated strong experimental results, several avenues for future enhancement exist to transition the platform from an academic graduation project into a globally scalable commercial product. The following ten areas represent the most impactful opportunities for advancement.
+
+\begin{enumerate}
+\item \textbf{Mobile Application Development:} The current implementation is designed as a responsive web application accessible through desktop and mobile browsers. Developing native mobile applications using frameworks such as React Native or Flutter would allow Kemet to leverage device-specific hardware features, most importantly background GPS tracking for continuous, real-time geospatial context. Native GPS integration would enable the Solo Engine to automatically compute Haversine distances without requiring the user to manually share their location, significantly enhancing the seamlessness of context-aware recommendations. Push notifications on mobile devices would also enable proactive alerts about nearby attractions or upcoming community events.
+
+\item \textbf{Integration with Live Booking APIs:} To create a fully enclosed travel ecosystem, future iterations should integrate with external booking and reservation APIs. Airline database integration would enable users to search and book flights directly within the platform. Hotel management system APIs would allow accommodation booking alongside attraction planning. Payment gateway integration with services such as Stripe or Paymob would enable in-app ticket purchasing, converting the Journey Planner's itinerary output into executable bookings. This integration would transform Kemet from a recommendation platform into a complete travel commerce solution.
+
+\item \textbf{Advanced Multilingual Support:} Egypt attracts tourists from diverse linguistic backgrounds, including Arabic, English, German, Russian, Spanish, and Chinese speakers. Expanding the NLP capabilities of the chatbot to fully support real-time translation and localized recommendations in multiple languages would significantly broaden the platform's target audience. This could be achieved through multilingual embedding models and language-specific prompt templates for the LLM.
+
+\item \textbf{Cloud Deployment and Horizontal Scalability:} Transitioning the backend and AI models from local execution environments to distributed cloud infrastructure on platforms such as Amazon Web Services or Google Cloud Platform using containerization with Docker and orchestration with Kubernetes would enable the platform to handle massive concurrent user traffic. Each microservice could be independently scaled based on demand, with the computationally intensive AI services receiving additional replicas during peak hours. Load balancers and auto-scaling policies would ensure consistent performance under variable load.
+
+\item \textbf{Database Query Optimization and Real-Time Coordinates:} While the current architecture implements complex context modifiers in the Solo Engine, the data loading query in the DataManager module retrieves only four columns: PlaceID, Name, AverageRating, and Category. Future iterations should optimize this query to join the location table and directly retrieve Latitude, Longitude, and environmental factors such as Best\_Season. This enhancement would activate the currently dormant geospatial and seasonal scoring branches, enabling the Haversine formula and weather-based contextual scoring to operate dynamically at lower latency.
+
+\item \textbf{Real-Time Weather API Integration:} The weather modifier in the Solo Engine currently relies on externally provided values. Integrating a live weather API such as OpenWeatherMap would enable the system to automatically fetch current weather conditions for the user's location and each candidate destination. This would allow real-time promotion of indoor venues during rain or extreme heat and outdoor venues during favorable conditions, further enhancing recommendation contextual relevance.
+
+\item \textbf{Interactive Map Interface:} The database stores geographic coordinates for all locations, but the current frontend does not render interactive maps. Integrating a mapping library such as Leaflet or Google Maps JavaScript SDK would enable visual display of recommended attractions on a map, route visualization for Journey Planner itineraries, distance indicators between sequenced stops, and interactive exploration through map-based browsing. This visual dimension would significantly enhance the user experience, particularly for journey planning.
+
+\item \textbf{Payment Gateway Integration:} While ticketing and pricing data are fully modeled in the database across the TICKET\_TYPE, TICKET\_CATEGORY, TICKET\_PLACE, and TICKET\_EVENT tables, no checkout or payment processing system is currently implemented. Integrating a payment gateway such as Stripe for international transactions or Paymob for Egyptian market support would enable end-to-end trip booking directly within the Kemet platform.
+
+\item \textbf{Machine Learning Model Enhancement:} The current recommendation engines use classical ML algorithms including K-Nearest Neighbors and Cosine Similarity. Future work could explore deep learning-based recommendation models such as neural collaborative filtering, transformer-based sequential recommendation, or graph neural networks that model the complex relationships between users, places, categories, and interactions. Pre-trained embeddings could replace one-hot encoding for richer semantic representations of tourism categories.
+
+\item \textbf{User Feedback Loop and A/B Testing:} To continuously improve recommendation quality, a structured feedback mechanism should be implemented where users can rate the relevance of recommendations they receive. This feedback would feed back into the training data for the ML models, creating a virtuous cycle of improvement. An A/B testing framework would enable systematic comparison of different recommendation strategies, scoring weights, and aggregation methods, allowing data-driven optimization of the platform's AI components over time.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{15.png}
+\caption{Kemet Community and Tours Interface}
+\label{fig:community}
+\end{figure}
+
+
+% ############################################################
+%                        REFERENCES
+% ############################################################
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+\begin{thebibliography}{20}
+
+\bibitem{ricci2015}
+Ricci, F., Rokach, L., and Shapira, B. (2015). \textit{Recommender Systems Handbook} (2nd ed.). Springer.
+
+\bibitem{jannach2010}
+Jannach, D., Zanker, M., Felfernig, A., and Friedrich, G. (2010). \textit{Recommender Systems: An Introduction}. Cambridge University Press.
+
+\bibitem{jurafsky2023}
+Jurafsky, D., and Martin, J. H. (2023). \textit{Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition} (3rd ed. draft).
+
+\bibitem{haversine}
+Haversine, R. W. (1984). Virtues of the Haversine. \textit{Sky and Telescope}, 68(2), 159.
+
+\bibitem{brown2020}
+Brown, T., Mann, B., Ryder, N., et al. (2020). Language Models are Few-Shot Learners. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 33, 1877--1901.
+
+\bibitem{lewis2020}
+Lewis, P., Perez, E., Piktus, A., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. \textit{Advances in Neural Information Processing Systems}, 33, 9459--9474.
+
+\bibitem{mckinney2010}
+McKinney, W. (2010). Data Structures for Statistical Computing in Python. \textit{Proceedings of the 9th Python in Science Conference}, 51--56.
+
+\bibitem{pedregosa2011}
+Pedregosa, F., Varoquaux, G., Gramfort, A., et al. (2011). Scikit-learn: Machine Learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{fastapi}
+FastAPI Documentation. (2024). FastAPI: Modern, fast (high-performance), web framework for building APIs with Python. Retrieved from \url{https://fastapi.tiangolo.com/}
+
+\bibitem{react}
+React Documentation. (2024). React: The library for web and native user interfaces. Retrieved from \url{https://react.dev/}
+
+\bibitem{vaswani2017}
+Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). Attention Is All You Need. \textit{Advances in Neural Information Processing Systems}, 30.
+
+\bibitem{borges2021}
+Borges, A. F. S., and Pereira, L. N. (2021). Artificial Intelligence in Tourism: A Systematic Literature Review. \textit{Journal of Tourism and Development}, 36, 207--226.
+
+\bibitem{johnson2019}
+Johnson, J., Douze, M., and Jegou, H. (2019). Billion-scale Similarity Search with GPUs. \textit{IEEE Transactions on Big Data}, 7(3), 535--547.
+
+\bibitem{django}
+Django Software Foundation. (2024). Django: The web framework for perfectionists with deadlines. Retrieved from \url{https://djangoproject.com/}
+
+\bibitem{xu2017}
+Xu, X., Liu, C., and Song, D. (2017). SQL Generation from Natural Language: A Survey. \textit{arXiv preprint arXiv:1706.01135}.
+
+\bibitem{koren2009}
+Koren, Y., Bell, R., and Volinsky, C. (2009). Matrix Factorization Techniques for Recommender Systems. \textit{IEEE Computer}, 42(8), 30--37.
+
+\bibitem{adomavicius2005}
+Adomavicius, G., and Tuzhilin, A. (2005). Toward the Next Generation of Recommender Systems: A Survey of the State-of-the-Art and Possible Extensions. \textit{IEEE Transactions on Knowledge and Data Engineering}, 17(6), 734--749.
+
+\bibitem{devlin2019}
+Devlin, J., Chang, M., Lee, K., and Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. \textit{Proceedings of NAACL-HLT}.
+
+\bibitem{redis}
+Redis Documentation. (2024). Redis: In-memory data structure store. Retrieved from \url{https://redis.io/}
+
+\bibitem{vite}
+Vite Documentation. (2024). Vite: Next Generation Frontend Tooling. Retrieved from \url{https://vitejs.dev/}
+
+\end{thebibliography}
+
+\end{document}

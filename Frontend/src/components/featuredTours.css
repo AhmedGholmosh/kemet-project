@@ -1,0 +1,396 @@
+/* ============================================================
+   FeaturedToursSection – featuredTours.css (Merged & Polished)
+   ============================================================ */
+
+/* ── Section wrapper ── */
+.ft_wrapper {
+  padding: 70px 100px;
+  background: linear-gradient(180deg, #f7f8fa 0%, #eef0f4 100%);
+  font-family: "Inter", sans-serif;
+}
+
+/* ── Header ── */
+.ft_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 50px;
+  gap: 20px;
+}
+
+.ft_leftHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ft_subtitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c97f1a;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.ft_title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ft_rtlBadge {
+  width: 50px;
+  height: 50px;
+  background: #d0872ec1;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* ── Filter buttons ── */
+.ft_filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ft_filterBtn {
+  padding: 9px 18px;
+  border: 1.5px solid #dde1e8;
+  background: #fff;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  transition: all 0.2s ease;
+  font-family: "Inter", sans-serif;
+}
+
+.ft_filterBtn:hover {
+  border-color: #c97f1a;
+  color: #c97f1a;
+  background: #fff9f0;
+}
+
+.ft_filterActive {
+  background: linear-gradient(135deg, #d0872e, #e8a44a);
+  border-color: transparent;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(208, 135, 46, 0.35);
+}
+
+/* ── Loading state & Error ── */
+.ft_loadingRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 0;
+  color: #888;
+  font-size: 15px;
+}
+
+.ft_spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #e8e8e8;
+  border-top-color: #d0872e;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ft_errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff4f4;
+  border: 1px solid #fca5a5;
+  border-radius: 10px;
+  padding: 16px 20px;
+  color: #b91c1c;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.ft_retryBtn {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid #b91c1c;
+  border-radius: 6px;
+  background: transparent;
+  color: #b91c1c;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.ft_retryBtn:hover {
+  background: #b91c1c;
+  color: #fff;
+}
+
+/* ── Layout ── */
+.ft_cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.ft_sliderSection {
+  margin-bottom: 40px;
+}
+
+/* ── Card ── */
+.ft_card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ft_card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Card image ── */
+.ft_cardImage {
+  height: 210px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ft_ratingBadge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 5px 11px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #333;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.ft_categoryTag {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: rgba(26, 26, 46, 0.78);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 50px;
+  text-transform: uppercase;
+}
+
+/* ── Card body ── */
+.ft_cardBody {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.ft_cardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.ft_shortDesc {
+  font-size: 12.5px;
+  color: #777;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  /* autoprefixer: ignore next */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Stars ── */
+.ft_metaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft_stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.ft_star {
+  font-size: 13px;
+  color: #ddd;
+  line-height: 1;
+}
+
+.ft_star.filled {
+  color: #f59e0b;
+}
+
+.ft_reviewCount {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* ── Bottom row ── */
+.ft_bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.ft_duration {
+  font-size: 12.5px;
+  color: #888;
+  font-weight: 500;
+}
+
+.ft_explore {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c97f1a;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  transition: color 0.2s, gap 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ft_explore:hover {
+  color: #a06010;
+}
+
+/* ── Empty state ── */
+.ft_emptyState {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #aaa;
+}
+
+.ft_emptyIcon {
+  font-size: 52px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.ft_emptyState h3 {
+  font-size: 20px;
+  color: #555;
+  margin: 0 0 10px;
+}
+
+.ft_emptyState p {
+  font-size: 14px;
+  color: #aaa;
+  margin: 0;
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+@media (max-width: 1200px) {
+  .ft_wrapper {
+    padding: 60px 60px;
+  }
+
+  .ft_cardsGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ft_cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ft_title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ft_wrapper {
+    padding: 50px 30px;
+  }
+
+  .ft_header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .ft_filters {
+    width: 100%;
+  }
+
+  .ft_title {
+    font-size: 24px;
+  }
+
+  .ft_cardsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ft_wrapper {
+    padding: 40px 16px;
+  }
+
+  .ft_title {
+    font-size: 22px;
+  }
+
+  .ft_filterBtn {
+    padding: 7px 13px;
+    font-size: 12px;
+  }
+
+  .ft_cardBody {
+    padding: 14px 16px 16px;
+  }
+
+  .ft_cardTitle {
+    font-size: 15px;
+  }
+}

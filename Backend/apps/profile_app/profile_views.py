@@ -273,16 +273,25 @@ class ProfileViewedHistoryView(APIView):
         if not pid:
             return Response({"detail": "place_id is required."}, status=status.HTTP_400_BAD_REQUEST)
 
-        try:
-            ViewedHistory.objects.update_or_create(
+        records = list(ViewedHistory.objects.filter(
+            User=request.app_user, 
+            Place_id=pid
+        ).order_by('-ViewedAt'))
+
+        if records:
+            first_record = records[0]
+            if len(records) > 1:
+                duplicate_ids = [r.pk for r in records[1:]]
+                ViewedHistory.objects.filter(pk__in=duplicate_ids).delete()
+            
+            first_record.ViewedAt = timezone.now()
+            first_record.save(update_fields=['ViewedAt'])
+        else:
+            ViewedHistory.objects.create(
                 User=request.app_user,
                 Place_id=pid,
-                defaults={'ViewedAt': timezone.now()},
+                ViewedAt=timezone.now()
             )
-        except IntegrityError:
-            ViewedHistory.objects.filter(
-                User=request.app_user, Place_id=pid
-            ).update(ViewedAt=timezone.now())
 
         return Response({"detail": "View recorded."}, status=status.HTTP_200_OK)
 

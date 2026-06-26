@@ -17,7 +17,7 @@ function TopRatedSection() {
   if (places.length === 0) return null;
 
   return (
-    <section className="ft_wrapper" style={{ marginTop: '40px' }}>
+    <section className="ft_wrapper" style={{ marginTop: '0px' }}>
       <div className="ft_header">
         <div className="ft_leftHeader">
           <h2 className="ft_title">Top Rated Places</h2>

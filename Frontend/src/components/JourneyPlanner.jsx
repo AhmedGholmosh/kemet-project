@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import "./JourneyPlanner.css";
 
 const API_BASE = "http://127.0.0.1:8003/api/v1";
@@ -43,11 +44,20 @@ export default function JourneyExact() {
     fetchLookups();
   }, []);
 
-  /* ── Toggle an interest category (unlimited) ────────────────── */
+  /* ── Toggle an interest category (max 3) ────────────────── */
   const toggleCategory = (id) => {
-    setSelectedCategoryIds((prev) =>
-      prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
-    );
+    setSelectedCategoryIds((prev) => {
+      if (prev.includes(id)) {
+        return prev.filter((c) => c !== id);
+      } else {
+        if (prev.length >= 3) {
+          setError("You can only select up to 3 interests.");
+          return prev;
+        }
+        setError("");
+        return [...prev, id];
+      }
+    });
   };
 
   /* ── Submit handler ──────────────────────────────────────────── */
@@ -58,6 +68,10 @@ export default function JourneyExact() {
     // 2️⃣ Frontend validation — catch ALL missing fields before hitting the API
     if (!selectedGovId || !startDate || !endDate || selectedCategoryIds.length === 0) {
       setError("Please select a governorate, date range, and at least one interest.");
+      return;
+    }
+    if (selectedCategoryIds.length > 3) {
+      setError("Please select between 1 and 3 interests.");
       return;
     }
     if (startDate > endDate) {
@@ -84,26 +98,17 @@ export default function JourneyExact() {
         places_per_day: parseInt(placesPerDay, 10),
       };
 
-      const res = await fetch(`${API_BASE}/journey/assemble/`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      // 3️⃣ Check HTTP status BEFORE parsing the body.
-      //    Early return here keeps the catch block reserved for true network failures only.
-      if (!res.ok) {
-        const errorData = await res.json();
-
-        // The backend sends: { "error": "<summary>", "details": { field: ["msg"] } }
-        // We surface the summary first, then append each field-level detail.
+      const res = await axios.post(`${API_BASE}/journey/assemble/`, payload);
+      navigate("/journey-result", { state: { itinerary: res.data } });
+    } catch (err) {
+      console.error("Journey assembly failed:", err);
+      if (err.response) {
+        console.log(err.response.data);
+        const errorData = err.response.data;
         let msg = "Something went wrong. Please try again.";
 
         if (typeof errorData === "object" && errorData !== null) {
-          // Top-level summary (e.g. "Journey request validation failed")
           msg = errorData.error || errorData.detail || msg;
-
-          // Append field-level details from errorData.details (DRF / custom validators)
           const details = errorData.details;
           if (details && typeof details === "object") {
             const fieldMessages = Object.entries(details)
@@ -118,22 +123,14 @@ export default function JourneyExact() {
         } else {
           msg = String(errorData);
         }
-
         setError(msg);
-        return; // ← early return: no throw, catch block is never reached
+      } else {
+        setError(
+          err.message === "Network Error"
+            ? "Network error — is the backend running on port 8003?"
+            : err.message || "An unexpected error occurred."
+        );
       }
-
-      const data = await res.json();
-      navigate("/journey-result", { state: { itinerary: data } });
-    } catch (err) {
-      // Only reached on a genuine network failure (fetch() throws "Failed to fetch").
-      // Backend HTTP errors are handled above and never reach here.
-      console.error("Journey assembly failed:", err);
-      setError(
-        err.message === "Failed to fetch"
-          ? "Network error — is the backend running on port 8003?"
-          : err.message || "An unexpected error occurred."
-      );
     } finally {
       setIsLoading(false);
     }

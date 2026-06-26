@@ -419,6 +419,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins     = ["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origin_regex= r".*",  # Temporarily allow all for tunneling
     allow_credentials = True,
     allow_methods     = ["*"],
     allow_headers     = ["*"],
@@ -486,6 +487,14 @@ def place_to_schema(place: Place) -> PlaceOut:
         if place.categories and place.categories[0].category
         else "General"
     )
+
+    short_desc = place.ShortDescription
+    if not short_desc:
+        if place.Description:
+            short_desc = place.Description[:120] + "..." if len(place.Description) > 120 else place.Description
+        else:
+            short_desc = "Discover the unique history and beauty of this incredible destination in Egypt."
+
     return PlaceOut(
         id                = place.PlaceID,
         name              = place.Name              or "Unknown Place",
@@ -496,7 +505,7 @@ def place_to_schema(place: Place) -> PlaceOut:
         duration          = place.duration          or 2,
         opening           = str(place.opening_time) if place.opening_time else "",
         closing           = str(place.closing_time) if place.closing_time else "",
-        short_description = place.ShortDescription  or "",
+        short_description = short_desc,
     )
 
 

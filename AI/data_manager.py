@@ -52,7 +52,13 @@ class DataManager:
         query_ratings = text(
             "SELECT UserID, PlaceID, rating FROM place_review"
         )
-        query_users = text("SELECT * FROM user")
+        query_users = text("""
+            SELECT u.*, GROUP_CONCAT(c.Name) AS interests
+            FROM user u
+            LEFT JOIN user_interest ui ON u.UserID = ui.UserID
+            LEFT JOIN category c ON ui.CategoryID = c.CategoryID
+            GROUP BY u.UserID
+        """)
 
         try:
             with self._engine.connect() as conn:

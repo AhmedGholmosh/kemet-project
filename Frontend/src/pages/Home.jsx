@@ -47,28 +47,35 @@ function Home() {
   }, []);
   return (
     <>
-      <Navbar />
-      <Hero />
-      <AboutSection />
-      <WhySection />
-      <Whychooseus />
-      <TravelHero />
-      <TopRatedSection />
-      {isAuthenticated && <FeaturedToursSection />}
-      {events && events.length > 0 && (
-        <section className="ft_wrapper">
-          <div className="ft_header">
-            <div className="ft_leftHeader">
-              <h2 className="ft_title">Upcoming Events</h2>
-            </div>
-          </div>
-          <SliderSection title="" tours={events} CardComponent={EventCard} />
-        </section>
-      )}
-      <ExperiencesSection />
-      <Testimonials />
-      <ChatWidget />
-      <Footer />
+   <Navbar />
+<div id="home"><Hero /></div>
+
+<div id="about"><AboutSection /></div>
+
+
+<WhySection />
+<Whychooseus />
+<TravelHero />
+
+<div id="top-rated"><TopRatedSection /></div>
+
+
+{isAuthenticated && <div id="suggested"><FeaturedToursSection /></div>}
+
+{events && events.length > 0 && (
+  <section id="events" className="ft_wrapper">
+    <div className="ft_header">
+      <div className="ft_leftHeader">
+        <h2 className="ft_title">Upcoming Events</h2>
+      </div>
+    </div>
+    <SliderSection title="" tours={events} CardComponent={EventCard} />
+  </section>
+)}
+<ExperiencesSection />
+<Testimonials />
+<ChatWidget />
+<Footer />
 
 
 

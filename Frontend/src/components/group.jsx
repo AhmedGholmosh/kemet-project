@@ -33,7 +33,7 @@ function FeaturedToursSection() {
   }, []);
 
   return (
-    <section className="ft_wrapper">
+    <section className="ft_wrapper1cd">
 
       {/* Header Center */}
      <div className="ft_header">

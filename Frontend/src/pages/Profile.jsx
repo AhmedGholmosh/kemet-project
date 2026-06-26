@@ -227,7 +227,21 @@ function Profile() {
       .catch(() => {})
       .finally(() => setLoadingNats(false));
   }, [editing, nationalities.length]);
-
+// ── Auto-scroll to section matching exactly the "Jump to" behavior ──
+  useEffect(() => {
+    if (!sectionsLoading && location.hash) {
+      const targetId = location.hash.substring(1); // هياخد الكلمة اللي بعد الـ # (زي favorites)
+      
+      // تأخير بسيط عشان نضمن إن الداتا اترسمت
+      setTimeout(() => {
+        // بنستخدم نفس الـ ref بتاع الـ Jump to بالظبط
+        const sectionEl = sectionRefs.current[targetId];
+        if (sectionEl) {
+          sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 150);
+    }
+  }, [location.hash, sectionsLoading]);
   // ── Helpers ────────────────────────────────────────────────────────────────
   const scrollTo = (id) =>
     sectionRefs.current[id]?.scrollIntoView({ behavior: "smooth" });
@@ -341,15 +355,13 @@ function Profile() {
   // ── "View Details" handler ─────────────────────────────────────────────────
   // Fires POST /history/ to record the view, THEN navigates (never blocks nav).
   // Mirrors Results.jsx: goToDetails(id, isEvent ? 'event' : 'place')
-  const handleViewDetails = async (routeId, placeId, itemType) => {
+  const handleViewDetails = (routeId, placeId, itemType) => {
     if (!routeId) return;
-    // Fire-and-forget history tracking — swallow any error
+    // Fire-and-forget history tracking — never block navigation
     if (placeId) {
-      try {
-        await djangoApi.post(`/profile/history/`, { place_id: placeId });
-      } catch (_) {
+      djangoApi.post(`/profile/history/`, { place_id: placeId }).catch(() => {
         // intentionally swallowed
-      }
+      });
     }
     const query = itemType ? `?type=${itemType}` : '';
     navigate(`/details/${routeId}${query}`);

@@ -2,7 +2,7 @@
   background: #0f1115;
   color: #fff;
   position: relative;
-  padding-top: 120px;
+  padding-top: 60px;
   font-family: "Segoe UI", sans-serif;
 }
 
@@ -14,11 +14,13 @@
   width: 100%;
   display: flex;
   justify-content: center;
+  padding: 0 20px; /* لمنع التصاق الصندوق بحواف الشاشات الصغيرة */
+  box-sizing: border-box;
 }
 
 .subscribe-box {
   background: #d0872eec;
-  width: 80%;
+  width: 100%; /* تغييرها لـ 100% بدلاً من 80% لتتناسق مع الـ padding */
   max-width: 1000px;
   border-radius: 8px;
   padding: 35px 40px;
@@ -26,12 +28,14 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  box-sizing: border-box;
 }
 
 .subscribe-box h2 {
   font-size: 22px;
   font-weight: 600;
   line-height: 1.4;
+  margin: 0;
 }
 
 .subscribe-form {
@@ -45,6 +49,7 @@
   outline: none;
   border-radius: 4px;
   width: 220px;
+  box-sizing: border-box;
 }
 
 .subscribe-form button {
@@ -55,6 +60,7 @@
   border-radius: 4px;
   cursor: pointer;
   transition: 0.3s;
+  box-sizing: border-box;
 }
 
 .subscribe-form button:hover {
@@ -69,7 +75,7 @@
   padding: 60px 20px 40px;
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 40px;
+  gap: 60px; /* تقليل المسافة لأن 140px ستكون كبيرة جداً وتكسر الشاشات */
 }
 
 .footer-col h4 {
@@ -79,16 +85,19 @@
 
 .footer-col ul {
   list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.footer-col ul li {
-  margin-bottom: 10px;
+.footer-col ul li a {
+  line-height: 2.2;
   color: #bbb;
+  text-decoration: none; /* مهم لإزالة الخط السفلي من الروابط */
   cursor: pointer;
   transition: 0.3s;
 }
 
-.footer-col ul li:hover {
+.footer-col ul li a:hover {
   color: #fff;
 }
 
@@ -97,10 +106,6 @@
   margin: 10px 0;
   line-height: 1.6;
 }
-
-/* logo */
-
-
 
 /* ================= BOTTOM ================= */
 
@@ -114,6 +119,7 @@
   align-items: center;
   color: #aaa;
   flex-wrap: wrap;
+  gap: 15px; /* لمساعدة العناصر في حال نزولها لسطر جديد */
 }
 
 .socials {
@@ -132,9 +138,11 @@
 
 /* ================= RESPONSIVE ================= */
 
+/* للأجهزة اللوحية (Tablets) */
 @media (max-width: 992px) {
   .footer-container {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; /* تحويلها إلى عمودين */
+    gap: 40px;
   }
 
   .subscribe-box {
@@ -144,9 +152,32 @@
   }
 }
 
+/* للهواتف الأكبر قليلاً (Large Phones & Small Tablets) */
+@media (max-width: 768px) {
+  .footer {
+    padding-top: 50px; /* زيادة الحشوة لأن صندوق الاشتراك سيصبح أطول عمودياً */
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* للهواتف المحمولة (Mobile Phones) */
 @media (max-width: 600px) {
   .footer-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* تحويلها لعمود واحد فقط */
+    gap: 30px;
+  }
+
+  .subscribe-wrapper {
+    top: -100px; /* رفع الصندوق قليلاً ليناسب حجمه الجديد */
+  }
+
+  .subscribe-box {
+    padding: 25px 20px;
   }
 
   .subscribe-form {
@@ -154,7 +185,8 @@
     width: 100%;
   }
 
-  .subscribe-form input {
-    width: 100%;
+  .subscribe-form input,
+  .subscribe-form button {
+    width: 100%; /* أخذ العرض بالكامل لسهولة الضغط على الجوال */
   }
 }

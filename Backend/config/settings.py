@@ -1,5 +1,6 @@
 import os
 import sys
+import socket
 from pathlib import Path
 from datetime import timedelta
 from dotenv import load_dotenv
@@ -21,7 +22,7 @@ sys.path.insert(0, str(BASE_DIR))
 SECRET_KEY = str(os.getenv('SECRET_KEY'))
 print(f"DEBUG [Django]: Secret Key loaded, length: {len(SECRET_KEY)}")
 DEBUG         = os.getenv('DEBUG', 'True') == 'True'
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+ALLOWED_HOSTS = ['*']  # Temporarily allow all hosts for tunnel testing
 
 # ── Applications ──────────────────────────────────────────────────────────────
 INSTALLED_APPS = [
@@ -138,6 +139,16 @@ SIMPLE_JWT = {
     'USER_ID_CLAIM':          'user_id',     # Claim expected by FastAPI and Middleware
 }
 
+def get_redis_host():
+    env_host = os.getenv('REDIS_HOST', 'redis')
+    try:
+        # Attempt to resolve the host
+        socket.gethostbyname(env_host)
+        return env_host
+    except Exception:
+        # Fallback for local Windows execution if 'redis' (or env_host) cannot be resolved
+        return '127.0.0.1'
+
 # ── Email (Gmail SMTP) ────────────────────────────────────────────────────────
 EMAIL_BACKEND       = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST          = 'smtp.gmail.com'
@@ -149,7 +160,7 @@ print(f"Loaded password length: {len(EMAIL_HOST_PASSWORD)}")
 DEFAULT_FROM_EMAIL  = os.getenv('EMAIL_HOST_USER', 'noreply@kemet.com').strip()
 
 # ── Redis ─────────────────────────────────────────────────────────────────────
-REDIS_HOST = os.getenv('REDIS_HOST', '127.0.0.1')
+REDIS_HOST = get_redis_host()
 REDIS_PORT = int(os.getenv('REDIS_PORT', 6379))
 REDIS_DB   = int(os.getenv('REDIS_DB', 0))
 
@@ -173,6 +184,8 @@ _cors_extra = [
 ]
 CORS_ALLOWED_ORIGINS = list(dict.fromkeys(_CORS_BASE_ORIGINS + _cors_extra))  # deduped, order preserved
 
+CORS_ALLOW_ALL_ORIGINS = True # Temporarily allow all origins for tunneling
+
 CORS_ALLOW_CREDENTIALS = True
 
 # Allow cookies / Authorization headers on cross-origin requests
@@ -191,3 +204,5 @@ CORS_ALLOW_HEADERS = [
 print(f"DEBUG_AUTH: Django Key Hash: {hash(SECRET_KEY)}")
 print("[AUTH-SYNC] Successfully configured to use 'sub' claim.")
 print(f"AUTH_SYNC_CHECK: Key Loaded (Length: {len(SECRET_KEY)})")
+
+CSRF_TRUSTED_ORIGINS = ['https://*.pinggy.link', 'https://*.pinggy-free.link']

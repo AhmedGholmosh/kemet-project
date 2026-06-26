@@ -5,16 +5,46 @@ from django.conf import settings
 _redis_client = None
 
 
+from rest_framework.exceptions import APIException
+from rest_framework import status
+
+class RedisOfflineError(APIException):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    default_detail = "Redis server is offline"
+    default_code = 'service_unavailable'
+
 def get_redis_client() -> redis.Redis:
     """Return a shared Redis client instance."""
     global _redis_client
     if _redis_client is None:
-        _redis_client = redis.Redis(
-            host=settings.REDIS_HOST,
-            port=settings.REDIS_PORT,
-            db=settings.REDIS_DB,
-            decode_responses=True,      # always return str, not bytes
-        )
+        try:
+            # First attempt with configured host
+            client = redis.Redis(
+                host=settings.REDIS_HOST,
+                port=settings.REDIS_PORT,
+                db=settings.REDIS_DB,
+                decode_responses=True,      # always return str, not bytes
+                socket_connect_timeout=1,   # fast fail
+            )
+            client.ping()
+            _redis_client = client
+        except (redis.exceptions.ConnectionError, redis.exceptions.TimeoutError):
+            # Fallback to localhost if the configured host (e.g. 'redis') fails
+            if settings.REDIS_HOST not in ('127.0.0.1', 'localhost'):
+                try:
+                    client = redis.Redis(
+                        host='127.0.0.1',
+                        port=settings.REDIS_PORT,
+                        db=settings.REDIS_DB,
+                        decode_responses=True,
+                        socket_connect_timeout=1,
+                    )
+                    client.ping()
+                    _redis_client = client
+                except (redis.exceptions.ConnectionError, redis.exceptions.TimeoutError):
+                    raise RedisOfflineError("Redis server is offline")
+            else:
+                raise RedisOfflineError("Redis server is offline")
     return _redis_client
 
 

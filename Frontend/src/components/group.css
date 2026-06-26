@@ -1,7 +1,17 @@
-.ft_wrapper {
+.ft_wrapper1 {
   padding: 60px 100px;
   background: #f2f2f2;
   font-family: "Inter", sans-serif;
+}
+
+.ft_wrapper1cd {
+  padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+  .ft_wrapper1cd {
+    padding: 0 100px;
+  }
 }
 
 .ft_header {

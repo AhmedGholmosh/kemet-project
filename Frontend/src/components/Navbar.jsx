@@ -87,7 +87,11 @@ function Navbar() {
             </div>
 
             <div className="icon-btn">
-              <FaHeart />
+               {/* ده الكود الصح في الـ Navbar */}
+<Link to="/profile#favorites" className="icon-btn">
+  <FaHeart />
+</Link>
+              
             </div>
 
             {/* 👇 الجزء الوحيد اللي اتغير */}
@@ -116,15 +120,16 @@ function Navbar() {
           </div>
         </div>
 
-        <div className="header-2">
-          <nav className="navbar">
-            <Link to="/">HOME</Link>
-            <a href="#">FEATURED</a>
-            <a href="#">ARRIVAL</a>
-            <a href="#">REVIEWS</a>
-            <a href="#">BLOGS</a>
-          </nav>
-        </div>
+   <div className="header-2">
+  <nav className="navbar">
+    <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>HOME</Link>
+    
+    <a href="/#about">About us</a>
+    <a href="/#top-rated">Top Rated</a>
+    <a href="/#suggested">Suggested</a>
+    <a href="/#events">Events</a>
+  </nav>
+</div>
       </header>
 
       {/* 👇 bottom navbar زي ما هو بدون تغيير */}

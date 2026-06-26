@@ -94,7 +94,9 @@ function TourCard({ tour, onCategoryClick, onViewDetails }) {
       </div>
       <div className="ft_cardBody">
         <h3 className="ft_cardTitle">{name}</h3>
-        {tour.short_description && <p className="ft_shortDesc">{tour.short_description}</p>}
+        <p className="ft_shortDesc" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {tour.short_description || "Discover the unique history and beauty of this incredible destination in Egypt."}
+        </p>
         {address && <p className="ft_shortDesc">{address}</p>}
         {tour.StartDate && <p className="ft_shortDesc" style={{fontSize: '13px'}}>📅 {tour.StartDate}</p>}
         <div className="ft_metaRow">
@@ -201,7 +203,7 @@ function FeaturedToursSection() {
     <section className="ft_wrapper" aria-label="AI Travel Recommendations">
       <div className="ft_header">
         <div className="ft_leftHeader">
-          <h2 className="ft_title">Curated For You</h2>
+          <h2 className="ft_title">Suggested For You</h2>
         </div>
       </div>
 

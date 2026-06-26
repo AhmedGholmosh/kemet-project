@@ -5,20 +5,6 @@ export default function Footer() {
   return (
     <footer className="footer">
 
-      {/* ===== Subscribe Box ===== */}
-      <div className="subscribe-wrapper">
-        <div className="subscribe-box">
-          <h2>
-            Subscribe for latest update <br />
-            about Travelling
-          </h2>
-
-          <div className="subscribe-form">
-            <input type="email" placeholder="Email Address*" />
-            <button>Subscribe →</button>
-          </div>
-        </div>
-      </div>
 
       {/* ===== Footer Content ===== */}
       <div className="footer-container">
@@ -35,49 +21,39 @@ export default function Footer() {
             of my entire soul, like these sweet mornings
             of spring which.
           </p>
-
-          <p>info@support.com</p>
-          <p>(+55) 123-456-7890</p>
         </div>
 
-        {/* About */}
-        <div className="footer-col">
-          <h4>About</h4>
-          <ul>
-            <li>About Company</li>
-            <li>Contact us</li>
-            <li>Become Host</li>
-            <li>Associations</li>
-            <li>Media News</li>
-            <li>Travel Guide</li>
-          </ul>
-        </div>
+       {/* Quick Links */}
+      <div className="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li>
+            <a href="/" onClick={(e) => {
+              if (window.location.pathname === "/") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}>
+              Home
+            </a>
+          </li>
+          <li><a href="/#about">About Us</a></li>
+          <li><a href="/#top-rated">Top Rated</a></li>
+          <li><a href="/#suggested">Suggested Tours</a></li>
+        </ul>
+      </div>
 
-        {/* Cities */}
-        <div className="footer-col">
-          <h4>Top Cities</h4>
-          <ul>
-            <li>London</li>
-            <li>Dubai</li>
-            <li>California</li>
-            <li>Tokyo</li>
-            <li>Las Vegas</li>
-            <li>New York City</li>
-          </ul>
-        </div>
-
-        {/* Countries */}
-        <div className="footer-col">
-          <h4>Top Countries</h4>
-          <ul>
-            <li>United State</li>
-            <li>Belgium</li>
-            <li>Germany</li>
-            <li>United Kingdom</li>
-            <li>Mexico</li>
-            <li>Argentina</li>
-          </ul>
-        </div>
+      {/* Explore Kemet */}
+      <div className="footer-col">
+        <h4>Explore Kemet</h4>
+        <ul>
+          
+          <li><a href="/#events">Upcoming Events</a></li>
+          <li><a href="/profile#history">Travel History</a></li>
+          <li><a href="/profile#wishlist">Wish List</a></li>
+          <li><a href="/profile#favorites">Favourites</a></li>
+        </ul>
+      </div>
       </div>
 
       {/* Bottom */}
